@@ -1,0 +1,31 @@
+---
+title: Node-RED
+description: Low-code programming for event-driven applications
+template: splash
+tableOfContents: false
+# Rendered by src/components/Hero.astro
+hero:
+  title: Wire up anything.
+  tagline: Connect sensors, APIs and services by drawing wires between nodes in your browser. A doorbell that switches on the porch light takes about ten minutes. A production line uses the same tools.
+  actions:
+    - text: Get started
+      link: /docs/getting-started
+      variant: primary
+    - text: Build your first flow
+      link: /docs/tutorials/first-flow
+      variant: secondary
+---
+
+import UseCases from '../../components/home/UseCases.astro';
+import HowItWorks from '../../components/home/HowItWorks.astro';
+import CommunityNodes from '../../components/home/CommunityNodes.astro';
+import Install from '../../components/home/Install.astro';
+import Community from '../../components/home/Community.astro';
+import Sponsors from '../../components/home/Sponsors.astro';
+
+<UseCases />
+<HowItWorks />
+<CommunityNodes />
+<Install />
+<Community />
+<Sponsors />

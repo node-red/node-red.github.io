@@ -8,6 +8,12 @@ plugins:
     - jekyll-paginate
     - jekyll-redirect-from
 future: true
+exclude:
+    - astro-site
+    - Gemfile
+    - Gemfile.lock
+    - node_modules
+    - vendor
 authors:
     nick:
         display_name: Nick O'Leary

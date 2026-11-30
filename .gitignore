@@ -4,3 +4,6 @@ vendor
 _site
 .jekyll-cache
 Gemfile.lock
+
+# Local Netlify folder
+.netlify

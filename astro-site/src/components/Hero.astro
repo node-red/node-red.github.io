@@ -1,0 +1,80 @@
+---
+// Replaces Starlight's hero, which only the homepage uses. The title, tagline
+// and buttons come from the hero front matter of src/content/docs/index.mdx;
+// the page description is shown above the title.
+import CopyCommand from './home/CopyCommand.astro';
+import EditorIllustration from './home/EditorIllustration.astro';
+
+// Starlight's page title ID (not exported by the package): the "On this
+// page" list and skip link point at it.
+const PAGE_TITLE_ID = '_top';
+
+const { data } = Astro.locals.starlightRoute.entry;
+const { title = data.title, tagline, actions = [] } = data.hero || {};
+---
+
+<section class="hero not-content">
+	<div class="text">
+		{data.description && <p class="nr-eyebrow">{data.description}</p>}
+		<h1 id={PAGE_TITLE_ID} data-page-title>{title}</h1>
+		{tagline && <p class="tagline" set:html={tagline} />}
+		{
+			actions.length > 0 && (
+				<div class="actions">
+					{actions.map(({ text, link, variant }) => (
+						<a
+							href={link}
+							class:list={['nr-button', variant === 'primary' ? 'nr-button--primary' : 'nr-button--secondary']}
+						>
+							{text}
+						</a>
+					))}
+				</div>
+			)
+		}
+		<CopyCommand command="npm install -g node-red" />
+	</div>
+	<EditorIllustration />
+</section>
+
+<style>
+	.hero {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 3.5rem;
+		padding-block: 3rem 4rem;
+	}
+	.text {
+		flex: 1 1 24rem;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 1.375rem;
+	}
+	.hero > :global(.editor) {
+		flex: 1 1 36rem;
+	}
+	h1 {
+		margin: 0;
+		font-size: clamp(2.75rem, 6vw, 4.25rem);
+		line-height: 1;
+		letter-spacing: -0.035em;
+		font-weight: 700;
+		color: var(--sl-color-white);
+	}
+	p {
+		margin: 0;
+	}
+	.tagline {
+		max-width: 30rem;
+		font-size: var(--sl-text-lg);
+		line-height: 1.55;
+		color: var(--sl-color-gray-2);
+	}
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+	}
+</style>
