@@ -46,9 +46,16 @@ can be used to load the certificates from local files.
 ```javascript
 https: {
     key: require("fs").readFileSync('privkey.pem'),
-    cert: require("fs").readFileSync('cert.pem')
+    cert: require("fs").readFileSync('fullchain.pem')
 },
 ```
+
+The `cert` value must contain the server certificate followed by any intermediate
+certificates, in that order. Do not include the root certificate: clients must already
+trust it. With Let's Encrypt/Certbot, use `fullchain.pem` for `cert` and `privkey.pem`
+for `key`; `cert.pem` contains only the server certificate. Other certificate providers
+may use different filenames. Supplying only the server certificate can cause clients
+that do not already have the intermediate certificates to reject the connection.
 
 *Since Node-RED 1.1.0*
 
