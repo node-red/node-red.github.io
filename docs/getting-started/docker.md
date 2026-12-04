@@ -13,6 +13,12 @@ This guide assumes you have some basic familiarity with Docker and the
 As of Node-RED 1.0 the repository on [Docker Hub](https://hub.docker.com/r/nodered/node-red/)
 was renamed to `nodered/node-red`.
 
+### Deploy on a VM
+
+[![Deploy on Weeny.Cloud](https://weeny.cloud/deploy-on-weeny-cloud.svg)](https://weeny.cloud/deploy/node-red)
+
+This [community deployment](https://weeny.cloud/recipes/node-red) runs Node-RED in Docker on a Weeny Cloud VM with a private HTTPS editor, persistent flows and encrypted flow credentials.
+
 ### Quick Start
 
 To run in Docker in its simplest form just run:
