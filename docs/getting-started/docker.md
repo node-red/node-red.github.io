@@ -84,8 +84,6 @@ and stop it again when required:
 
     docker stop mynodered
 
-To run Node-RED in Docker on a VM, see the [community guide for Weeny Cloud](https://weeny.cloud/recipes/node-red).
-
 ### Image Variations
 
 The Node-RED images are based on [official Node JS Alpine Linux](https://hub.docker.com/_/node/) images to keep them as small as possible.
