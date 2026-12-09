@@ -40,6 +40,17 @@ inserted into the flow at that point.
   <p class="caption">Dropping a node on a wire to insert it mid-flow</p>
 </div>
 
+#### Adding wire junctions
+
+A junction is a small connection point you can move to route a wire around
+other nodes or branch it to multiple destinations. Hover over a junction to
+reveal its input and output ports, then drag from a port to connect it.
+
+To insert a junction into an existing wire, hold `Alt/Option` and `Shift` while
+holding the left mouse button and dragging across the wire. If your operating
+system captures that gesture, add a junction from the workspace context menu
+or the Quick-Add dialog, then connect it using its ports.
+
 #### Moving wires
 
 To disconnect a wire from a port, select the wire by clicking on it, then
