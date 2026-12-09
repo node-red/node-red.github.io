@@ -195,7 +195,9 @@ $("ol.list").editableList({
 
 <span class="method-return">Type: Function</span>
 
-A function that gets called when the size of the list changes.
+Called when the widget is initialized and when the [`width`](#methods-width) or
+[`height`](#methods-height) method is called. To respond to items being added or
+removed, use [`addItem`](#options-addItem) or [`removeItem`](#options-removeItem).
 
 ```javascript
 $("ol.list").editableList({
@@ -209,15 +211,13 @@ $("ol.list").editableList({
 
 <span class="method-return">Type: Function</span>
 
-A function that gets called against each item in the list when the size
-of the list changes.
+Called once for each existing row after [`resize`](#options-resize) runs.
+Adding or removing a row does not trigger this callback.
 
  - `row` - the jQuery DOM element for the row
  - `index` - the index of the row
 
 The original data for the item is stored under a property called `data`.
-
-This callback is invoked after the main [`resize`](#options-resize) callback is called.
 
 ```javascript
 $("ol.list").editableList({
