@@ -37,7 +37,10 @@ The `payload` can be set to a variety of different types:
  - a Timestamp in milliseconds since January 1st, 1970
 
 The `interval` can be set up to a maximum of 596 hours (approximately 24 days).
-If you are looking at intervals greater than one day - consider using a scheduler node that can cope with power outages and restarts.
+For intervals longer than one day, consider a community scheduling node from
+the [Node-RED Flow Library](https://flows.nodered.org/). Check whether the node
+restores its schedule after a restart and how it handles runs missed while
+Node-RED was offline.
 
 The `interval between times` and `at a specific time` options use the standard cron system. This means that 20 minutes will be at the next hour, 20 minutes past and 40 minutes past - not in 20 minutes time. If you want every 20 minutes from now - use the `interval` option.
 
