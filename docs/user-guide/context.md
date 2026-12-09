@@ -19,7 +19,7 @@ The 'scope' of a particular context value determines who it is shared with. Ther
 are three context scope levels:
 
  - Node - only visible to the node that set the value
- - Flow - visible to all nodes on the same flow (or tab in the editor)
+ - Flow - visible to nodes on the same flow tab or within the same subflow instance
  - Global - visible to all nodes
 
 The choice of scope for any particular value will depend on how it is being used.
@@ -36,7 +36,8 @@ The Global context can be preconfigured with values using the `functionGlobalCon
 property in the settings file.
 
 <div class="doc-callout"><em>Note</em> : for nodes in a subflow, the <code>flow</code>
-context is shared by those nodes and not the flow the subflow is on.
+context is shared within that particular instance. Each instance has its own
+flow context, separate from the parent flow.
 From Node-RED 0.20, the nodes inside a subflow can access the context of the
 parent flow by prepending <code>$parent.</code> to the context key. For example:
 <pre>var colour = flow.get("$parent.colour");</pre></div>
