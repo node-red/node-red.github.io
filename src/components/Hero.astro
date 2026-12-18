@@ -1,0 +1,250 @@
+---
+// Replaces Starlight's hero, which only the homepage uses. The title, tagline
+// and buttons come from the hero front matter of src/content/docs/index.mdx;
+// the page description is shown above the title.
+//
+// In the style of a maker's notebook, the title's last word is underlined by
+// hand, and handwritten notes point at parts of the editor picture. Each note's
+// `data-for` names the `data-note` element it points at; the script below
+// draws the arrows (and a ring, for `data-ring`) to fit the picture's size.
+import CopyCommand from './home/CopyCommand.astro';
+import EditorIllustration from './home/EditorIllustration.astro';
+
+// Starlight's page title ID (not exported by the package): the "On this
+// page" list and skip link point at it.
+const PAGE_TITLE_ID = '_top';
+
+const { data } = Astro.locals.starlightRoute.entry;
+const { title = data.title, tagline, actions = [] } = data.hero || {};
+// "Wire up anything." -> "Wire up" + "anything.", which gets the underline
+const words = title.trim().split(/\s+/);
+const lastWord = words.pop();
+const leadWords = words.join(' ');
+---
+
+<section class="hero not-content">
+	<div class="text">
+		{data.description && <p class="nr-eyebrow">{data.description}</p>}
+		<h1 id={PAGE_TITLE_ID} data-page-title>
+			{leadWords}{leadWords && ' '}<span class="underlined">{lastWord}<svg viewBox="0 0 260 16" preserveAspectRatio="none" aria-hidden="true"><path d="M4 9 C 40 3, 80 13, 120 7 S 200 4, 254 8" /></svg></span>
+		</h1>
+		<p class="hand aside">(yes, even the cat flap)</p>
+		{tagline && <p class="tagline" set:html={tagline} />}
+		{
+			actions.length > 0 && (
+				<div class="actions">
+					{actions.map(({ text, link, variant }) => (
+						<a
+							href={link}
+							class:list={['nr-button', variant === 'primary' ? 'nr-button--primary' : 'nr-button--secondary']}
+						>
+							{text}
+						</a>
+					))}
+				</div>
+			)
+		}
+		<CopyCommand command="npm install -g node-red" />
+	</div>
+	<div class="annotated">
+		<EditorIllustration />
+		<p class="hand note note--bell" data-for="doorbell">someone rings the bell</p>
+		<p class="hand note note--deploy" data-for="deploy">hit deploy and it's live.<br />that's it.</p>
+		<p class="hand note note--dark" data-for="sunset" data-ring>only after dark. no point lighting the porch at noon</p>
+		<svg class="arrows" aria-hidden="true"></svg>
+	</div>
+</section>
+
+<script>
+	const SVG = 'http://www.w3.org/2000/svg';
+
+	function draw(box: HTMLElement, svg: SVGSVGElement) {
+		svg.replaceChildren();
+		const origin = box.getBoundingClientRect();
+		const local = (r: DOMRect) => ({
+			left: r.left - origin.left,
+			right: r.right - origin.left,
+			top: r.top - origin.top,
+			bottom: r.bottom - origin.top,
+			cx: (r.left + r.right) / 2 - origin.left,
+			cy: (r.top + r.bottom) / 2 - origin.top,
+		});
+		const add = (tag: string, attrs: Record<string, string | number>) => {
+			const el = document.createElementNS(SVG, tag);
+			for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+			svg.append(el);
+		};
+
+		for (const note of box.querySelectorAll<HTMLElement>('.note[data-for]')) {
+			const target = box.querySelector(`[data-note="${note.dataset.for}"]`);
+			// Hidden notes (small screens) have no box
+			if (!target || note.getClientRects().length === 0) continue;
+			const n = local(note.getBoundingClientRect());
+			const t = local(target.getBoundingClientRect());
+			const below = n.top > t.cy;
+
+			// The arrow ends just short of the target, or of a ring drawn round it
+			let gap = 6;
+			if (note.hasAttribute('data-ring')) {
+				const rx = (t.right - t.left) / 2 + 12;
+				const ry = (t.bottom - t.top) / 2 + 9;
+				add('ellipse', { cx: t.cx, cy: t.cy, rx, ry, transform: `rotate(-4 ${t.cx} ${t.cy})` });
+				gap = 9 + 6;
+			}
+			const ex = t.cx;
+			const ey = below ? t.bottom + gap : t.top - gap;
+			const sx = Math.min(Math.max(ex, n.left + 20), n.right - 20);
+			const sy = below ? n.top - 4 : n.bottom + 4;
+
+			// A loose curve, bowed to one side like a quick pen stroke
+			const dy = ey - sy;
+			// (less on short arrows, which would otherwise curl up)
+			const bow = Math.min(22, Math.max(4, Math.abs(dy) * 0.2));
+			const bend = sx > ex ? bow : -bow;
+			const c1x = sx + bend, c1y = sy + dy * 0.35;
+			const c2x = ex + bend * 0.5, c2y = ey - dy * 0.35;
+			add('path', { d: `M${sx} ${sy} C ${c1x} ${c1y}, ${c2x} ${c2y}, ${ex} ${ey}` });
+
+			// Arrowhead, along the curve's final direction
+			const angle = Math.atan2(ey - c2y, ex - c2x);
+			const head = (spread: number) =>
+				`${ex - 10 * Math.cos(angle + spread)} ${ey - 10 * Math.sin(angle + spread)}`;
+			add('path', { d: `M${head(0.5)} L ${ex} ${ey} L ${head(-0.5)}` });
+		}
+	}
+
+	for (const box of document.querySelectorAll<HTMLElement>('.annotated')) {
+		const svg = box.querySelector<SVGSVGElement>('.arrows');
+		if (!svg) continue;
+		const redraw = () => draw(box, svg);
+		new ResizeObserver(redraw).observe(box);
+		// The handwriting font changes the notes' sizes when it arrives
+		document.fonts?.ready.then(redraw);
+	}
+</script>
+
+<style>
+	.hero {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 3.5rem;
+		padding-block: 3rem 4rem;
+	}
+	.text {
+		flex: 1 1 24rem;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 1.375rem;
+	}
+	h1 {
+		margin: 0;
+		font-size: clamp(2.75rem, 6vw, 4.25rem);
+		line-height: 1;
+		letter-spacing: -0.035em;
+		font-weight: 700;
+		color: var(--sl-color-white);
+	}
+	p {
+		margin: 0;
+	}
+	.tagline {
+		max-width: 30rem;
+		font-size: var(--sl-text-lg);
+		line-height: 1.55;
+		color: var(--sl-color-gray-2);
+	}
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+	}
+
+	/* Handwriting, in blue pen (--nr-ink) */
+	.hand {
+		font-family: var(--font-hand);
+		font-weight: 400;
+		font-size: 1.1875rem;
+		line-height: 1.2;
+		color: var(--nr-ink);
+	}
+
+	/* The hand-drawn underline */
+	.underlined {
+		position: relative;
+		display: inline-block;
+	}
+	.underlined svg {
+		position: absolute;
+		left: 0;
+		bottom: -0.2em;
+		width: 100%;
+		height: 0.24em;
+		overflow: visible;
+	}
+	.underlined path {
+		fill: none;
+		stroke: var(--sl-color-accent);
+		stroke-width: 3;
+		stroke-linecap: round;
+		vector-effect: non-scaling-stroke;
+	}
+	.aside {
+		align-self: flex-start;
+		margin: -0.25rem 0 0 clamp(6rem, 18vw, 13rem);
+		font-size: 1.3125rem;
+		transform: rotate(-2deg);
+	}
+
+	/* The editor picture, with notes above and below it */
+	.annotated {
+		flex: 1 1 36rem;
+		min-width: 0;
+		position: relative;
+		padding-block: 4.75rem 4.5rem;
+	}
+	.note {
+		position: absolute;
+		max-width: 16rem;
+	}
+	.note--bell {
+		top: 0.75rem;
+		left: 0.5rem;
+		transform: rotate(-3deg);
+	}
+	.note--deploy {
+		top: 0;
+		right: 0.5rem;
+		text-align: right;
+		transform: rotate(2deg);
+	}
+	.note--dark {
+		bottom: 0.25rem;
+		left: 30%;
+		transform: rotate(-1.5deg);
+	}
+	.arrows {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		overflow: visible;
+		pointer-events: none;
+		fill: none;
+		stroke: var(--nr-ink);
+		stroke-width: 2;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	/* Small screens: no room round the picture for the notes */
+	@media (max-width: 40rem) {
+		.annotated {
+			padding-block: 0;
+		}
+		.note,
+		.arrows {
+			display: none;
+		}
+	}
+</style>

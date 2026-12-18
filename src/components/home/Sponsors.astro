@@ -1,0 +1,150 @@
+---
+// Homepage: the project's active and past sponsors. IBM's note is
+// handwritten, with an arrow back to the name.
+import flowfuse from '../../assets/sponsors/flowfuse.svg';
+---
+
+<section class="nr-band nr-band--rule not-content">
+	<div class="layout">
+		<div class="intro">
+			<p class="nr-eyebrow">Sponsors</p>
+			<h2>Thank you to our sponsors.</h2>
+			<p class="lead">These organisations have supported the development of Node-RED.</p>
+		</div>
+		<div class="cards">
+			<a class="card active" href="https://flowfuse.com">
+				<span class="nr-eyebrow">Active sponsor</span>
+				<img src={flowfuse.src} alt="FlowFuse" width="194" height="34" />
+				<span class="visit">flowfuse.com →</span>
+			</a>
+			<div class="card past">
+				<span class="nr-eyebrow">Past sponsors</span>
+				<ul role="list">
+					<li class="ibm">
+						IBM
+						<span class="note">
+							<svg viewBox="0 0 30 18" aria-hidden="true">
+								<path d="M28 12 C 22 5, 12 7, 3 11" />
+								<path d="M7.9 4.6 L 3 11 L 11 11.7" />
+							</svg>
+							<span>where Node-RED was first created</span>
+						</span>
+					</li>
+					<li>Hitachi</li>
+				</ul>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.layout {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 2.5rem;
+	}
+	.intro {
+		flex: 1 1 20rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+	}
+	.intro p {
+		margin: 0;
+	}
+	h2 {
+		margin: 0;
+		font-size: clamp(1.75rem, 3.5vw, 2.125rem);
+		line-height: 1.1;
+		letter-spacing: -0.03em;
+		color: var(--sl-color-white);
+	}
+	.lead {
+		max-width: 26rem;
+		line-height: 1.55;
+		color: var(--sl-color-gray-2);
+	}
+	.cards {
+		flex: 1.4 1 30rem;
+		min-width: 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+		gap: 1rem;
+	}
+	.card {
+		display: flex;
+		flex-direction: column;
+		gap: 1.375rem;
+		padding: 1.75rem;
+		border-radius: 14px;
+	}
+	.active {
+		border: 1px solid var(--sl-color-hairline-light);
+		background: var(--nr-surface);
+		text-decoration: none;
+	}
+	.active:hover {
+		border-color: var(--sl-color-gray-3);
+	}
+	.active img {
+		width: auto;
+		height: 34px;
+		align-self: flex-start;
+	}
+	.visit {
+		font-size: var(--sl-text-sm);
+		font-weight: 600;
+		color: var(--sl-color-text-accent);
+	}
+	.past {
+		border: 1px dashed var(--sl-color-gray-5);
+	}
+	ul {
+		display: flex;
+		flex-direction: column;
+		gap: 0.625rem;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	li {
+		font-size: var(--sl-text-xl);
+		font-weight: 600;
+		letter-spacing: -0.01em;
+		color: var(--sl-color-gray-2);
+	}
+	/* The handwritten note beside "IBM" */
+	.ibm {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+	}
+	.note {
+		display: flex;
+		align-items: center;
+		gap: 0.25rem;
+		font-family: var(--font-hand);
+		font-size: 1.125rem;
+		font-weight: 400;
+		line-height: 1.1;
+		letter-spacing: 0;
+		color: var(--nr-ink);
+		transform: rotate(-3deg);
+	}
+	.note svg {
+		flex-shrink: 0;
+		width: 1.875rem;
+		height: 1.125rem;
+		/* Aim at the middle of "IBM" rather than its baseline */
+		margin-top: -0.5rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.note span {
+		max-width: 10rem;
+	}
+</style>

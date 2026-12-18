@@ -1,0 +1,185 @@
+---
+// Homepage: install commands for each platform, in Starlight's tabs and code
+// blocks (with copy buttons). The commands match the Getting Started guides.
+// Each block has room for two lines, so switching tabs doesn't resize it.
+//
+// Styled as a terminal window: the tabs sit in its
+// title bar (replacing the code blocks' own), and its window stays dark in
+// both site themes, with the commands in plain grey.
+import { Code, TabItem, Tabs } from '@astrojs/starlight/components';
+
+const platforms = [
+	{ label: 'npm', code: 'sudo npm install -g node-red\nnode-red', guide: '/docs/getting-started/local' },
+	{
+		label: 'Raspberry Pi',
+		code: 'bash <(curl -sL https://github.com/node-red/linux-installers/releases/latest/download/install-update-nodered-deb)',
+		guide: '/docs/getting-started/raspberrypi',
+	},
+	{
+		label: 'Docker',
+		code: 'docker run -it -p 1880:1880 -v node_red_data:/data --name mynodered nodered/node-red',
+		guide: '/docs/getting-started/docker',
+	},
+];
+---
+
+<section class="nr-band">
+	<div class="panel">
+		<div class="intro not-content">
+			<h2>Running in a few minutes.</h2>
+			<p>
+				Pick where you want to run it. The <a href="/docs/getting-started">install guides</a> cover each step.
+			</p>
+		</div>
+		<div class="commands">
+			<Tabs syncKey="install-platform">
+				{
+					platforms.map(({ label, code, guide }) => (
+						<TabItem label={label}>
+							<Code code={code} lang="bash" wrap />
+							<p class="after">
+								Then open <code>http://localhost:1880</code> in your browser. <a href={guide}>Full guide →</a>
+							</p>
+						</TabItem>
+					))
+				}
+			</Tabs>
+		</div>
+	</div>
+</section>
+
+<style>
+	/* No panel of its own: it sits on the page's grid, lined up with the other sections */
+	.panel {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 2.5rem 3.5rem;
+	}
+	.intro {
+		flex: 1 1 20rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+	}
+	.intro h2 {
+		margin: 0;
+		font-size: clamp(1.75rem, 3.5vw, 2.125rem);
+		line-height: 1.1;
+		letter-spacing: -0.03em;
+		color: var(--sl-color-white);
+	}
+	.intro p {
+		margin: 0;
+		line-height: 1.55;
+		color: var(--sl-color-gray-2);
+	}
+	.commands {
+		/* The terminal: a light title bar (like the editor picture's) over a
+		   dark window, in both site themes */
+		--nr-term-bar: #fbfaf7;
+		--nr-term-bar-border: #e9e4dc;
+		--nr-term-tab: #6b635c;
+		--nr-term-tab-current: #1f1b18;
+		--nr-term-accent: #8f0000;
+		--nr-term-bg: #1f1b18;
+		--nr-term-border: #3a322b;
+		--nr-term-text: #f2ede6;
+		--nr-term-shadow:
+			0 2px 4px rgba(31, 27, 24, 0.1),
+			0 26px 48px -18px rgba(31, 27, 24, 0.55);
+		/* The commands: one plain grey, no syntax colours */
+		--nr-term-code: #cfc6bb;
+		position: relative;
+		flex: 1 1 28rem;
+		min-width: 0;
+	}
+
+	/* No gap above the terminal (Starlight spaces out content elements) */
+	.commands :global(starlight-tabs) {
+		margin-top: 0;
+	}
+
+	/* The tabs, as the terminal's title bar (with its window dots) */
+	.commands :global(.tablist-wrapper) {
+		position: relative;
+		padding-inline-start: 3.5rem;
+		border: 1px solid var(--nr-term-bar-border);
+		border-bottom: 0;
+		border-radius: 10px 10px 0 0;
+		background: var(--nr-term-bar);
+		box-shadow: var(--nr-term-shadow);
+	}
+	.commands :global(.tablist-wrapper)::before {
+		content: '';
+		position: absolute;
+		left: 1rem;
+		top: 50%;
+		width: 2.1rem;
+		height: 0.56rem;
+		margin-top: -0.28rem;
+		background-color: #c9c1b6;
+		-webkit-mask-image: var(--ec-frm-trmIcon);
+		-webkit-mask-repeat: no-repeat;
+		mask-image: var(--ec-frm-trmIcon);
+		mask-repeat: no-repeat;
+	}
+	.commands :global([role='tablist']) {
+		margin: 0;
+		border-bottom: 0;
+	}
+	.commands :global(.tab > [role='tab']) {
+		padding: 0.625rem 0.875rem;
+		font-size: var(--sl-text-sm);
+		color: var(--nr-term-tab);
+		box-shadow: inset 0 -2px 0 transparent;
+	}
+	.commands :global(.tab > [role='tab']:hover) {
+		color: var(--nr-term-tab-current);
+	}
+	.commands :global(.tab > [role='tab'][aria-selected='true']) {
+		color: var(--nr-term-tab-current);
+		box-shadow: inset 0 -2px 0 var(--nr-term-accent);
+	}
+	.commands :global(.tablist-wrapper ~ [role='tabpanel']) {
+		margin-top: 0;
+	}
+
+	/* The code block, as the terminal's window: no title bar of its own, and
+	   dark in both site themes */
+	.commands :global(.expressive-code .frame) {
+		--ec-frm-trmBg: var(--nr-term-bg);
+		--ec-codeFg: var(--nr-term-code);
+		--ec-brdCol: var(--nr-term-border);
+		--ec-frm-inlBtnFg: var(--nr-term-text);
+		--ec-frm-inlBtnBrd: var(--nr-term-text);
+		--ec-frm-inlBtnBg: var(--nr-term-text);
+		--ec-uiSelBg: #234d708c;
+		--ec-codeSelBg: #1d3b53;
+		--button-spacing: 0.375rem;
+		box-shadow: var(--nr-term-shadow);
+	}
+	.commands :global(.expressive-code .frame .header) {
+		display: none;
+	}
+	.commands :global(.expressive-code .frame pre) {
+		border-top: 0;
+		border-radius: 0 0 10px 10px;
+	}
+	.commands :global(.expressive-code .ec-line span[style^='--']:not([class])) {
+		color: var(--nr-term-code);
+	}
+	/*
+	 * Room for two lines in every tab, so the box doesn't change height when
+	 * switching between the two-line npm commands and the one-line others.
+	 * Long commands wrap rather than scroll (a scrollbar would add height too).
+	 */
+	.commands :global(.expressive-code pre > code) {
+		display: block;
+		min-height: calc(2em * var(--ec-codeLineHt));
+	}
+	.after {
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-2);
+	}
+</style>

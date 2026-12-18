@@ -1,0 +1,494 @@
+---
+// Homepage: community nodes from the Flow Library, shown a page of cards at a
+// time (4 on wide screens, fewer on narrower ones), with a row of dots below
+// to show and choose the page; on phones, two smaller cards a page with
+// previous / next arrows and a page count instead of the dots. The pages advance on their own; that pauses on
+// hover, on keyboard focus, or with the pause button, and is off for visitors
+// who prefer reduced motion. Without JavaScript the cards are a row that
+// scrolls sideways. The nodes come from src/data/community-nodes.yml; a last
+// card links to the rest of the Flow Library.
+import YAML from 'yaml';
+import raw from '../../data/community-nodes.yml?raw';
+
+type CommunityNode = { package: string; name: string; description: string };
+const nodes: CommunityNode[] = YAML.parse(raw);
+
+const flowLibrary = 'https://flows.nodered.org';
+const nodeUrl = (pkg: string) => `${flowLibrary}/node/${pkg}`;
+---
+
+<section class="nr-band nr-band--surface nr-band--rule not-content">
+	<div class="heading">
+		<div class="intro">
+			<h2>
+				Thousands of nodes from the <span class="with-note">community.<span class="note" aria-hidden="true"><svg class="arrow-left" viewBox="0 0 30 18"><path d="M28 12 C 22 5, 12 7, 3 11" /><path d="M7.9 4.6 L 3 11 L 11 11.7" /></svg><svg class="arrow-up" viewBox="0 0 30 26"><path d="M17 25 C 12 18, 12 10, 16 3" /><path d="M10 8.5 L 16 2.5 L 21.5 8.5" /></svg>built by you</span></span>
+			</h2>
+			<p>
+				Add support for hardware, databases, protocols and online services by installing nodes from the Flow
+				Library, straight from the editor's palette manager.
+			</p>
+		</div>
+		<a class="browse" href={flowLibrary}>Browse the Flow Library →</a>
+	</div>
+
+	<nr-node-pages class="carousel">
+		<div class="viewport">
+			<ul class="track" role="list">
+				{
+					nodes.map((node) => (
+						<li class="card">
+							<a href={nodeUrl(node.package)}>
+								<span class="name">{node.name}</span>
+								<span class="package">{node.package}</span>
+								<span class="description">{node.description}</span>
+							</a>
+						</li>
+					))
+				}
+				<li class="card more">
+					<a href={flowLibrary}>
+						<span class="name">And thousands more in the Flow Library</span>
+						<span class="description">Browse every community node →</span>
+					</a>
+				</li>
+			</ul>
+		</div>
+		<div class="controls">
+			<div class="dots" role="group" aria-label="Pages of community nodes"></div>
+			<div class="arrows">
+				<button type="button" class="arrow prev" aria-label="Previous page">
+					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+						<path d="M15 18l-6-6 6-6"></path>
+					</svg>
+				</button>
+				<span class="count" aria-live="off"></span>
+				<button type="button" class="arrow next" aria-label="Next page">
+					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+						<path d="M9 18l6-6-6-6"></path>
+					</svg>
+				</button>
+			</div>
+			<button type="button" class="pause" aria-pressed="false" aria-label="Pause">
+				<svg class="icon-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+					<rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect>
+				</svg>
+				<svg class="icon-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+					<path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"></path>
+				</svg>
+			</button>
+		</div>
+	</nr-node-pages>
+</section>
+
+<script>
+	const ADVANCE_MS = 6000;
+	const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+	class NodePages extends HTMLElement {
+		page = 0;
+		pages = 1;
+		paused = false;
+		track!: HTMLElement;
+		cards!: HTMLElement[];
+		dots!: HTMLElement;
+		count!: HTMLElement;
+
+		connectedCallback() {
+			this.track = this.querySelector('.track')!;
+			this.cards = [...this.querySelectorAll<HTMLElement>('.card')];
+			this.dots = this.querySelector('.dots')!;
+			this.count = this.querySelector('.count')!;
+			this.setAttribute('data-enhanced', '');
+			this.querySelector('.prev')!.addEventListener('click', () => this.show(this.page - 1, true));
+			this.querySelector('.next')!.addEventListener('click', () => this.show(this.page + 1, true));
+
+			const pause = this.querySelector<HTMLButtonElement>('.pause')!;
+			pause.addEventListener('click', () => {
+				this.paused = !this.paused;
+				this.toggleAttribute('data-paused', this.paused);
+				pause.setAttribute('aria-pressed', String(this.paused));
+				pause.setAttribute('aria-label', this.paused ? 'Play' : 'Pause');
+			});
+
+			let frame = 0;
+			window.addEventListener('resize', () => {
+				cancelAnimationFrame(frame);
+				frame = requestAnimationFrame(() => this.layout());
+			});
+			this.layout();
+
+			setInterval(() => {
+				const busy = this.matches(':hover') || this.contains(document.activeElement);
+				if (!this.paused && !busy && !reducedMotion.matches && this.pages > 1) {
+					this.show(this.page + 1);
+				}
+			}, ADVANCE_MS);
+		}
+
+		/** Cards per page, set by CSS (--per-page) for the current width. */
+		perPage() {
+			return Number(getComputedStyle(this).getPropertyValue('--per-page')) || 1;
+		}
+
+		/** Works out the pages for the current width and redraws the dots. */
+		layout() {
+			const per = this.perPage();
+			const pages = Math.ceil(this.cards.length / per);
+			if (pages !== this.pages || !this.dots.childElementCount) {
+				this.pages = pages;
+				this.dots.replaceChildren(
+					...Array.from({ length: pages }, (_, i) => {
+						const dot = document.createElement('button');
+						dot.type = 'button';
+						dot.className = 'dot';
+						dot.setAttribute('aria-label', `Page ${i + 1} of ${pages}`);
+						dot.addEventListener('click', () => this.show(i, true));
+						return dot;
+					})
+				);
+			}
+			this.show(Math.min(this.page, pages - 1));
+		}
+
+		/**
+		 * Shows a page (wrapping round at the ends). The page count is read out
+		 * to screen readers only when the visitor changed the page, not on
+		 * every automatic advance.
+		 */
+		show(page: number, byVisitor = false) {
+			this.count.setAttribute('aria-live', byVisitor ? 'polite' : 'off');
+			const per = this.perPage();
+			this.page = (page + this.pages) % this.pages;
+			this.track.style.setProperty('--page', String(this.page));
+			// Cards on other pages can't be reached with the keyboard
+			this.cards.forEach((card, i) => {
+				card.inert = Math.floor(i / per) !== this.page;
+			});
+			[...this.dots.children].forEach((dot, i) => {
+				dot.toggleAttribute('aria-current', i === this.page);
+			});
+			this.count.textContent = `${this.page + 1} / ${this.pages}`;
+			this.toggleAttribute('data-single-page', this.pages < 2);
+		}
+	}
+	customElements.define('nr-node-pages', NodePages);
+</script>
+
+<style>
+	.heading {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 1rem 2rem;
+		margin-bottom: 2rem;
+	}
+	.intro {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+		max-width: 40rem;
+	}
+	h2 {
+		margin: 0;
+		font-size: clamp(2rem, 4vw, 2.5rem);
+		line-height: 1.1;
+		letter-spacing: -0.03em;
+		color: var(--sl-color-white);
+	}
+	/*
+	 * Handwritten note by "community.": to its right on wide screens, with an
+	 * arrow back to it; below it, pointing up, where there's no room beside it.
+	 */
+	.with-note {
+		position: relative;
+		display: inline-block;
+	}
+	.note {
+		position: absolute;
+		display: flex;
+		font-family: var(--font-hand);
+		font-size: 1.1875rem;
+		font-weight: 400;
+		line-height: 1.1;
+		letter-spacing: 0;
+		white-space: nowrap;
+		color: var(--nr-ink);
+	}
+	.note svg {
+		flex-shrink: 0;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.note .arrow-left {
+		width: 1.875rem;
+		height: 1.125rem;
+	}
+	.note .arrow-up {
+		width: 1.875rem;
+		height: 1.625rem;
+	}
+	@media (min-width: 64rem) {
+		.note {
+			left: calc(100% + 0.5rem);
+			top: 50%;
+			align-items: center;
+			gap: 0.25rem;
+			transform: translateY(-50%) rotate(-3deg);
+		}
+		.note .arrow-up {
+			display: none;
+		}
+	}
+	@media (max-width: 63.99rem) {
+		h2 {
+			margin-bottom: 2.25rem;
+		}
+		.note {
+			top: calc(100% - 0.125rem);
+			right: 0;
+			flex-direction: column;
+			align-items: center;
+			transform: rotate(-3deg);
+		}
+		.note .arrow-left {
+			display: none;
+		}
+	}
+	.intro p {
+		margin: 0;
+		line-height: 1.55;
+		color: var(--sl-color-gray-2);
+	}
+	.browse {
+		font-weight: 600;
+		text-decoration: none;
+	}
+
+	/* Cards per page for the width; the script reads this */
+	.carousel {
+		--per-page: 2;
+		--gap: 0.75rem;
+		display: block;
+	}
+	@media (min-width: 36rem) {
+		.carousel {
+			--gap: 1rem;
+		}
+	}
+	@media (min-width: 52rem) {
+		.carousel {
+			--per-page: 3;
+		}
+	}
+	@media (min-width: 66rem) {
+		.carousel {
+			--per-page: 4;
+		}
+	}
+
+	/* Without the script: a row that scrolls sideways */
+	.viewport {
+		overflow-x: auto;
+	}
+	.carousel[data-enhanced] .viewport {
+		overflow: hidden;
+	}
+	.track {
+		--page: 0;
+		display: flex;
+		gap: var(--gap);
+		margin: 0;
+		padding: 0.25rem 0;
+		list-style: none;
+		transform: translateX(calc(var(--page) * -1 * (100% + var(--gap))));
+		transition: transform 0.5s ease;
+	}
+	.card {
+		flex: 0 0 calc((100% - (var(--per-page) - 1) * var(--gap)) / var(--per-page));
+		min-width: 0;
+	}
+	.card a {
+		display: flex;
+		flex-direction: column;
+		gap: 0.375rem;
+		height: 100%;
+		padding: 1.25rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		border-radius: 12px;
+		background: var(--sl-color-bg);
+		color: var(--sl-color-gray-2);
+		text-decoration: none;
+	}
+	.card a:hover,
+	.card a:focus-visible {
+		border-color: var(--sl-color-gray-3);
+	}
+	/* The last card: a call to action rather than a node */
+	.more a {
+		justify-content: center;
+		border-color: var(--sl-color-accent-low);
+		background: var(--sl-color-accent-low);
+	}
+	.more a:hover,
+	.more a:focus-visible {
+		border-color: var(--sl-color-accent);
+	}
+	.more .description {
+		color: var(--sl-color-text-accent);
+		font-weight: 600;
+	}
+	.name {
+		font-size: var(--sl-text-lg);
+		font-weight: 600;
+		letter-spacing: -0.01em;
+		color: var(--sl-color-white);
+	}
+	.package {
+		font-family: var(--sl-font-mono);
+		font-size: var(--sl-text-xs);
+		color: var(--sl-color-gray-3);
+		overflow-wrap: anywhere;
+	}
+	.description {
+		margin-top: 0.375rem;
+		font-size: var(--sl-text-sm);
+		line-height: 1.5;
+	}
+
+	/* Phones: smaller cards, two to a page */
+	@media (max-width: 35.99rem) {
+		.card a {
+			gap: 0.25rem;
+			padding: 0.875rem;
+			border-radius: 10px;
+		}
+		.name {
+			font-size: var(--sl-text-base);
+		}
+		.description {
+			margin-top: 0.25rem;
+			font-size: var(--sl-text-xs);
+		}
+	}
+
+	/* The dots and pause button (only with the script) */
+	.controls {
+		display: none;
+	}
+	.carousel[data-enhanced] .controls {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.75rem;
+		margin-top: 1.5rem;
+	}
+	.carousel[data-single-page] .controls {
+		display: none;
+	}
+	.dots {
+		display: flex;
+		align-items: center;
+	}
+	/* Phones: previous / next arrows and a page count instead of the dots */
+	.arrows {
+		display: none;
+		align-items: center;
+		gap: 0.5rem;
+	}
+	@media (max-width: 35.99rem) {
+		.dots {
+			display: none;
+		}
+		.arrows {
+			display: flex;
+		}
+	}
+	.arrow {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		padding: 0;
+		border: 1px solid var(--sl-color-hairline-light);
+		border-radius: 50%;
+		background: var(--sl-color-bg);
+		color: var(--sl-color-gray-2);
+		cursor: pointer;
+	}
+	.arrow:hover {
+		color: var(--sl-color-white);
+		border-color: var(--sl-color-gray-3);
+	}
+	.count {
+		min-width: 3.5rem;
+		text-align: center;
+		font-family: var(--sl-font-mono);
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-2);
+	}
+	.dots :global(.dot) {
+		/* A large target around a small dot */
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 1.75rem;
+		height: 1.75rem;
+		padding: 0;
+		border: 0;
+		background: none;
+		cursor: pointer;
+	}
+	.dots :global(.dot)::before {
+		content: '';
+		width: 0.5rem;
+		height: 0.5rem;
+		border-radius: 999px;
+		background: var(--sl-color-gray-5);
+		transition:
+			width 0.3s ease,
+			background-color 0.3s ease;
+	}
+	.dots :global(.dot:hover)::before {
+		background: var(--sl-color-gray-3);
+	}
+	.dots :global(.dot[aria-current])::before {
+		width: 1.25rem;
+		background: var(--sl-color-accent);
+	}
+	.pause {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 1.75rem;
+		height: 1.75rem;
+		padding: 0;
+		border: 1px solid var(--sl-color-hairline-light);
+		border-radius: 50%;
+		background: transparent;
+		color: var(--sl-color-gray-3);
+		cursor: pointer;
+	}
+	.pause:hover {
+		color: var(--sl-color-white);
+		border-color: var(--sl-color-gray-3);
+	}
+	.carousel:not([data-paused]) .icon-play,
+	.carousel[data-paused] .icon-pause {
+		display: none;
+	}
+
+	/* Reduced motion: no auto-advance (so no pause button) and no slide */
+	@media (prefers-reduced-motion: reduce) {
+		.track {
+			transition: none;
+		}
+		.pause {
+			display: none;
+		}
+	}
+</style>
