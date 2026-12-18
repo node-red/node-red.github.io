@@ -98,6 +98,10 @@ export default defineConfig({
 				// replace it.
 				{ tag: 'meta', attrs: { property: 'og:image', content: 'https://nodered.org/og/home.png' } },
 				{ tag: 'meta', attrs: { name: 'twitter:image', content: 'https://nodered.org/og/home.png' } },
+				// Favicons: Starlight adds /favicon.svg (the Node-RED icon); these
+				// cover browsers without SVG favicons, and home-screen bookmarks
+				{ tag: 'link', attrs: { rel: 'icon', href: '/favicon.ico', sizes: '64x64' } },
+				{ tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
 				// Plausible analytics, as on the Jekyll site
 				{
 					tag: 'script',
