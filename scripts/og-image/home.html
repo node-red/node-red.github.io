@@ -1,0 +1,158 @@
+<!doctype html>
+<!--
+  The site's sharing image (1200 x 630), shown when a link to nodered.org is
+  posted on Slack, the forum, LinkedIn and so on. Rendered to
+  public/og/home.png by scripts/make-og-image.mjs; edit this file, then run
+  `npm run og-image`.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+	@font-face {
+		font-family: 'Schibsted Grotesk';
+		src: url('../../node_modules/@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2') format('woff2');
+		font-weight: 400 900;
+	}
+	@font-face {
+		font-family: 'Geist Mono';
+		src: url('../../node_modules/@fontsource/geist-mono/files/geist-mono-latin-400-normal.woff2') format('woff2');
+		font-weight: 400;
+	}
+	@font-face {
+		font-family: 'Roboto Slab';
+		src: url('../../node_modules/@fontsource-variable/roboto-slab/files/roboto-slab-latin-wght-normal.woff2') format('woff2');
+		font-weight: 100 900;
+	}
+	* { box-sizing: border-box; }
+	html, body { margin: 0; }
+	body {
+		width: 1200px;
+		height: 630px;
+		overflow: hidden;
+		position: relative;
+		background: #fbfaf7;
+		color: #1f1b18;
+		font-family: 'Schibsted Grotesk', sans-serif;
+	}
+	.text {
+		position: absolute;
+		left: 72px;
+		top: 72px;
+		bottom: 64px;
+		width: 520px;
+		display: flex;
+		flex-direction: column;
+	}
+	.brand {
+		display: flex;
+		align-items: center;
+		gap: 16px;
+		font-family: 'Roboto Slab', serif;
+		font-size: 34px;
+		color: #8f0000;
+	}
+	.brand img { width: 52px; height: 52px; }
+	h1 {
+		margin: 56px 0 0;
+		font-size: 92px;
+		line-height: 0.98;
+		letter-spacing: -0.035em;
+		font-weight: 700;
+	}
+	.tagline {
+		margin: 28px 0 0;
+		font-family: 'Geist Mono', monospace;
+		font-size: 23px;
+		line-height: 1.45;
+		color: #6b635c;
+	}
+	.url {
+		margin-top: auto;
+		font-family: 'Geist Mono', monospace;
+		font-size: 22px;
+		color: #8f0000;
+	}
+
+	/* The editor, running off the right edge */
+	.editor {
+		position: absolute;
+		left: 640px;
+		top: 118px;
+		width: 640px;
+		height: 400px;
+		background: #ffffff;
+		border: 1px solid #e9e4dc;
+		border-radius: 18px;
+		overflow: hidden;
+		box-shadow: 0 2px 4px rgba(31, 27, 24, 0.06), 0 32px 64px -32px rgba(31, 27, 24, 0.3);
+	}
+	.titlebar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		height: 52px;
+		padding: 0 18px;
+		background: #fbfaf7;
+		border-bottom: 1px solid #e9e4dc;
+		font-size: 17px;
+		color: #6b635c;
+	}
+	.tabs { display: flex; gap: 22px; }
+	.tabs b { color: #1f1b18; font-weight: 600; }
+	.deploy {
+		margin-right: 60px;
+		padding: 5px 14px;
+		border-radius: 7px;
+		background: #8f0000;
+		color: #ffffff;
+		font-size: 16px;
+		font-weight: 600;
+	}
+	.workspace {
+		height: 348px;
+		background-color: #ffffff;
+		background-image: radial-gradient(#e3ded6 1.3px, transparent 1.3px);
+		background-size: 24px 24px;
+	}
+	.workspace svg { display: block; }
+</style>
+</head>
+<body>
+	<div class="text">
+		<div class="brand"><img src="../../src/assets/node-red-icon.svg" alt="">Node-RED</div>
+		<h1>Wire up anything.</h1>
+		<p class="tagline">Low-code programming for event-driven applications</p>
+		<div class="url">nodered.org</div>
+	</div>
+
+	<div class="editor">
+		<div class="titlebar">
+			<span class="tabs"><b>Front door</b><span>Garden</span></span>
+			<span class="deploy">Deploy</span>
+		</div>
+		<div class="workspace">
+			<svg width="640" height="348" viewBox="0 0 640 348">
+				<g stroke="#a39b92" stroke-width="2.5" fill="none">
+					<path d="M190 110 C 236 110, 222 190, 262 190"></path>
+					<path d="M422 190 C 458 190, 444 112, 478 112"></path>
+					<path d="M422 190 C 458 190, 444 268, 478 268"></path>
+				</g>
+				<circle cx="226" cy="150" r="6.5" fill="#8f0000"></circle>
+				<circle cx="452" cy="236" r="6.5" fill="#8f0000"></circle>
+				<g font-family="Schibsted Grotesk, sans-serif" font-size="18" fill="#1f1b18">
+					<rect x="36" y="88" width="154" height="44" rx="7" fill="#d8bfd8" stroke="#a98aa9"></rect>
+					<text x="54" y="116">doorbell</text>
+					<rect x="262" y="168" width="160" height="44" rx="7" fill="#e2d96e" stroke="#b5ac45"></rect>
+					<text x="280" y="196">after sunset?</text>
+					<rect x="478" y="90" width="150" height="44" rx="7" fill="#e7e7ae" stroke="#b9b97e"></rect>
+					<text x="496" y="118">light</text>
+					<rect x="478" y="246" width="150" height="44" rx="7" fill="#87a980" stroke="#5f8257"></rect>
+					<text x="496" y="274">notify</text>
+				</g>
+				<text x="36" y="158" font-family="Geist Mono, monospace" font-size="14" fill="#6b635c">home/doorbell</text>
+			</svg>
+		</div>
+	</div>
+</body>
+</html>

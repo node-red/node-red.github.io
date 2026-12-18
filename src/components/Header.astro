@@ -1,0 +1,122 @@
+---
+// Starlight's header, plus a menu for phones on pages without a sidebar (the
+// homepage and the blog). On those pages Starlight shows no menu button, and
+// the header's Docs / Blog / About links are hidden at that width. The menu
+// matches the docs pages' mobile menu: a round button at the top right that
+// opens a panel with the site links, the social links and the theme toggle.
+import { Icon } from '@astrojs/starlight/components';
+import Default from '@astrojs/starlight/components/Header.astro';
+import SocialIcons from './SocialIcons.astro';
+import ThemeSelect from './ThemeSelect.astro';
+
+const { hasSidebar } = Astro.locals.starlightRoute;
+---
+
+<Default><slot /></Default>
+{
+	!hasSidebar && (
+		<div class="site-menu print:hidden">
+			<button type="button" popovertarget="nr-site-menu" aria-label="Menu" aria-controls="nr-site-menu">
+				<Icon name="bars" class="open-menu" />
+				<Icon name="close" class="close-menu" />
+			</button>
+			<div id="nr-site-menu" popover class="panel">
+				<div class="links">
+					<SocialIcons />
+				</div>
+				<ThemeSelect />
+			</div>
+		</div>
+	)
+}
+
+<style>
+	/* Room for the menu button, as Starlight leaves on pages with a sidebar */
+	@media (max-width: 49.99rem) {
+		:global(:root:not([data-has-sidebar]) .header) {
+			padding-inline-end: calc(var(--sl-nav-gap) + var(--sl-nav-pad-x) + var(--sl-menu-button-size));
+		}
+	}
+
+	.site-menu {
+		display: contents;
+	}
+	/* Phones only: wide screens show the links in the header itself. (Set here
+	   rather than with Starlight's md:sl-hidden class, which the rule above
+	   would override.) */
+	@media (min-width: 50rem) {
+		.site-menu {
+			display: none;
+		}
+	}
+
+	/* The same look as Starlight's mobile menu button */
+	button {
+		position: fixed;
+		top: calc((var(--sl-nav-height) - var(--sl-menu-button-size)) / 2);
+		inset-inline-end: var(--sl-nav-pad-x);
+		z-index: var(--sl-z-index-navbar);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: var(--sl-menu-button-size);
+		height: var(--sl-menu-button-size);
+		padding: 0.5rem;
+		border: 0;
+		border-radius: 50%;
+		background-color: var(--sl-color-white);
+		color: var(--sl-color-black);
+		box-shadow: var(--sl-shadow-md);
+		cursor: pointer;
+	}
+	:global([data-theme='light']) button {
+		background-color: var(--sl-color-black);
+		color: var(--sl-color-white);
+	}
+	button:has(~ :popover-open) {
+		background-color: var(--sl-color-gray-2);
+		box-shadow: none;
+	}
+	:global([data-theme='light']) button:has(~ :popover-open) {
+		background-color: var(--sl-color-gray-5);
+	}
+	button:has(~ :popover-open) :global(.open-menu),
+	button:not(:has(~ :popover-open)) :global(.close-menu) {
+		display: none;
+	}
+
+	/* The menu: a panel under the header */
+	.panel {
+		position: fixed;
+		inset: var(--sl-nav-height) 0 auto 0;
+		width: 100%;
+		margin: 0;
+		padding: 1.25rem var(--sl-nav-pad-x) 1.5rem;
+		border: 0;
+		border-bottom: 1px solid var(--sl-color-hairline-shade);
+		background-color: var(--sl-color-bg-nav);
+		color: var(--sl-color-text);
+		box-shadow: var(--sl-shadow-md);
+	}
+	.panel:popover-open {
+		display: flex;
+		flex-direction: column;
+		gap: 1.25rem;
+	}
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 1rem;
+	}
+	/* The site links stacked and larger, as the panel's main content */
+	.links :global(.nr-site-nav) {
+		flex-direction: column;
+		gap: 0.75rem;
+		width: 100%;
+		margin: 0;
+	}
+	.links :global(.nr-site-nav a) {
+		font-size: var(--sl-text-lg);
+	}
+</style>

@@ -1,0 +1,82 @@
+---
+// A blog post, at /blog/YYYY/MM/DD/<slug> as on the Jekyll site.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { render } from 'astro:content';
+import { formatDate, getPosts, postAuthor, postUrl } from '../../../../../lib/blog';
+
+export async function getStaticPaths() {
+	const posts = await getPosts();
+	return posts.map((post, i) => {
+		const [year, month, day, slug] = postUrl(post).split('/').slice(2);
+		return {
+			params: { year, month, day, slug },
+			// Posts are newest first, so the next post is the one before it
+			props: { post, newer: posts[i - 1], older: posts[i + 1] },
+		};
+	});
+}
+
+const { post, newer, older } = Astro.props;
+const { Content, headings } = await render(post);
+const author = postAuthor(post);
+const image = post.data.image && new URL(post.data.image, Astro.site).href;
+---
+
+<StarlightPage
+	frontmatter={{
+		title: post.data.title,
+		description: post.data.description ?? post.data.excerpt,
+		prev: older ? { link: postUrl(older), label: older.data.title } : false,
+		next: newer ? { link: postUrl(newer), label: newer.data.title } : false,
+		head: [
+			...(post.data.head ?? []),
+			...(image
+				? [
+						{ tag: 'meta', attrs: { property: 'og:image', content: image } },
+						{ tag: 'meta', attrs: { name: 'twitter:image', content: image } },
+					]
+				: []),
+		],
+	}}
+	hasSidebar={false}
+	headings={headings}
+>
+	<p class="nr-post-meta">
+		<time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
+		{
+			author && (
+				<>
+					{' · '}
+					{author.url ? <a href={author.url}>{author.name}</a> : author.name}
+				</>
+			)
+		}
+		{' · '}
+		<a href="/blog">All posts</a>
+	</p>
+
+	<Content />
+
+	<aside class="nr-post-footer">
+		To comment or leave feedback on this post, get in contact on the{' '}
+		<a href="https://discourse.nodered.org">forum</a> or join the conversation on{' '}
+		<a href="/slack">Slack</a>.
+	</aside>
+</StarlightPage>
+
+<style>
+	.nr-post-meta {
+		color: var(--sl-color-gray-3);
+		font-size: var(--sl-text-sm);
+	}
+	.nr-post-meta a {
+		color: inherit;
+	}
+	.nr-post-footer {
+		margin-top: 3rem;
+		padding-top: 1rem;
+		border-top: 1px solid var(--sl-color-gray-5);
+		color: var(--sl-color-gray-3);
+		font-size: var(--sl-text-sm);
+	}
+</style>

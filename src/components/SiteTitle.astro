@@ -1,0 +1,52 @@
+---
+// Starlight's site title, followed by a pill showing the latest Node-RED
+// release, linked to its release notes on GitHub. The version is read from
+// npm at build time (src/lib/latest-release.ts); if that fails the pill is
+// left out.
+import Default from '@astrojs/starlight/components/SiteTitle.astro';
+import { latestRelease } from '../lib/latest-release';
+
+const release = await latestRelease();
+---
+
+<span class="title-row">
+	<Default />
+	{
+		release && (
+			<a class="release" href={release.url} title={`Release notes for Node-RED ${release.version}`}>
+				<span class="sr-only">Latest release: </span>v{release.version}
+			</a>
+		)
+	}
+</span>
+
+<style>
+	.title-row {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		min-width: 0;
+	}
+	.release {
+		flex-shrink: 0;
+		padding: 0.125rem 0.5rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		border-radius: 999px;
+		font-family: var(--sl-font-mono);
+		font-size: var(--sl-text-xs);
+		line-height: 1.5;
+		color: var(--sl-color-gray-2);
+		text-decoration: none;
+		white-space: nowrap;
+	}
+	.release:hover {
+		border-color: var(--sl-color-gray-3);
+		color: var(--sl-color-white);
+	}
+	/* Phones need the room for the title */
+	@media (max-width: 28rem) {
+		.release {
+			display: none;
+		}
+	}
+</style>

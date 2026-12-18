@@ -1,0 +1,91 @@
+---
+// Replaces Starlight's theme select (Dark / Light / Auto) with a single icon
+// button that switches between light and dark. The icon shows the current
+// theme. Until the visitor chooses, the site follows their system setting,
+// as Starlight's "Auto" did.
+//
+// Uses Starlight's storage key and values ('light', 'dark', or '' for the
+// system setting), so Starlight's script in <head> still applies the saved
+// theme before the page is drawn.
+import { Icon } from '@astrojs/starlight/components';
+---
+
+<nr-theme-toggle>
+	<button type="button" class="toggle" aria-label="Dark theme" aria-pressed="false">
+		<Icon name="sun" class="icon-light" size="1.25rem" />
+		<Icon name="moon" class="icon-dark" size="1.25rem" />
+	</button>
+</nr-theme-toggle>
+
+<script>
+	type Theme = 'light' | 'dark';
+	const storageKey = 'starlight-theme';
+	const systemLight = matchMedia('(prefers-color-scheme: light)');
+
+	const storedTheme = (): Theme | undefined => {
+		try {
+			const value = localStorage.getItem(storageKey);
+			return value === 'light' || value === 'dark' ? value : undefined;
+		} catch {
+			return undefined;
+		}
+	};
+	const currentTheme = (): Theme => storedTheme() ?? (systemLight.matches ? 'light' : 'dark');
+
+	/** Applies a theme and updates every toggle (the header and the mobile menu each have one). */
+	function applyTheme(theme: Theme) {
+		document.documentElement.dataset.theme = theme;
+		for (const button of document.querySelectorAll('nr-theme-toggle button')) {
+			const dark = theme === 'dark';
+			button.setAttribute('aria-pressed', String(dark));
+			button.setAttribute('title', dark ? 'Switch to light theme' : 'Switch to dark theme');
+		}
+	}
+
+	class ThemeToggle extends HTMLElement {
+		connectedCallback() {
+			applyTheme(currentTheme());
+			this.querySelector('button')?.addEventListener('click', () => {
+				const next: Theme = currentTheme() === 'dark' ? 'light' : 'dark';
+				try {
+					localStorage.setItem(storageKey, next);
+				} catch {}
+				applyTheme(next);
+			});
+		}
+	}
+	customElements.define('nr-theme-toggle', ThemeToggle);
+
+	// Follow the system setting until the visitor has chosen a theme
+	systemLight.addEventListener('change', () => {
+		if (!storedTheme()) applyTheme(currentTheme());
+	});
+</script>
+
+<style>
+	nr-theme-toggle {
+		display: flex;
+	}
+	.toggle {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 2.25rem;
+		height: 2.25rem;
+		padding: 0;
+		border: 0;
+		border-radius: 0.5rem;
+		background: transparent;
+		color: var(--sl-color-gray-2);
+		cursor: pointer;
+	}
+	.toggle:hover {
+		background: var(--sl-color-gray-6);
+		color: var(--sl-color-white);
+	}
+	/* Show the current theme's icon */
+	:global([data-theme='dark']) .icon-light,
+	:global([data-theme='light']) .icon-dark {
+		display: none;
+	}
+</style>
