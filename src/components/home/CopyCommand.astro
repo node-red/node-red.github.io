@@ -1,0 +1,128 @@
+---
+// A one-line shell command with a copy button, for the homepage hero.
+interface Props {
+	command: string;
+}
+const { command } = Astro.props;
+---
+
+<div class="command not-content">
+	<code><span class="prompt" aria-hidden="true">$ </span>{command}</code>
+	<button type="button" data-copy={command} aria-label="Copy command">
+		<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+			<rect x="9" y="9" width="12" height="12" rx="2"></rect>
+			<path d="M5 15V5a2 2 0 0 1 2-2h10"></path>
+		</svg>
+	</button>
+	<span class="status" role="status"></span>
+</div>
+
+<script>
+	// Matches the copy buttons on Expressive Code blocks (e.g. the install
+	// steps further down): a "Copied!" tooltip that fades in beside the button.
+	for (const button of document.querySelectorAll<HTMLButtonElement>('.command button[data-copy]')) {
+		const status = button.parentElement?.querySelector<HTMLElement>('.status');
+		let hideTimer: ReturnType<typeof setTimeout> | undefined;
+		const hide = () => status?.classList.remove('show');
+		button.addEventListener('click', async () => {
+			try {
+				await navigator.clipboard.writeText(button.dataset.copy ?? '');
+			} catch {
+				return;
+			}
+			if (!status) return;
+			status.textContent = 'Copied!';
+			status.classList.add('show');
+			clearTimeout(hideTimer);
+			hideTimer = setTimeout(hide, 1500);
+		});
+		button.addEventListener('blur', hide);
+		status?.addEventListener('transitionend', () => {
+			if (!status.classList.contains('show')) status.textContent = '';
+		});
+	}
+</script>
+
+<style>
+	.command {
+		position: relative;
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		max-width: 28rem;
+		padding: 4px 4px 4px 16px;
+		border-radius: 10px;
+		background: var(--nr-tint);
+		font-family: var(--sl-font-mono);
+		font-size: var(--sl-text-sm);
+	}
+	code {
+		flex: 1;
+		min-width: 0;
+		overflow-x: auto;
+		white-space: nowrap;
+		background: none;
+		padding: 0;
+		color: var(--sl-color-white);
+	}
+	.prompt {
+		color: var(--sl-color-gray-3);
+	}
+	button {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 44px;
+		height: 44px;
+		flex-shrink: 0;
+		border: 0;
+		border-radius: 8px;
+		background: transparent;
+		color: var(--sl-color-gray-2);
+		cursor: pointer;
+	}
+	button:hover {
+		color: var(--sl-color-white);
+	}
+	/* The "Copied!" tooltip, styled like Expressive Code's */
+	.status {
+		--arrow: 0.35rem;
+		position: absolute;
+		top: 50%;
+		right: calc(4px + 44px + var(--arrow) + 2px);
+		padding: 0.125rem 0.75rem;
+		border-radius: 0.2rem;
+		background: var(--nr-copied);
+		color: white;
+		font-family: var(--sl-font);
+		font-size: var(--sl-text-sm);
+		white-space: nowrap;
+		pointer-events: none;
+		user-select: none;
+		-webkit-user-select: none;
+		opacity: 0;
+		transform: translate3d(0, calc(-50% + 0.25rem), 0);
+		transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
+	}
+	.status::after {
+		content: '';
+		position: absolute;
+		top: calc(50% - var(--arrow));
+		right: calc(-2 * (var(--arrow) - 0.5px));
+		border: var(--arrow) solid transparent;
+		border-left-color: var(--nr-copied);
+	}
+	.status.show {
+		opacity: 1;
+		transform: translate3d(0, -50%, 0);
+	}
+	.status:empty {
+		visibility: hidden;
+	}
+	.command {
+		--nr-copied: #158744;
+	}
+	:global(:root[data-theme='light']) .command {
+		--nr-copied: #078662;
+	}
+</style>

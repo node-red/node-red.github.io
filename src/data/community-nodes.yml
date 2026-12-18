@@ -1,0 +1,56 @@
+# Community nodes shown in the carousel on the homepage
+# (src/components/home/CommunityNodes.astro), in this order.
+#
+#   package:      the npm package name; the card links to its Flow Library page,
+#                 https://flows.nodered.org/node/<package>
+#   name:         a short display name
+#   description:  one line, shown on the card
+#
+# A starting selection of widely used nodes: review the list and wording.
+
+- package: '@flowfuse/node-red-dashboard'
+  name: Dashboard 2.0
+  description: Build interactive dashboards and user interfaces for your flows.
+
+- package: node-red-node-sqlite
+  name: SQLite
+  description: Store and query data in a local SQLite database.
+
+- package: node-red-node-email
+  name: Email
+  description: Send email, and receive it from IMAP or POP3 servers.
+
+- package: node-red-node-serialport
+  name: Serial port
+  description: Talk to devices connected to a serial port.
+
+- package: node-red-contrib-modbus
+  name: Modbus
+  description: Read and write Modbus devices over TCP or serial.
+
+- package: node-red-contrib-opcua
+  name: OPC UA
+  description: OPC UA client and server nodes for industrial systems.
+
+- package: node-red-contrib-s7
+  name: Siemens S7
+  description: Read and write data on Siemens S7 PLCs over Ethernet.
+
+- package: node-red-contrib-uibuilder
+  name: UIBUILDER
+  description: Easily create data-driven web UI's for Node-RED.
+
+- package: node-red-contrib-influxdb
+  name: InfluxDB
+  description: Write and query time-series data in InfluxDB.
+
+- package: node-red-node-mysql
+  name: MySQL
+  description: Query a MySQL or MariaDB database from your flows.
+
+- package: node-red-contrib-telegrambot
+  name: Telegram
+  description: Send and receive messages with a Telegram bot.
+
+
+

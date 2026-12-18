@@ -1,0 +1,26 @@
+---
+// Blog index pages 2 onwards, at /blog/page/N as on the Jekyll site. Page 1
+// is /blog (src/pages/blog/index.astro).
+import BlogIndex from '../../../components/BlogIndex.astro';
+import { getPosts, POSTS_PER_PAGE } from '../../../lib/blog';
+
+export async function getStaticPaths() {
+	const posts = await getPosts();
+	const totalPages = Math.ceil(posts.length / POSTS_PER_PAGE);
+	return Array.from({ length: totalPages - 1 }, (_, i) => {
+		const page = i + 2;
+		return {
+			params: { page: String(page) },
+			props: {
+				posts: posts.slice((page - 1) * POSTS_PER_PAGE, page * POSTS_PER_PAGE),
+				page,
+				totalPages,
+			},
+		};
+	});
+}
+
+const { posts, page, totalPages } = Astro.props;
+---
+
+<BlogIndex posts={posts} page={page} totalPages={totalPages} />

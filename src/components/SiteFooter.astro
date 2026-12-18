@@ -1,0 +1,275 @@
+---
+// The footer on every page (added by src/components/PageFrame.astro): the
+// brand and site links, then the OpenJS Foundation copyright, trademark and
+// legal notices, as on the Jekyll site. Layout after fastify.dev's footer.
+// SVG so it stays sharp at small sizes (from about/resources/media)
+import logo from '../assets/node-red-icon.svg';
+
+const columns = [
+	{
+		heading: 'Docs',
+		links: [
+			{ label: 'Documentation', href: '/docs' },
+			{ label: 'Getting started', href: '/docs/getting-started' },
+			{ label: 'API reference', href: '/docs/api' },
+		],
+	},
+	{
+		heading: 'Community',
+		links: [
+			{ label: 'Forum', href: 'https://discourse.nodered.org' },
+			{ label: 'GitHub', href: 'https://github.com/node-red' },
+			{ label: 'Slack', href: '/slack' },
+			{ label: 'Flow library', href: 'https://flows.nodered.org' },
+		],
+	},
+	{
+		heading: 'Project',
+		links: [
+			{ label: 'About', href: '/about' },
+			{ label: 'Blog', href: '/blog' },
+			{ label: 'Code of conduct', href: '/about/conduct' },
+		],
+	},
+];
+
+const legal = [
+	{ label: 'The OpenJS Foundation', href: 'https://openjsf.org' },
+	{ label: 'Terms of Use', href: 'https://terms-of-use.openjsf.org' },
+	{ label: 'Privacy Policy', href: 'https://privacy-policy.openjsf.org' },
+	{ label: 'Bylaws', href: 'https://bylaws.openjsf.org' },
+	{ label: 'Trademark Policy', href: 'https://trademark-policy.openjsf.org' },
+	{ label: 'Trademark List', href: 'https://trademark-list.openjsf.org' },
+	{ label: 'Cookie Policy', href: 'https://www.linuxfoundation.org/cookies' },
+];
+---
+
+<footer class="site-footer print:hidden">
+	<div class="inner">
+		<div class="top">
+			<div class="brand">
+				<a class="wordmark" href="/">
+					<img src={logo.src} alt="" width="24" height="24" />
+					Node-RED
+				</a>
+				<p>
+					Low-code programming for event-driven applications. An <a href="https://openjsf.org">OpenJS Foundation</a> project.
+				</p>
+			</div>
+
+			<nav class="columns" aria-label="Footer">
+				{
+					columns.map(({ heading, links }) => (
+						<div>
+							<h2>{heading}</h2>
+							<ul role="list">
+								{links.map(({ label, href }) => (
+									<li>
+										<a href={href}>{label}</a>
+									</li>
+								))}
+							</ul>
+						</div>
+					))
+				}
+			</nav>
+		</div>
+
+		<div class="legal">
+			<p>
+				Copyright <a href="https://openjsf.org">OpenJS Foundation</a> and Node-RED contributors. All rights reserved.
+				The <a href="https://openjsf.org">OpenJS Foundation</a> has registered trademarks and uses trademarks. For a list
+				of trademarks of the <a href="https://openjsf.org">OpenJS Foundation</a>, please see our{' '}
+				<a href="https://trademark-policy.openjsf.org">Trademark Policy</a> and{' '}
+				<a href="https://trademark-list.openjsf.org">Trademark List</a>. Trademarks and logos not indicated on the{' '}
+				<a href="https://trademark-list.openjsf.org">list of OpenJS Foundation trademarks</a> are trademarks™ or
+				registered® trademarks of their respective holders. Use of them does not imply any affiliation with or
+				endorsement by them.
+			</p>
+			<div class="legal-links">
+				<span class="legal-label">Legal</span>
+				<ul role="list">
+					{
+						legal.map(({ label, href }) => (
+							<li>
+								<a href={href}>{label}</a>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</div>
+	</div>
+</footer>
+
+<script>
+	// Sets --nr-footer-overlap to how much of the footer is in view, so the
+	// fixed sidebars (see workbench.css) end at the top of the footer instead
+	// of running underneath it.
+	const footer = document.querySelector<HTMLElement>('.site-footer');
+	if (footer) {
+		const root = document.documentElement;
+		let frame = 0;
+		const update = () => {
+			frame = 0;
+			const overlap = Math.max(0, window.innerHeight - footer.getBoundingClientRect().top);
+			root.style.setProperty('--nr-footer-overlap', `${overlap}px`);
+		};
+		const schedule = () => {
+			if (!frame) frame = requestAnimationFrame(update);
+		};
+		window.addEventListener('scroll', schedule, { passive: true });
+		window.addEventListener('resize', schedule);
+		update();
+	}
+</script>
+
+<style>
+	/* The footer is dark ink in both themes, as in the Workbench design */
+	.site-footer {
+		--footer-bg: #1f1b18;
+		--footer-text: #d9d2c7;
+		--footer-link: #e9e4dc;
+		--footer-muted: #a39b92;
+		--footer-rule: #3a332d;
+		/*
+		 * Full width: the footer sits in the main area, which starts after the
+		 * sidebar on docs pages, so pull it back to the window's left edge. It
+		 * stacks above the sidebars (which are fixed to the window) but below
+		 * the header; the script below shortens the sidebars so they end where
+		 * the footer begins.
+		 */
+		position: relative;
+		z-index: calc(var(--sl-z-index-menu) + 1);
+		margin-top: auto;
+		margin-inline-start: calc(-1 * var(--sl-content-inline-start, 0rem));
+		border-top: 1px solid var(--sl-color-hairline);
+		background: var(--footer-bg);
+		color: var(--footer-text);
+	}
+	.inner {
+		max-width: 75rem;
+		margin-inline: auto;
+		padding: 2.5rem 1.5rem 2rem;
+	}
+	a {
+		color: var(--footer-link);
+	}
+	a:hover {
+		color: #ffffff;
+	}
+	p {
+		margin: 0;
+	}
+	ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.top {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 2rem 3rem;
+	}
+	.brand {
+		flex: 1.3 1 17.5rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.625rem;
+	}
+	.wordmark {
+		display: flex;
+		align-items: center;
+		gap: 0.625rem;
+		align-self: flex-start;
+		color: #ffffff;
+		font-family: var(--font-title);
+		font-size: var(--sl-text-lg);
+		text-decoration: none;
+	}
+	.wordmark img {
+		width: 24px;
+		height: 24px;
+	}
+	.brand p {
+		max-width: 20rem;
+		font-size: var(--sl-text-sm);
+		line-height: 1.6;
+		color: var(--footer-muted);
+	}
+	.brand p a {
+		color: var(--footer-text);
+	}
+
+	.columns {
+		flex: 2 1 32rem;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+		gap: 2rem 1.5rem;
+	}
+	h2 {
+		margin: 0 0 0.5rem;
+		font-size: var(--sl-text-xs);
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--footer-muted);
+	}
+	/* Tighter than Starlight's body line height, which is meant for reading */
+	.columns ul {
+		display: flex;
+		flex-direction: column;
+		gap: 0.375rem;
+		font-size: var(--sl-text-sm);
+		line-height: 1.4;
+	}
+	.columns a {
+		text-decoration: none;
+	}
+
+	.legal {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+		margin-top: 2rem;
+		padding-top: 1.25rem;
+		border-top: 1px solid var(--footer-rule);
+		font-size: var(--sl-text-xs);
+		line-height: 1.65;
+		color: var(--footer-muted);
+	}
+	.legal p {
+		max-width: 60rem;
+	}
+	.legal p a {
+		color: var(--footer-text);
+	}
+	.legal-links {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.375rem 1rem;
+	}
+	.legal-label {
+		font-family: var(--sl-font-mono);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+	.legal-links ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.375rem 0;
+	}
+	.legal-links li + li::before {
+		content: '·';
+		margin-inline: 0.625rem;
+	}
+	.legal-links a {
+		color: var(--footer-text);
+		text-decoration: none;
+	}
+	.legal-links a:hover {
+		text-decoration: underline;
+	}
+</style>
