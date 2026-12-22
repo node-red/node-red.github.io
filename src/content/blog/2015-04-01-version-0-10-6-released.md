@@ -7,7 +7,7 @@ excerpt: Node-RED 0.10.6 is now available to download or npm install.
 
 Node-RED 0.10.6 is now available to [download](https://github.com/node-red/node-red/archive/0.10.6.zip) or [npm install](https://npmjs.org/package/node-red).
 
-If upgrading, please read the [upgrade instructions](http://nodered.org/docs/getting-started/upgrading.html).
+If upgrading, please read the [upgrade instructions](/docs/getting-started/local#upgrading-node-red).
 
 Remember, at this time, we **do not** support Node.js v0.12 or io.js.
 
@@ -86,7 +86,7 @@ A consequence of adding this, is that, in some circumstances, the Function needs
 
     node.on('close',function() { })
 
-The [documentation](http://nodered.org/docs/writing-functions.html) has been updated to cover these things.
+The [documentation](/docs/user-guide/writing-functions) has been updated to cover these things.
 
 
 
@@ -107,7 +107,7 @@ In this release, we have now switched over our node implementations so that a me
 
 ### Node API changes
 
-We've added `onpaletteadd` and `onpaletteremove` properites to a [node's definition](http://nodered.org/docs/creating-nodes/node-html.html#node-definition). If a node makes any contribution to the UI, it should be done within the `onpaletteadd` function, and removed within the `onpaletteremove` function. This ensures the node can be dynamically added and removed from the palette without leaving remnants behind.
+We've added `onpaletteadd` and `onpaletteremove` properites to a [node's definition](/docs/creating-nodes/node-html#node-definition). If a node makes any contribution to the UI, it should be done within the `onpaletteadd` function, and removed within the `onpaletteremove` function. This ensures the node can be dynamically added and removed from the palette without leaving remnants behind.
 
 A node can now define multiple handlers for the `close` event, simply by calling `this.on('close',function(){...})` multiple times.
 
@@ -115,6 +115,6 @@ A node can now define multiple handlers for the `close` event, simply by calling
 
 We've also released the Node-RED command-line administration tool. This allows you to remotely add/remove/enable/disable nodes from Node-RED without having to restart.
 
-More details in the [documentation](http://nodered.org/docs/node-red-admin.html).
+More details in the [documentation](/docs/user-guide/node-red-admin).
 
-This tool makes use of the Admin API which we've had in place for a couple releases. With the release of the tool, we're now happy the API is stable enough for others to make use of. The API is documented in the new [API section of our documentation](http://nodered.org/docs/api/index.html).
+This tool makes use of the Admin API which we've had in place for a couple releases. With the release of the tool, we're now happy the API is stable enough for others to make use of. The API is documented in the new [API section of our documentation](/docs/api/).

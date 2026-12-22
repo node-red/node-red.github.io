@@ -436,6 +436,31 @@ starlight-toc a[aria-current='true'] {
 }
 
 /*
+ * Maximum width of the whole site. On wider windows the header contents,
+ * sidebar and page are centred together, with equal gutters either side,
+ * rather than the sidebar staying on the window's left edge while the
+ * content sits in the middle. The header, footer and homepage bands keep
+ * their full-width backgrounds. The gutter is measured from the window
+ * (100vw) because the header and sidebars are fixed to it.
+ */
+:root {
+	--nr-site-max-width: 90rem;
+	--nr-gutter: max(0px, (100vw - var(--nr-site-max-width)) / 2);
+}
+@media (min-width: 50rem) {
+	/* The fixed header bar (the header contents inside it are also `.header`) */
+	.page > .header {
+		padding-inline: calc(var(--sl-nav-pad-x) + var(--nr-gutter));
+	}
+	.sidebar-pane {
+		inset-inline-start: var(--nr-gutter);
+	}
+	.main-frame {
+		padding-inline: calc(var(--sl-content-inline-start, 0rem) + var(--nr-gutter)) var(--nr-gutter);
+	}
+}
+
+/*
  * Let the main area fill the window height, so the site footer
  * (src/components/SiteFooter.astro) sits at the bottom of short pages.
  */
@@ -478,9 +503,69 @@ starlight-toc a[aria-current='true'] {
 	color: var(--sl-color-text);
 }
 
+/*
+ * Asides (note, tip, caution, danger), toned to sit with the warm neutrals
+ * instead of Starlight's saturated indigo, purple, yellow and pink: slate
+ * blue, sage green, ochre and brick red (Node-RED's own red). Each sets the
+ * title and link colour, the left border and the background.
+ *
+ * Dark mode: deep backgrounds set a little lighter than the page so the boxes
+ * stand out (about 1.5:1), with a bright border and a light title and links.
+ * Body text is 10:1 or better on all four, links 6.8:1 or better.
+ */
+:root:not([data-theme='light']) .starlight-aside--note {
+	--sl-color-asides-text-accent: #b5d4fb;
+	--sl-color-asides-border: #63a0e8;
+	background-color: #28394f;
+}
+:root:not([data-theme='light']) .starlight-aside--tip {
+	--sl-color-asides-text-accent: #c2e3bd;
+	--sl-color-asides-border: #7cb87a;
+	background-color: #2c3d2c;
+}
+:root:not([data-theme='light']) .starlight-aside--caution {
+	--sl-color-asides-text-accent: #f5d9a0;
+	--sl-color-asides-border: #e0a63a;
+	background-color: #45361d;
+}
+:root:not([data-theme='light']) .starlight-aside--danger {
+	--sl-color-asides-text-accent: #f7b3aa;
+	--sl-color-asides-border: #e0574c;
+	background-color: #552b26;
+}
+/*
+ * Light mode: pale tints of the same colours, with a deep title and links.
+ * Body text is 13.8:1 or better, links 6.6:1 or better.
+ */
+:root[data-theme='light'] .starlight-aside--note {
+	--sl-color-asides-text-accent: #1f4a80;
+	--sl-color-asides-border: #4a7fc1;
+	background-color: #e1e8f1;
+}
+:root[data-theme='light'] .starlight-aside--tip {
+	--sl-color-asides-text-accent: #2c5a2a;
+	--sl-color-asides-border: #4f8a4c;
+	background-color: #e2ecdd;
+}
+:root[data-theme='light'] .starlight-aside--caution {
+	--sl-color-asides-text-accent: #6b470a;
+	--sl-color-asides-border: #b37812;
+	background-color: #f6ead0;
+}
+:root[data-theme='light'] .starlight-aside--danger {
+	--sl-color-asides-text-accent: #8f0000;
+	--sl-color-asides-border: #b3302a;
+	background-color: #f6e3e1;
+}
+
 /* Slightly rounded corners on asides (note, tip, caution, danger) */
 .starlight-aside {
 	border-radius: 0.25rem;
+}
+/* Grow the box to fit floated content, such as the logos some notes float
+   beside their text, rather than letting it spill out of the bottom */
+.starlight-aside__content {
+	display: flow-root;
 }
 
 /*

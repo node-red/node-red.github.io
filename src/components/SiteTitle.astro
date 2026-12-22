@@ -49,4 +49,11 @@ const release = await latestRelease();
 			display: none;
 		}
 	}
+	/* Just above phone width the header also shows the site links (Docs to
+	   Flows), which leave no room for the pill */
+	@media (min-width: 50rem) and (max-width: 55.99rem) {
+		.release {
+			display: none;
+		}
+	}
 </style>

@@ -7,7 +7,7 @@ excerpt: Node-RED 0.10.1 is now available to download or npm install.
 
 Node-RED 0.10.1 is now available to [download](https://github.com/node-red/node-red/archive/0.10.1.zip) or [npm install](https://npmjs.org/package/node-red).
 
-Please read the [upgrade instructions](http://nodered.org/docs/getting-started/upgrading.html) and don't forget to run `npm update` after grabbing the latest code.
+Please read the [upgrade instructions](/docs/getting-started/local#upgrading-node-red) and don't forget to run `npm update` after grabbing the latest code.
 
 ### What's new
 
@@ -47,7 +47,7 @@ You can still hardcode username/passwords if that's right for you, but you can a
 
 We've also added the concept of user permissions; identifying what an individual user can and can't do. This makes it simple to give a user read-only access to the editor - so they can see the flows, but cannot deploy back any changes.
 
-More details on how to configure and enable this feature is available in the [documentation](http://nodered.org/docs/security.html).
+More details on how to configure and enable this feature is available in the [documentation](/docs/user-guide/runtime/securing-node-red).
 
 
 #### Other Editor changes
@@ -74,7 +74,7 @@ you should then be able to run
 
 and it should reply  0.5.8  (or better) - this is the version of the RPi.GPIO library.
 
-Latest instructions are [here](http://nodered.org/docs/hardware/raspberrypi.html).
+Latest instructions are [here](/docs/getting-started/raspberrypi).
 
 
 #### Node updates

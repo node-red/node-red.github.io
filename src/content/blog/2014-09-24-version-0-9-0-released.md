@@ -7,7 +7,7 @@ excerpt: Node-RED 0.9.0 is now available to download or npm install.
 
 Node-RED 0.9.0 is now available to [download](https://github.com/node-red/node-red/archive/0.9.0.zip) or [npm install](https://npmjs.org/package/node-red).
 
-Please read the [upgrade instructions](http://nodered.org/docs/getting-started/upgrading.html) and don't forget to run `npm update` after grabbing the latest code.
+Please read the [upgrade instructions](/docs/getting-started/local#upgrading-node-red) and don't forget to run `npm update` after grabbing the latest code.
 
 ### What's new
 
@@ -43,7 +43,7 @@ With this release we've added the `disableEditor` option in the settings file. S
 
 #### Credential documentation
 
-There's a much easier way for nodes to interact with the credentials system now in place. With all of the core nodes updated to use it, the [documentation](http://nodered.org/docs/creating-nodes/credentials.html) has been updated to match.
+There's a much easier way for nodes to interact with the credentials system now in place. With all of the core nodes updated to use it, the [documentation](/docs/creating-nodes/credentials) has been updated to match.
 
 
 #### Web Nodes

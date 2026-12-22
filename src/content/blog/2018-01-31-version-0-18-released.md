@@ -7,7 +7,7 @@ excerpt: At long last, Node-RED 0.18 is now available to download or npm install
 
 At long last, Node-RED 0.18 is now available to [download](https://github.com/node-red/node-red/releases/download/0.18.0/node-red-0.18.0.zip) or [npm install](https://npmjs.org/package/node-red).
 
-If upgrading, please read the [upgrade instructions](http://nodered.org/docs/getting-started/upgrading.html).
+If upgrading, please read the [upgrade instructions](/docs/getting-started/local#upgrading-node-red).
 
 For the Raspberry Pi users, please see the [Raspberry Pi documentation](https://nodered.org/docs/hardware/raspberrypi#upgrading)
 for how to upgrade if you are still on the pre-installed version.

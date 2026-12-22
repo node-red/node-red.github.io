@@ -7,7 +7,7 @@ excerpt: Node-RED 0.15 is now available to download or npm install.
 
 Node-RED 0.15 is now available to [download](https://github.com/node-red/node-red/releases/download/0.15.0/node-red-0.15.0.zip) or [npm install](https://npmjs.org/package/node-red).
 
-If upgrading, please read the [upgrade instructions](http://nodered.org/docs/getting-started/upgrading.html).
+If upgrading, please read the [upgrade instructions](/docs/getting-started/local#upgrading-node-red).
 
 If you are using the pre-installed version on Raspberry Pi Jessie, the repositories will be updated in the near future.
 
@@ -28,7 +28,7 @@ Under the covers, this triggers an npm install of the node module into your user
 directory - by default, `$HOME/.node-red`. Note that if the node has any dependencies
 beyond the standard npm dependencies, you'll need to resolve them manually. It also
 requires you to have `npm` installed, which, if you're using the Raspberry Pi
-preinstall image, you may not have - check [the docs](http://nodered.org/docs/hardware/raspberrypi.html#adding-nodes) for how to get it.
+preinstall image, you may not have - check [the docs](/docs/getting-started/raspberrypi#installing-and-upgrading-node-red) for how to get it.
 
 
 #### Scrollable tabs
@@ -154,7 +154,7 @@ will be the last one to support node 0.10 *and* 0.12.
 This means, for now, the Raspberry Pi preinstall will be fixed at 0.15.
 To make life easier, we already include a script on the preinstall image called
 `update-nodejs-and-nodered` that updates node.js to the latest LTS version using the
-NodeSource repositories and then reinstalls Node-RED on top. See [the documentation](http://nodered.org/docs/hardware/raspberrypi.html#upgrading-nodejs) for more information - including instructions for doing that upgrade manually if you so
+NodeSource repositories and then reinstalls Node-RED on top. See [the documentation](/docs/getting-started/raspberrypi#installing-and-upgrading-node-red) for more information - including instructions for doing that upgrade manually if you so
 choose.
 
 #### Serial node
