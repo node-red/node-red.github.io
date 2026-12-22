@@ -1,0 +1,60 @@
+# Builds the site and deploys it to GitHub Pages.
+#
+# Pushes to main build and deploy; pull requests only build, to catch a
+# broken build before it's merged. It can also be run by hand from the
+# Actions tab, e.g. to pick up a new Node-RED release for the version shown
+# in the header (read from npm at build time).
+#
+# Needs the repository's Pages source set to "GitHub Actions"
+# (Settings › Pages › Build and deployment › Source).
+
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deployment at a time; a newer push replaces a queued one, but a
+# deployment already running is allowed to finish
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,22 @@
+---
+// Adds the site fonts to Starlight's <head>. <Font> inlines the @font-face
+// rules, including metric-adjusted fallbacks so text doesn't shift when the
+// web font arrives, and preloads the files needed for the first paint: the
+// variable sans font (all weights in one file), regular mono and the site
+// title's Roboto Slab. Italics and mono 500 load on demand.
+//
+// The handwriting (Kalam) is only used on the homepage, so it's only included
+// there, and preloaded: it has no close fallback to stand in while it loads
+// (a generic cursive font looks quite different), so arriving late would show
+// as a visible swap.
+import Default from '@astrojs/starlight/components/Head.astro';
+import { Font } from 'astro:assets';
+
+const isHomepage = Boolean(Astro.locals.starlightRoute.entry.data.hero);
+---
+
+<Default><slot /></Default>
+<Font cssVariable="--font-sans" preload={[{ style: 'normal' }]} />
+<Font cssVariable="--font-mono" preload={[{ weight: 400, style: 'normal' }]} />
+<Font cssVariable="--font-title" preload />
+{isHomepage && <Font cssVariable="--font-hand" preload />}

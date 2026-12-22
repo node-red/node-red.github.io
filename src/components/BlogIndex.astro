@@ -1,0 +1,154 @@
+---
+// One page of the blog index: post titles, dates, authors and excerpts, then
+// links to the other pages. Used by src/pages/blog/index.astro (page 1) and
+// src/pages/blog/page/[page].astro (pages 2 onwards).
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { formatDate, indexPageUrl, postAuthor, postUrl, type Post } from '../lib/blog';
+
+interface Props {
+	posts: Post[];
+	page: number;
+	totalPages: number;
+}
+
+const { posts, page, totalPages } = Astro.props;
+const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
+---
+
+<StarlightPage
+	frontmatter={{
+		title: page === 1 ? 'Blog' : `Blog: page ${page}`,
+		description: 'News, releases and updates from the Node-RED project.',
+		tableOfContents: false,
+		// The posts themselves are in the search index; their listing isn't
+		pagefind: false,
+	}}
+	hasSidebar={false}
+>
+	<ol class="nr-posts" role="list">
+		{
+			posts.map((post) => {
+				const author = postAuthor(post);
+				return (
+					<li>
+						<article>
+							<h2>
+								<a href={postUrl(post)}>{post.data.title}</a>
+							</h2>
+							<p class="nr-post-meta">
+								<time datetime={post.data.date.toISOString().slice(0, 10)}>
+									{formatDate(post.data.date)}
+								</time>
+								{author && <> · {author.name}</>}
+							</p>
+							{post.data.excerpt && <p class="nr-post-excerpt">{post.data.excerpt}</p>}
+						</article>
+					</li>
+				);
+			})
+		}
+	</ol>
+
+	{
+		totalPages > 1 && (
+			<nav class="nr-pages" aria-label="Blog pages">
+				{page > 1 ? <a href={indexPageUrl(page - 1)}>Newer</a> : <span aria-hidden="true">Newer</span>}
+				<ol role="list">
+					{pages.map((n) => (
+						<li>
+							<a href={indexPageUrl(n)} aria-current={n === page ? 'page' : undefined}>
+								{n}
+							</a>
+						</li>
+					))}
+				</ol>
+				{page < totalPages ? (
+					<a href={indexPageUrl(page + 1)}>Older</a>
+				) : (
+					<span aria-hidden="true">Older</span>
+				)}
+			</nav>
+		)
+	}
+</StarlightPage>
+
+<style>
+	.nr-posts {
+		list-style: none;
+		padding: 0;
+	}
+	.nr-posts > li + li {
+		margin-top: 0;
+		border-top: 1px solid var(--sl-color-gray-5);
+	}
+	.nr-posts article {
+		padding-block: 1.5rem;
+	}
+	.nr-posts h2 {
+		margin: 0;
+		font-size: var(--sl-text-h3);
+	}
+	.nr-posts h2 a {
+		color: var(--sl-color-white);
+		text-decoration: none;
+	}
+	.nr-posts h2 a:hover {
+		color: var(--sl-color-text-accent);
+	}
+	.nr-post-meta {
+		margin-top: 0.25rem;
+		color: var(--sl-color-gray-3);
+		font-size: var(--sl-text-sm);
+	}
+	.nr-post-excerpt {
+		margin-top: 0.75rem;
+		color: var(--sl-color-gray-2);
+	}
+
+	.nr-pages {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem 1rem;
+		margin-top: 2rem;
+		font-size: var(--sl-text-sm);
+	}
+	.nr-pages ol {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem;
+		list-style: none;
+		padding: 0;
+		margin: 0;
+	}
+	.nr-pages li {
+		margin: 0;
+	}
+	.nr-pages a,
+	.nr-pages span {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 2.25rem;
+		height: 2.25rem;
+		padding: 0 0.5rem;
+		border-radius: 0.375rem;
+		text-decoration: none;
+	}
+	.nr-pages a {
+		color: var(--sl-color-gray-2);
+	}
+	.nr-pages a:hover {
+		background: var(--sl-color-gray-6);
+		color: var(--sl-color-white);
+	}
+	.nr-pages a[aria-current='page'] {
+		background: var(--sl-color-accent-low);
+		color: var(--sl-color-text-accent);
+		font-weight: 600;
+	}
+	.nr-pages span {
+		color: var(--sl-color-gray-4);
+	}
+</style>

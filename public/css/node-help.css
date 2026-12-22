@@ -1,0 +1,97 @@
+.node-help ul, .node-help ol {
+  padding: 0 0 0 2em;
+  margin: 0;
+}
+.node-help {
+  font-size: 14px;
+  line-height: 1.5em;
+}
+.node-help p {
+  margin: 0 0 10px;
+}
+.node-help h1 {
+  font-weight: 500;
+  font-size: 1.296em;
+  line-height: 1.3em;
+  margin: 8px auto;
+}
+.node-help h2 {
+  font-weight: 500;
+  font-size: 1.215em;
+  margin: 8px auto;
+  line-height: 1.3em;
+}
+.node-help h3 {
+  font-weight: 500;
+  font-size: 1.138em;
+  margin: 7px auto 5px;
+  line-height: 1.3em;
+}
+.node-help h4,
+.node-help h5 {
+  font-weight: 500;
+  font-size: 1.067em;
+  line-height: 1.3em;
+  margin: 8px auto 5px;
+}
+.node-help dl.message-properties {
+  border: 1px solid #ddd;
+  border-radius: 2px;
+  margin: 5px auto 10px;
+}
+.node-help dl.message-properties > dt {
+  padding: 0px 3px 2px 3px;
+  font-family: monospace;
+  font-weight: normal;
+  margin: 5px 3px 1px;
+  color: #AD1625;
+  white-space: nowrap;
+}
+.node-help dl.message-properties > dt.optional {
+  font-style: italic;
+}
+.node-help dl.message-properties > dt .property-type {
+  font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
+  color: #666;
+  font-style: italic;
+  font-size: 11px;
+  float: right;
+}
+.node-help dl.message-properties > dt:after {
+  content: "";
+  display: table;
+  clear: both;
+}
+.node-help dl.message-properties > dd {
+  margin: 0px 8px 2px 13px;
+  vertical-align: top;
+}
+.node-help ol.node-ports {
+  margin: 0;
+  padding: 0;
+}
+.node-help ol.node-ports li {
+  border: 1px solid #ddd;
+  border-radius: 2px;
+  list-style-position: inside;
+  padding: 3px;
+  margin-bottom: 5px;
+}
+.node-help ol.node-ports li dl.message-properties {
+  border: none;
+}
+.node-help .node-info-header i {
+  width: 10px;
+  text-align: center;
+  transition: transform 0.2s ease-in-out;
+  margin-right: 4px;
+}
+.node-help .node-info-header {
+  color: #333;
+}
+.node-help .node-info-header:hover, .node-help .node-info-header:focus {
+  text-decoration: none;
+}
+.node-help .node-info-header.expanded i {
+  transform: rotate(90deg);
+}

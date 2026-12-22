@@ -1,0 +1,42 @@
+---
+// Site-level links (Docs, Blog, About) shown before Starlight's social icons. On
+// wide screens they sit in the header; Starlight also shows this component in
+// the mobile menu, so the links are there too.
+import Default from '@astrojs/starlight/components/SocialIcons.astro';
+
+const path = Astro.url.pathname;
+const links = [
+	{ label: 'Docs', href: '/docs' },
+	{ label: 'Blog', href: '/blog' },
+	{ label: 'About', href: '/about' },
+];
+---
+
+<nav class="nr-site-nav" aria-label="Site">
+	{
+		links.map(({ label, href }) => (
+			<a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>
+				{label}
+			</a>
+		))
+	}
+</nav>
+<Default />
+
+<style>
+	.nr-site-nav {
+		display: flex;
+		gap: 1.25rem;
+		margin-inline-end: 0.5rem;
+	}
+	.nr-site-nav a {
+		color: var(--sl-color-gray-2);
+		font-size: var(--sl-text-sm);
+		font-weight: 500;
+		text-decoration: none;
+	}
+	.nr-site-nav a:hover,
+	.nr-site-nav a[aria-current='page'] {
+		color: var(--sl-color-white);
+	}
+</style>

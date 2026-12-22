@@ -1,0 +1,15 @@
+---
+// Starlight's page frame, with the site footer at the end of the main area.
+// On docs pages the main area starts to the right of the sidebar, so the
+// footer spans the content and the "On this page" column; on pages without a
+// sidebar it spans the full width.
+import Default from '@astrojs/starlight/components/PageFrame.astro';
+import SiteFooter from './SiteFooter.astro';
+---
+
+<Default>
+	<slot name="header" slot="header" />
+	<slot name="sidebar" slot="sidebar" />
+	<slot />
+	<SiteFooter />
+</Default>

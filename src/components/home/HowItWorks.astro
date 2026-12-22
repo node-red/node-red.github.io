@@ -1,0 +1,104 @@
+---
+// Homepage: the three steps of using Node-RED, numbered by hand as in a
+// maker's notebook. Each number has its own slightly different pen circle.
+const steps = [
+	{
+		title: 'Pick your nodes',
+		text: 'The core nodes cover MQTT, HTTP, files, timers and logic. The community has written thousands more.',
+		circle: 'M30 5 C 12 4, 4 18, 6 30 C 8 46, 26 53, 40 47 C 53 40, 54 20, 42 10 C 36 5, 26 4, 20 8',
+	},
+	{
+		title: 'Connect them up',
+		text: 'Messages flow along the wires. Watch them arrive in the debug panel as you go.',
+		circle: 'M26 6 C 10 8, 4 22, 7 34 C 11 48, 30 53, 43 45 C 54 37, 52 17, 40 9 C 34 5, 28 5, 22 7',
+	},
+	{
+		title: 'Press Deploy',
+		text: 'It runs straight away, on a Pi, in Docker or in the cloud. The flow is plain JSON you can version control.',
+		circle: 'M32 6 C 14 5, 5 17, 6 31 C 7 45, 24 52, 38 48 C 52 43, 55 24, 45 12 C 40 7, 30 5, 24 8',
+		note: 'then go back to step 2 and repeat',
+	},
+];
+---
+
+<section class="nr-band nr-band--rule not-content">
+	<ol class="steps" role="list">
+		{
+			steps.map(({ title, text, circle, note }, i) => (
+				<li>
+					<span class="number" aria-hidden="true">
+						{i + 1}
+						<svg viewBox="0 0 56 56">
+							<path d={circle} />
+						</svg>
+					</span>
+					<h3>{title}</h3>
+					<p>{text}</p>
+					{note && <p class="note">{note}</p>}
+				</li>
+			))
+		}
+	</ol>
+</section>
+
+<style>
+	.steps {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+		gap: 2.5rem 3rem;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	li {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+	}
+	.number {
+		position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 3.5rem;
+		height: 3.5rem;
+		font-family: var(--font-hand);
+		font-size: 2rem;
+		font-weight: 400;
+		line-height: 1;
+		color: var(--sl-color-accent);
+	}
+	.number svg {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		overflow: visible;
+	}
+	.number path {
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2;
+		stroke-linecap: round;
+	}
+	h3 {
+		margin: 0;
+		font-size: var(--sl-text-xl);
+		letter-spacing: -0.02em;
+		color: var(--sl-color-white);
+	}
+	p {
+		margin: 0;
+		line-height: 1.55;
+		color: var(--sl-color-gray-2);
+	}
+	.note {
+		align-self: flex-start;
+		margin-top: 0.25rem;
+		font-family: var(--font-hand);
+		font-size: 1.1875rem;
+		line-height: 1.2;
+		color: var(--nr-ink);
+		transform: rotate(-2deg);
+	}
+</style>
