@@ -7,7 +7,7 @@ excerpt: Node-RED 4.0 is now available to install. If upgrading, please read the
   upgrade instructions.
 ---
 
-Node-RED 4.0 is now available to [install](https://npmjs.org/package/node-red). If upgrading, please read the [upgrade instructions](http://nodered.org/docs/getting-started/upgrading.html).
+Node-RED 4.0 is now available to [install](https://npmjs.org/package/node-red). If upgrading, please read the [upgrade instructions](/docs/getting-started/local#upgrading-node-red).
 
 We've highlighted some of the main highlights of the release below. There have also been 
 a large number of community contributions ranging from bug fixes, features, documentation and translations.

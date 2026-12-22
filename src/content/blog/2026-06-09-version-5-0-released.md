@@ -7,7 +7,7 @@ excerpt: Node-RED 5.0 is now available to install. If upgrading, please read the
   upgrade instructions.
 ---
 
-Node-RED 5.0 is now available to [install](https://npmjs.org/package/node-red). If upgrading, please read the [upgrade instructions](http://nodered.org/docs/getting-started/upgrading.html).
+Node-RED 5.0 is now available to [install](https://npmjs.org/package/node-red). If upgrading, please read the [upgrade instructions](/docs/getting-started/local#upgrading-node-red).
 
 Node-RED 5.0 is the biggest change to the editor experience in the history of the project. Back in our [roadmap post](/blog/2025/12/03/node-red-roadmap-to-5) we set out four areas of focus - modernising the UX, improving node appearance, targeted functional enhancements, and updating our project infrastructure. After a long run of beta releases - and a huge amount of community feedback along the way - we're delighted to bring it all together in the final release.
 

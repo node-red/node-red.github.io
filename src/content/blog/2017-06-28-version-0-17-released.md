@@ -7,7 +7,7 @@ excerpt: Node-RED 0.17 is now available to download or npm install.
 
 Node-RED 0.17 is now available to [download](https://github.com/node-red/node-red/releases/download/0.17.0/node-red-0.17.0.zip) or [npm install](https://npmjs.org/package/node-red).
 
-If upgrading, please read the [upgrade instructions](http://nodered.org/docs/getting-started/upgrading.html).
+If upgrading, please read the [upgrade instructions](/docs/getting-started/local#upgrading-node-red).
 
 For the Raspberry Pi, 0.17 will not be made available via the standard
 Raspberry Pi Jessie repositories. See the [Raspberry Pi documentation](https://nodered.org/docs/hardware/raspberrypi#upgrading)

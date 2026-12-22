@@ -7,7 +7,7 @@ excerpt: Node-RED 1.1 is now available to install.
 
 Node-RED 1.1 is now available to [install](https://npmjs.org/package/node-red).
 
-If upgrading, please read the [upgrade instructions](http://nodered.org/docs/getting-started/upgrading.html).
+If upgrading, please read the [upgrade instructions](/docs/getting-started/local#upgrading-node-red).
 
 ---
 

@@ -7,7 +7,7 @@ excerpt: Node-RED 0.8.0 is now available to download or npm install.
 
 Node-RED 0.8.0 is now available to [download](https://github.com/node-red/node-red/archive/0.8.0.zip) or [npm install](https://npmjs.org/package/node-red).
 
-Please read the [upgrade instructions](http://nodered.org/docs/getting-started/upgrading.html) and don't forget to run `npm update` after grabbing the latest code.
+Please read the [upgrade instructions](/docs/getting-started/local#upgrading-node-red) and don't forget to run `npm update` after grabbing the latest code.
 
 ### What's new
 
@@ -29,7 +29,7 @@ For example, the MQTT nodes have been updated to show if they are connected or n
 
 ![MQTT node state](/blog/content/images/2014/Jun/Selection_078.png)
 
-More information in the [new docs](http://nodered.org/docs/creating-nodes/status.html).
+More information in the [new docs](/docs/creating-nodes/status).
 
 #### npm installable nodes
 
@@ -39,7 +39,7 @@ If you have a [Griffin Powermate](http://www.amazon.co.uk/gp/product/B003VWU2WA)
 
 We'll be gradually releasing the nodes in the existing node-red-nodes repository to npm.
 
-More information in, you guessed it, the [new docs](http://nodered.org/docs/creating-nodes/packaging.html).
+More information in, you guessed it, the [new docs](/docs/creating-nodes/packaging).
 
 #### Touch UI
 

@@ -26,7 +26,7 @@ So whilst we don't have sub-flows yet, we do have a better understanding of what
 ![tabbed workspace](/blog/content/images/2013/Oct/Node_RED___Google_Chrome_039-1.png)
 
 ### Reorganising nodes
-This release also brings a reorganisation of the nodes that are included in the main repository. Some of the nodes, typically the more esoteric or hardware-specific, have moved over to the [node-red-nodes repository](http://github.com/node-red/node-red-nodes). We've updated the [install instructions](http://nodered.org/docs/getting-started/installation.html) with information on installing these additional nodes.
+This release also brings a reorganisation of the nodes that are included in the main repository. Some of the nodes, typically the more esoteric or hardware-specific, have moved over to the [node-red-nodes repository](http://github.com/node-red/node-red-nodes). We've updated the [install instructions](/docs/getting-started/local) with information on installing these additional nodes.
 
 ### Testing
 A major omission of the project has been a set of reusable tests. As we use Node-RED all the time, our testing approach has largely been just using it - not very rigorous.

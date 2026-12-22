@@ -7,7 +7,7 @@ excerpt: Node-RED 0.13.0 is now available to download or npm install.
 
 Node-RED 0.13.0 is now available to [download](https://github.com/node-red/node-red/releases/download/0.13.0/node-red-0.13.0.zip) or [npm install](https://npmjs.org/package/node-red).
 
-If upgrading, please read the [upgrade instructions](http://nodered.org/docs/getting-started/upgrading.html).
+If upgrading, please read the [upgrade instructions](/docs/getting-started/local#upgrading-node-red).
 
 If you are using the pre-installed version on Raspberry Pi Jessie, the repositories will be updated in the near future.
 
@@ -84,7 +84,7 @@ Each of these contexts now provide a `get(key)` and `set(key,value)` pair of fun
 
 As mentioned earlier, the Inject, Switch and Change nodes are now all able to access the `flow` and `global` contexts and the Template node can be used to set context properties.
 
-The [documentation on writing Functions](http://nodered.org/docs/writing-functions.html#storing-data) has been updated with more details.
+The [documentation on writing Functions](/docs/user-guide/writing-functions#storing-data) has been updated with more details.
 
 ### Runtime updates
 
@@ -93,7 +93,7 @@ The Admin API has some new additions:
  - the [`/flows` endpoint](http://nodered.org/docs/api/admin/methods/post/flows/) can now be used to trigger a reload and restart of the of the active flow configuration by setting the `Node-RED-Deployment-Type` header to `reload`.
  - the new `/flow` endpoint has been added with actions to [add](http://nodered.org/docs/api/admin/methods/post/flow/), [get](http://nodered.org/docs/api/admin/methods/get/flow/), [update](http://nodered.org/docs/api/admin/methods/put/flow/) and [delete](http://nodered.org/docs/api/admin/methods/delete/flow/) an individual flow (tab) without distrupting the other flows.
 
-The runtime itself has been reorganised to better separate the core runtime from the parts that provide the admin api and editor. We've also stabalised the runtime api to the point where we can start [documenting](http://nodered.org//docs/api/runtime/index.html) it. We wanted to have it fully documented in time for the release, but inevitably that hasn't happened - we're working on it.
+The runtime itself has been reorganised to better separate the core runtime from the parts that provide the admin api and editor. We've also stabalised the runtime api to the point where we can start [documenting](/docs/api/modules) it. We wanted to have it fully documented in time for the release, but inevitably that hasn't happened - we're working on it.
 
 One note to anyone who has started creating message translations of your own, the catalog files for the editor and runtime have moved. They are now:
 

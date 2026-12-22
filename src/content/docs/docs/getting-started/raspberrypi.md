@@ -40,10 +40,10 @@ This script will:
 
 
 :::note
-<div style="float: left; margin-right: 10px;margin-bottom: 40px;">
+<div style="float: left; margin-right: 10px;">
 <img class="nr-inline-icon" style="height: 30px" src="/images/logos/raspberrypi.svg" height="30">
-**Note**: As of Node v24 there are NO 32 bit builds available - so armv6 based Pi devices will no longer be supported.
 </div>
+As of Node v24 there are NO 32 bit builds available - so armv6 based Pi devices will no longer be supported.
 :::
 
 

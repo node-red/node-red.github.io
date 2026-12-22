@@ -1,5 +1,5 @@
 ---
-// Site-level links (Docs, Blog, About) shown before Starlight's social icons. On
+// Site-level links (Docs, Blog, About, Forum, Flows) shown before Starlight's social icons. On
 // wide screens they sit in the header; Starlight also shows this component in
 // the mobile menu, so the links are there too.
 import Default from '@astrojs/starlight/components/SocialIcons.astro';
@@ -9,6 +9,8 @@ const links = [
 	{ label: 'Docs', href: '/docs' },
 	{ label: 'Blog', href: '/blog' },
 	{ label: 'About', href: '/about' },
+	{ label: 'Forum', href: 'https://discourse.nodered.org' },
+	{ label: 'Flows', href: 'https://flows.nodered.org' },
 ];
 ---
 
