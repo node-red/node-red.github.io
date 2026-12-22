@@ -2,6 +2,10 @@
 title: Contributing to Node-RED
 ---
 
+:::note
+You should also read through the main [CONTRIBUTING.md](https://github.com/node-red/node-red/blob/main/CONTRIBUTING.md) docs in the Node-RED repo
+:::
+
 The starting point for any contribution should be a discussion with the community.
 Our preferred mechanism for that is the project forum, although discussions
 on the Slack team are equally valid. This serves two purposes:
@@ -14,15 +18,6 @@ on the Slack team are equally valid. This serves two purposes:
 Once the community discussion reaches a conclusion, the request is either dropped
 or taken forward.
 
-For a feature request from a member of the community who is not in a position to
-also contribute the design or code, an item is added by a Committer to the
-[Trello Whiteboard](https://trello.com/b/R0O3CSrI/node-red-whiteboard). The
-Whiteboard acts as a backlog of features that can be drawn on when prioritising
-work.
-
-If an item has a Contributor to do the work, the next step will depend on the nature
-of the change.
-
 If it is a well-defined feature that has limited impact - such as adding a new
 option to an existing node - an issue should be raised in the appropriate
 repository with the `feature` label applied. The issue should provide a
@@ -32,14 +27,8 @@ clearly identify who is working on it - this is to avoid accidental duplication
 of work and ensure there is a focal point for the work.
 
 If it is a larger scoped feature that may require multiple pull-requests to
-implement, or has a great impact to the end user, a design note should be
-created in the [node-red/designs](https://github.com/node-red/designs) repo.
-
-Once the design has been approved and moved to the `in-progress` state, an issue
-should be raised in the appropriate repository with the `feature` label applied.
-If the design identifies multiple stages of delivery for the feature, an issue
-should be raised for each stage as needed. The issues should reference the design
-note. Each issue should have a milestone set if it is planned for a particular release.
+implement, or has a great impact to the end user, a discussion should be had in
+the issue and agreement reached with the project before working on a PR.
 
 At some point a pull request will arrive. This will go through the normal review
 processes. The Committer community have a responsibility to review the PR in a
@@ -59,13 +48,12 @@ Once it has been merged, the corresponding feature issue should be
 closed. If there is a corresponding design note, its history section should be
 updated to reflect where/when the item was delivered.
 
-
 ### Pull-Request Requirements
 
 Any pull-request that introduces a code change is expected to meet certain
 criteria before it will be accepted:
 
-1. All committers to the PR must have signed the JS Foundation CLA. The project
+1. All committers to the PR must have signed the OpenJS Foundation CLA. The project
    cannot accept any changes from unknown committers.
 
 2. It should not be the first time the project is aware of the contribution. As
@@ -124,22 +112,6 @@ is a current reflection of what is used and in what capacity.
    forum. Anyone can join the slack team. The `#dev` channel is used for discussions
    on project development.
 
- - [Trello - Whiteboard](https://trello.com/b/R0O3CSrI/node-red-whiteboard)
-
-   High level tracking of ideas and features. This is where items are captured
-   into the backlog that are considered enhancements to existing features or
-   larger "epic" items.
-
-   It is used by the TC to provide a sense of priority across the items. Anyone
-   can view the board. Committers have write access.
-
- - [Trello - Documentation](https://trello.com/b/m2mBMUYj/documentation)
-
-   A separate board is used for documentation tasks that are not tied to specific
-   code changes. This helps to ensure we have the right documentation for the
-   different types of user/developer/contributor. Anyone can view the board.
-   Committers have write access.
-
  - [GitHub - code](https://github.com/node-red/node-red)
 
    Version Control of the project source code. Anyone can clone or fork a
@@ -156,13 +128,3 @@ is a current reflection of what is used and in what capacity.
    How any contribution is made to a repository. Anyone can raise a pull-request.
    The process for doing so is described separately.
 
- - [GitHub - wiki](https://github.com/node-red/node-red/wiki)
-
-   Each repository has a wiki associated with it. They are used as working spaces
-   to develop designs, ideas and documentation in a collaborative way.
-
-   In particular, the core repository wiki has a set of [Design Notes](https://github.com/node-red/node-red/wiki/Design-Notes)
-   pages. These are where designs can be developed and feedback sought.
-
-   The wiki has no access control; anyone can make a change. But changes should
-   only be made in collaboration with those who are actively working on a page.
