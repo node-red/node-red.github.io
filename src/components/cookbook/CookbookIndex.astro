@@ -4,8 +4,11 @@
  * also builds the Cookbook part of the docs sidebar). Titles come from the
  * recipe pages.
  *
- * The heading ids match the anchors of the old cookbook.nodered.org home page
- * (#messages, #http-endpoints, ...): its redirect pages pass the anchor on.
+ * Heading ids come from the labels, and old links depend on them: the
+ * cookbook.nodered.org redirect pages pass on their anchor (#messages,
+ * #http-endpoints, #mqtt, ...), translating the two sections that were
+ * renamed (#flow-control and #working-with-data-formats). Renaming a group
+ * or category breaks links to its anchor.
  *
  * The build fails if the data file lists a recipe that doesn't exist, or a
  * recipe page isn't listed, so the two can't drift apart.
