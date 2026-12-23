@@ -21,38 +21,22 @@ Set the URL property of the <code class="node">HTTP Request</code> node.
 The <code class="node">Inject</code> node generates a string URL, and the <code class="node">Change</code> node sets the msg.url property.  In this flow the URL is set to:
 
 ~~~text
-http://vancouver.craigslist.org/search/sss?format=rss&query=cars
+https://jsonplaceholder.typicode.com/todos/1
 ~~~
 
-To return an RSS feed for cars for sale in Vancouver on Craigslist.  It returns something like the following XML content in the debug window:
+This requests a single to-do item from [JSONPlaceholder](https://jsonplaceholder.typicode.com/),
+a free online service that returns fake data for testing. It returns the following JSON content as
+a string in the debug window:
 
 ~~~text
-<?xml version="1.0" encoding="UTF-8"?>
-
-<rdf:RDF
- xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
- xmlns="http://purl.org/rss/1.0/"
- xmlns:enc="http://purl.oclc.org/net/rss_2.0/enc#"
- xmlns:ev="http://purl.org/rss/1.0/modules/event/"
- xmlns:content="http://purl.org/rss/1.0/modules/content/"
- xmlns:dcterms="http://purl.org/dc/terms/"
- xmlns:syn="http://purl.org/rss/1.0/modules/syndication/"
- xmlns:dc="http://purl.org/dc/elements/1.1/"
- xmlns:taxo="http://purl.org/rss/1.0/modules/taxonomy/"
- xmlns:admin="http://webns.net/mvcb/"
->
-
-<channel rdf:about="https://vancouver.craigslist.ca/search/sss?format=rss&#x26;query=cars">
-<title>craigslist vancouver, BC | for sale search "cars"</title>
-<link>https://vancouver.craigslist.ca/search/sss?query=cars</link>
-<description></description>
-<dc:language>en-us</dc:language>
-<dc:rights>copyright 2017 craiglist</dc:rights>
-<dc:publisher>robot@craigslist.org</dc:publisher>
-<dc:creator>robot@craigslist.org</dc:creator>
-<dc:source>https://vancouver...
+{
+  "userId": 1,
+  "id": 1,
+  "title": "delectus aut autem",
+  "completed": false
+}
 ~~~
 
 ## Discussion
 
-An <code class="node">XML</code> node can be added after the <code class="node">HTTP Request</code> to change the XML RSS content returned to a JavaScript object for easy access to the data.
+A <code class="node">JSON</code> node can be added after the <code class="node">HTTP Request</code> to change the JSON string returned to a JavaScript object for easy access to the data. The [Get a parsed JSON response](/cookbook/http/parse-json-response) recipe shows how the <code class="node">HTTP Request</code> node can do this itself.

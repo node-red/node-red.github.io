@@ -6,7 +6,7 @@
         "name": "",
         "method": "GET",
         "ret": "txt",
-        "url": "https://query.yahooapis.com/v1/public/yql?q={{{query}}}&format=json",
+        "url": "https://jsonplaceholder.typicode.com/todos?userId={{{userId}}}&completed=true",
         "tls": "",
         "x": 470,
         "y": 420,
@@ -32,9 +32,9 @@
         "id": "637d3c55.eb3084",
         "type": "inject",
         "z": "c9a81b70.8abed8",
-        "name": "query parameter",
+        "name": "user id",
         "topic": "",
-        "payload": "select astronomy.sunset from weather.forecast where woeid in (select woeid from geo.places(1) where text=\"maui, hi\")",
+        "payload": "1",
         "payloadType": "str",
         "repeat": "",
         "crontab": "",
@@ -55,7 +55,7 @@
         "rules": [
             {
                 "t": "set",
-                "p": "query",
+                "p": "userId",
                 "pt": "msg",
                 "to": "payload",
                 "tot": "msg"

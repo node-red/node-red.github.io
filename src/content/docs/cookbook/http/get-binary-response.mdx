@@ -19,10 +19,17 @@ Change the `Return` configuration of this node to `a binary buffer` to return th
 
 <FlowExample flow={flow} />
 
-We have modified the flow from the [Set the URL of a Request URL recipe](set-request-url.html) by changing the
-<code class="node">HTTP Request</code> node `Return` configuration to `a binary buffer`.  The <code class="node">Debug</code> node
-will display the payload as a binary buffer such as:
+The <code class="node">HTTP Request</code> node requests the same to-do item as the
+[Set the URL of a request](/cookbook/http/set-request-url) recipe, with its `Return` configuration set to
+`a binary buffer`.  The <code class="node">Debug</code> node displays the payload as a buffer of the
+bytes received, rather than as a string:
 
 ~~~text
-[ 80, 75, 3, 4, 20, 0, 6, 0, 8, 0 … ]
+[ 123, 10, 32, 32, 34, 117, 115, 101, 114, 73 … ]
 ~~~
+
+## Discussion
+
+A binary buffer is the right choice for content that isn't text, such as an image or a zip file, which
+would be corrupted if it was converted to a string. This example requests JSON, so that it can use a
+reliable test service; the bytes shown are the start of its text, `{` followed by a new line and spaces.

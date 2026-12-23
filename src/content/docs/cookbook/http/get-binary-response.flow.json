@@ -25,7 +25,7 @@
         "name": "binary http request",
         "method": "GET",
         "ret": "bin",
-        "url": "http://localhost:1880/binary",
+        "url": "https://jsonplaceholder.typicode.com/todos/1",
         "tls": "",
         "x": 410,
         "y": 660,

@@ -18,18 +18,30 @@ Use the <code class="node">HTTP Request</code> node's support for [mustache](htt
 
 <FlowExample flow={flow} />
 
-The <code class="node">Inject</code> node generates a query string that is to be sent in the URL.  The <code class="node">Change</code> node changes this to `msg.query` which is substituted in the mustache template in the <code class="node">HTTP Request</code> node URL property configured as shown:
+The <code class="node">Inject</code> node generates the value to be sent in the query string.  The <code class="node">Change</code> node moves this to `msg.userId`, which is substituted in the mustache template in the <code class="node">HTTP Request</code> node URL property configured as shown:
 
 ~~~text
-https://query.yahooapis.com/v1/public/yql?q={{{query}}}&format=json
+https://jsonplaceholder.typicode.com/todos?userId={{{userId}}}&completed=true
 ~~~
 
-The returned JSON content is the sunset in Hawaii:
+This requests the completed to-do items of user `1` from [JSONPlaceholder](https://jsonplaceholder.typicode.com/),
+a free online service that returns fake data for testing. The returned JSON content starts:
 
 ~~~text
-"{"query":{"count":1,"created":"2017-01-22T01:31:07Z","lang":"en-US","results":{"channel":{"astronomy":{"sunset":"6:9 pm"}}}}}"
+[
+  {
+    "userId": 1,
+    "id": 4,
+    "title": "et porro tempora",
+    "completed": true
+  },
+  …
 ~~~
 
-### Discussion
+## Discussion
 
 By default, mustache will escape any HTML entities in the values it substitutes. To ensure HTML escaping is not used in your URL use `{{{triple}}}` braces.
+
+Mustache does not URL-encode the values it substitutes. If a value may contain characters such as
+`&`, `=` or `#`, which would change the meaning of the URL, encode it first. For example, use a
+<code class="node">Function</code> node with `msg.userId = encodeURIComponent(msg.payload)`.

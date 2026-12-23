@@ -28,3 +28,8 @@ The rate limiting mode of the <code class="node">Delay</code> node can be used t
 change the rate of messages passing through it. With the option to drop intermediate
 messages enabled, it will discard any message that arrives within the rate limit
 interval.
+
+In the example, the <code class="node">Split</code> node turns the array into ten messages that arrive
+together. Only the first, `0`, is passed on; the other nine arrive within the 5 second interval and are
+dropped. Click the <code class="node">Inject</code> node again within 5 seconds and nothing is passed on;
+wait longer and `0` is passed on again.
