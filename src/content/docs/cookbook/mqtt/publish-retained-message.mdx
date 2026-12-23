@@ -1,0 +1,29 @@
+---
+title: "Publish a retained message to a topic"
+description: "You want to publish a retained message to an MQTT topic on a broker."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './publish-retained-message.flow.json';
+
+## Problem
+
+You want to publish a retained message to an MQTT topic on a broker.
+
+## Solution
+
+Set the `Retain` option to `true` in the <code class="node">MQTT Output</code> node
+configuration dialog, or set the `msg.retain` message property to `true` in the
+message sent to the node.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+Once you have sent a retained message to a topic, all subscribers will receive
+that message when they subscribe.
+
+To clear a previously retained topic from the broker, send a blank message to
+that topic with the retain flag set.

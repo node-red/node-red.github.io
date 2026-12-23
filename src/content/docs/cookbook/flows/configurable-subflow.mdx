@@ -1,0 +1,67 @@
+---
+title: "Create a configurable subflow"
+description: "You want to reuse a piece of flow in several places, with different settings in each."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './configurable-subflow.flow.json';
+
+## Problem
+
+You want to reuse a piece of flow in several places, with different settings in each.
+
+## Solution
+
+Turn the flow into a subflow and give the subflow properties. Each property is an
+environment variable inside the subflow, which nodes read with the `env` type of a
+property field or with `${NAME}` in a text field. Set the values on each subflow
+instance.
+
+### Example
+
+<FlowExample flow={flow} />
+
+The Debug output, with the Inject sending `45`:
+
+~~~json
+{
+    "payload": 45,
+    "topic": "temperature high"
+}
+~~~
+
+## Discussion
+
+The example defines a subflow called `High alert` with two properties, `THRESHOLD`
+(a number, default `50`) and `LABEL` (a string, default `alert`). Inside it, the
+<code class="node">Switch</code> node passes on messages whose `msg.payload` is
+greater than the `THRESHOLD` environment variable, and the
+<code class="node">Change</code> node sets `msg.topic` to `${LABEL}`.
+
+The flow has two instances of the subflow. `Temperature` sets `THRESHOLD` to `30`
+and `LABEL` to `temperature high`; `Humidity` sets them to `80` and `humidity high`.
+The same value of `45` goes to both, but only `Temperature` passes it on. A value of
+`90` comes out of both, each with its own `msg.topic`.
+
+To add properties to your own subflow, open the subflow, click **edit properties** in
+its toolbar and add them on the **Environment Variables** tab. Each property has a
+name, a type and a default value. Expand a property's row to give it a label, an icon
+and an input type, such as a spinner, a drop-down list or a checkbox; the
+**UI Preview** tab shows the result. Each instance then shows these properties in its
+own edit dialog, and uses the default for any value left unset.
+
+There are two ways to use a property inside the subflow:
+
+- Select `env variable` as the type of a property field (here the
+  <code class="node">Switch</code> rule) and enter the property name. This keeps the
+  property's type, so `THRESHOLD` is compared as a number.
+- Enter `${LABEL}` as the whole value of a text field. Node-RED replaces it with
+  the property's value when the flow starts. It only works when `${...}` is the
+  entire value, not part of a longer string.
+
+In a <code class="node">Function</code> node, use `env.get("THRESHOLD")`, and in a
+JSONata expression, `$env("THRESHOLD")`.
+
+To make a configurable flow without a subflow, the same `env` types read environment
+variables set on a tab or on the Node-RED process. See
+[Use an environment variable](/cookbook/flows/use-environment-variable).

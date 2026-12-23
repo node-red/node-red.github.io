@@ -1,0 +1,61 @@
+---
+title: "Reuse a flow from several places"
+description: "You want to reuse the same piece of flow from several places, and get its result back where you called it from."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './reuse-flow-with-link-call.flow.json';
+
+## Problem
+
+You want to reuse the same piece of flow from several places, and get its result
+back where you called it from.
+
+## Solution
+
+Start the shared flow with a <code class="node">Link In</code> node and end it with
+a <code class="node">Link Out</code> node set to return to the calling link node.
+Call it from anywhere using a <code class="node">Link Call</code> node.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+The bottom row of the example is the shared flow. The <code class="node">Link In</code>
+node is named `greet`, the <code class="node">Change</code> node sets `msg.payload`
+to `"Hello, " & payload`, and the <code class="node">Link Out</code> node has its
+**Mode** set to **Return to calling link node**.
+
+Each of the two <code class="node">Link Call</code> nodes passes its message to the
+`greet` flow, waits for the result, and sends it on from its own output. Pressing the
+`Alice` Inject shows `Hello, Alice` in the `caller 1` Debug node, and `Bob` shows
+`Hello, Bob` in `caller 2`. The two callers can be on different tabs: a
+<code class="node">Link Call</code> node can call a <code class="node">Link In</code>
+node on any tab.
+
+The return works because the <code class="node">Link Call</code> node adds a
+`msg._linkSource` property recording where the message came from. The
+<code class="node">Link Out</code> node uses it to send the message back. If a node in
+the shared flow removes that property, or creates a new message object without it, the
+<code class="node">Link Out</code> node logs `Missing return node information` and the
+caller never gets a reply. Leave `msg._linkSource` in place.
+
+If no reply arrives within the **timeout** (30 seconds by default), the
+<code class="node">Link Call</code> node raises a `timeout` error that you can handle
+with a <code class="node">Catch</code> node. That also happens if the shared flow
+drops the message, for example with a <code class="node">Switch</code> node that has
+no matching rule.
+
+The first <code class="node">Link Call</code> node is wired to `greet` in its edit
+dialog. The second has **Link Type** set to **Dynamic target (msg.target)**, and its
+Inject sets `msg.target` to `greet`. In this mode the node looks up the
+<code class="node">Link In</code> node by name (or by id) for each message, so one
+<code class="node">Link Call</code> node can call different flows. It first looks
+for the name on its own tab, then on all tabs. If no node matches, or several do, it
+raises an error.
+
+A <code class="node">Link Call</code> node cannot call a <code class="node">Link In</code>
+node inside a subflow. If the shared logic needs settings that change per use, see
+[Create a configurable subflow](/cookbook/flows/configurable-subflow) instead.

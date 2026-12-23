@@ -1,0 +1,69 @@
+---
+title: "Generate CSV output"
+description: "You want to generate valid CSV output from a message containing key/value pairs of data."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './generate-csv.flow.json';
+
+## Problem
+
+You want to generate valid CSV output from a message containing key/value pairs of
+data.
+
+## Solution
+
+The <code class="node">CSV</code> node can be used to generate well-formatted CSV
+strings.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+In the example, the first flow injects a payload containing a single object with three
+properties containing randomly generated values.
+
+```javascript
+{
+    a: 10,
+    b: 20,
+    c: 30
+}
+```
+
+The <code class="node">CSV</code> has been configured with the desired column names
+and uses the corresponding object properties to fill in those columns.
+
+The resulting message contains the well-formatted CSV string for that single row
+of data - including a newline character at the end.
+
+```javascript
+"10,20,30\n"
+```
+
+This is suitable for passing to a <code class="node">File Out</code> node to
+append to an existing CSV file.
+
+The second flow injects an array of objects with randomly generated values:
+
+```javascript
+[
+    { a: 80, b: 18, c: 2},
+    { a: 52, b: 36, c: 10},
+    { a: 91, b: 18, c: 61},
+    { a: 32, b: 47, c: 65},
+]
+```
+
+Again the CSV node has been configured with the column names to use. It has also
+been configured to include the column names as the first row of output.
+
+```javascript
+a,b,c
+80,18,2
+52,36,10
+91,18,61
+32,47,65
+```

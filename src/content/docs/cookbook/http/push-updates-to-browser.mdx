@@ -1,0 +1,71 @@
+---
+title: "Push live updates to a browser"
+description: "You want a web page to show new data as soon as your flow produces it, without the page having to reload or poll."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './push-updates-to-browser.flow.json';
+
+## Problem
+
+You want a web page to show new data as soon as your flow produces it, without the
+page having to reload or poll.
+
+## Solution
+
+Serve the page with <code class="node">HTTP In</code>, <code class="node">Template</code>
+and <code class="node">HTTP Response</code> nodes. Have the page's JavaScript open a
+WebSocket connection back to Node-RED, and send data to it with a
+<code class="node">WebSocket Out</code> node listening on that path.
+
+### Example
+
+<FlowExample flow={flow} />
+
+Deploy the flow and open `http://localhost:1880/live`. The page shows `Connected` and
+then a new time at the top of the list every second.
+
+## Discussion
+
+The top row of the flow serves the page at `/live`. The <code class="node">Template</code>
+node holds the HTML, with its **Syntax** set to plain text so the JavaScript is passed
+through unchanged. The script on the page does the work:
+
+~~~javascript
+var url = new URL("ws/live", location.href);
+url.protocol = url.protocol.replace("http", "ws");
+var socket = new WebSocket(url);
+socket.onmessage = function(event) {
+    // event.data holds the msg.payload sent by Node-RED
+};
+~~~
+
+It builds the WebSocket URL from the page's own address rather than hard-coding it. The
+relative path `ws/live` resolves next to `/live`, and `http:` becomes `ws:` (or `https:`
+becomes `wss:`), so the page keeps working whatever host name, port or protocol it is
+reached through. Node-RED puts both the HTTP endpoints and the WebSocket paths under its
+`httpNodeRoot` setting. If that is set to `/api`, the page is at `/api/live` and the
+script connects to `/api/ws/live`, as needed.
+
+The bottom row does the pushing. The <code class="node">Inject</code> node fires every
+second with the current time, and the <code class="node">WebSocket Out</code> node, of
+type **Listen on** with path `/ws/live`, sends `msg.payload` as text to every connected
+browser. Its status shows how many clients are connected. In your own flow, wire any
+data source to the <code class="node">WebSocket Out</code> node instead. An object
+payload is sent as a JSON string, so call `JSON.parse(event.data)` in the page.
+
+The listener configuration can be set to send the **entire message** instead of only
+the payload. The whole `msg` is then sent as JSON, which is useful when the page also
+needs `msg.topic`.
+
+To receive data from the browser, add a <code class="node">WebSocket In</code> node
+using the same listener, and call `socket.send(...)` in the page. Messages from it
+carry a `msg._session` property that identifies the browser that sent them. If such a
+message reaches the <code class="node">WebSocket Out</code> node, it is sent only to
+that browser, which is how to reply to one client. Delete `msg._session` to broadcast
+it to all clients instead.
+
+The script does not reconnect if the connection drops, for example when Node-RED
+restarts.
+Reload the page, or add an `onclose` handler that creates a new socket after a short
+delay.

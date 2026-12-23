@@ -1,0 +1,103 @@
+---
+title: "Keep values across a restart"
+description: "You want values stored in context to still be there after Node-RED restarts."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './persist-context.flow.json';
+
+## Problem
+
+You want values stored in context to still be there after Node-RED restarts.
+
+## Solution
+
+Add a `contextStorage` section to your `settings.js` file that uses the
+`localfilesystem` module, then store the values with a
+<code class="node">Change</code> node as usual.
+
+### Example
+
+This example needs a context store called `file`, set up as described below.
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+By default, Node-RED keeps context in memory, so every value is lost when
+Node-RED restarts. The `localfilesystem` module writes context to files in
+your Node-RED user directory (normally `~/.node-red/context`) so it can be
+loaded again on start-up.
+
+The simplest setup makes all context persistent. Edit `settings.js`, find the
+`contextStorage` section, which is commented out, and change it to:
+
+~~~javascript frame="terminal"
+contextStorage: {
+    default: {
+        module: "localfilesystem"
+    }
+},
+~~~
+
+The example uses a second option: keep the default store in memory and add a
+named store for the values that need to survive a restart:
+
+~~~javascript
+contextStorage: {
+    default: {
+        module: "memory"
+    },
+    file: {
+        module: "localfilesystem"
+    }
+},
+~~~
+
+Restart Node-RED after editing `settings.js`. The log lists the stores when it
+starts:
+
+~~~text
+[info] Context store  : 'default' [module=memory]
+[info] Context store  : 'file' [module=localfilesystem]
+~~~
+
+When more than one store is configured, the flow and global options in the
+<code class="node">Change</code> node, and other nodes, show a list to pick the
+store. In the example, **Store timestamp** saves the current time to
+`flow.lastValue` in the `file` store. After restarting Node-RED, **Read value**
+reads it back and the <code class="node">Debug</code> node shows the same
+timestamp. In a <code class="node">Function</code> node, pass the store name as
+the last argument: `flow.get("lastValue", "file")` and
+`flow.set("lastValue", value, "file")`.
+
+If a flow names a store that is not configured, Node-RED logs
+`Unknown context store 'file' specified. Using default store.` and uses the
+default store instead, so the value is not persisted.
+
+To reduce disk writes, the `localfilesystem` store keeps values in memory and
+writes changes to disk at most every 30 seconds. All pending changes are written
+when Node-RED stops normally, but if it crashes or loses power, changes made in
+the last 30 seconds are lost. The interval can be changed with the
+`flushInterval` option, in seconds:
+
+~~~javascript
+file: {
+    module: "localfilesystem",
+    config: {
+        flushInterval: 10
+    }
+}
+~~~
+
+Setting `cache: false` in `config` writes every change straight to disk, but
+then context can only be accessed asynchronously; the
+<code class="node">Change</code> node handles that, but `flow.get()` in a
+<code class="node">Function</code> node needs a callback. The `dir` and `base`
+options change where the files are written.
+
+Values are stored as JSON, so only values that can be turned into JSON survive
+a restart: a `Buffer` or `Date` comes back in a different form, and functions
+are lost.
+
+For more on context, see [Remember a value between messages](/cookbook/context/remember-value).

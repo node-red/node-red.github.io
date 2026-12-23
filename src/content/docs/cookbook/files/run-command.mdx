@@ -1,0 +1,78 @@
+---
+title: "Run a system command"
+description: "You want to run a system command and use its output in your flow."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './run-command.flow.json';
+
+## Problem
+
+You want to run a system command and use its output in your flow.
+
+## Solution
+
+Use the <code class="node">Exec</code> node. It runs the command and sends standard
+output, standard error and the return code from its three outputs.
+
+### Example
+
+<FlowExample flow={flow} />
+
+Clicking **/etc/hosts** shows output like this on the first and third
+<code class="node">Debug</code> nodes:
+
+~~~text
+-rw-r--r--  1 root  wheel  238 Jul  7 11:09 /etc/hosts
+{"code":0}
+~~~
+
+Clicking **missing file** sends an empty string from the first output, the error text
+from the second, and this from the third:
+
+~~~json
+{
+    "code": 1,
+    "message": "Command failed: ls -l /no/such/file\nls: /no/such/file: No such file or directory\n"
+}
+~~~
+
+## Discussion
+
+The <code class="node">Exec</code> node's **Command** is `ls -l`, with the **Append**
+option set to `msg.payload`. The node adds the payload to the end of the command,
+separated by a space, so each <code class="node">Inject</code> node runs
+`ls -l` against a different path. A further fixed set of arguments can be added in the
+field below **Append**; they go after the payload.
+
+The node has three outputs:
+
+1. standard output (stdout) of the command, in `msg.payload`
+2. standard error (stderr), only sent if the command wrote something to it
+3. the return code, as an object in `msg.payload`. `code` is `0` for success; on
+   failure the object also has a `message`, and a `signal` if the process was killed
+
+In the default **Output** mode, `when the command is complete - exec mode`, the node
+waits for the command to finish and then sends each output once. The first output is
+sent even if it is empty, and its message also has the return code object in `msg.rc`,
+so you can check for success without wiring the third output. The output usually ends
+with a newline, which you may want to trim.
+
+For long-running commands, choose `while the command is running - spawn mode`. The
+node then sends stdout and stderr as the command produces them, usually a line or so at
+a time, and sends the return code when it exits.
+
+Set a **Timeout** in seconds to have the node kill a command that runs too long. You
+can also stop a running command by sending a message with `msg.kill` set, for example
+to `SIGINT`.
+
+Commands run as the same user as Node-RED, with the same permissions. Be careful
+about appending values that come from outside, such as an HTTP request or MQTT
+message. In exec mode, the command line is run by a shell, so a payload such as
+`/tmp; rm -rf ~` runs a second command. Check or restrict such values, for example
+with a <code class="node">Switch</code> node that only lets through known values,
+before they reach the <code class="node">Exec</code> node.
+
+On Windows, commands such as `ls` are not available. Use the Windows equivalent, for
+example `cmd /c dir`, and select **Hide console** to stop a console window appearing
+each time the command runs.

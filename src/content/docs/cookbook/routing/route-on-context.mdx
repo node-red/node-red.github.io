@@ -1,0 +1,32 @@
+---
+title: "Route or block a message based on a context value"
+description: "You want to route a message to different flows, or stop it entirely, according to the current value of another variable."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './route-on-context.flow.json';
+
+## Problem
+
+You want to route a message to different flows, or stop it entirely, according to the current value
+of another variable.
+
+## Solution
+
+Save the switching variable into a flow context variable, and then use a <code class="node">Switch</code> node to check the value of that flow context
+property against different values corresponding to different outputs of the node.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+In the example flow, the top flow represents the stream of messages that can be stopped or routed to one of the three outputs by the <code class="node">Switch</code> node.
+
+The bottom flow provides a set of <code class="node">Inject</code> nodes to change
+the current value of the `flow.state` context property.
+
+This can be used as a simple gate like function - based on the value of some other input, that you store into the `flow.state` context property.
+
+This shows how the routing in one flow can be changed by a separate flow.

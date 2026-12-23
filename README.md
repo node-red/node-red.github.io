@@ -24,6 +24,8 @@ before doing so.
 | A docs page | `src/content/docs/docs/<section>/<page>.md` |
 | An About page | `src/content/docs/about/...` |
 | A blog post | `src/content/blog/YYYY-MM-DD-<slug>.md` |
+| A Cookbook recipe | `src/content/docs/cookbook/<category>/<recipe>.mdx`, with its flow in `<recipe>.flow.json` (see `/cookbook/contributing`) |
+| The Cookbook index and its sidebar | `src/data/cookbook.json` |
 | The docs sidebar | `src/sidebar.mjs` |
 | The homepage | `src/content/docs/index.mdx` (hero text and buttons) and `src/components/home/` (each section) |
 | The community nodes on the homepage | `src/data/community-nodes.yml` |

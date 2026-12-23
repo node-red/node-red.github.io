@@ -1,0 +1,64 @@
+---
+title: "Use an npm module in a Function node"
+description: "You want to use an npm module in a Function node."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './npm-module.flow.json';
+
+## Problem
+
+You want to use an npm module in a <code class="node">Function</code> node.
+
+## Solution
+
+Add the module on the <code class="node">Function</code> node's **Setup** tab, under
+**Modules**, with the variable name to use for it. Node-RED installs the module when
+you deploy.
+
+### Example
+
+<FlowExample flow={flow} />
+
+The Debug output looks like:
+
+~~~text
+"Wednesday 23 December 2026, 12:27"
+~~~
+
+## Discussion
+
+The example uses the [dayjs](https://www.npmjs.com/package/dayjs) date library. The
+<code class="node">Function</code> node's **Setup** tab lists one module, with
+**Module name** `dayjs` and **Import as** `dayjs`. The **On Message** code then uses
+the `dayjs` variable to format the timestamp from the <code class="node">Inject</code>
+node:
+
+~~~javascript
+msg.payload = dayjs(msg.payload).format("dddd D MMMM YYYY, HH:mm");
+return msg;
+~~~
+
+When the flow is deployed, Node-RED installs any module that is not already
+available into its user directory (normally `~/.node-red`), and logs
+`Installing module: dayjs`. This needs network access to the npm registry. Messages
+that arrive while the module is loading are held until it is ready. If the install
+fails, the node logs an error and does not handle messages.
+
+To use a particular version, add it to the module name, for example `dayjs@1.11`.
+
+This feature is controlled by the `functionExternalModules` option in the
+`settings.js` file. It is enabled by default; if it is set to `false`, a
+<code class="node">Function</code> node that lists modules fails to start with
+the error `Function node not allowed to load external modules`. The
+`externalModules.modules` section of `settings.js` can also restrict which modules
+may be installed.
+
+The variable name must not clash with the names the
+<code class="node">Function</code> node already provides, such as `node`,
+`context`, `flow`, `global` or `env`. Node.js built-in modules, such as `os`, can be
+added in the same way and need no install.
+
+Before reaching for a module, check whether a core node already does the job. For
+example, the <code class="node">Change</code> node's JSONata expressions can
+format dates with `$moment()`.

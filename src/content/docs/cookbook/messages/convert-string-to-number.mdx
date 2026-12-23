@@ -1,0 +1,63 @@
+---
+title: "Convert a string to a number"
+description: "You want to convert a string, such as \"42.5\", into a number so that you can compare it or do arithmetic with it."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './convert-string-to-number.flow.json';
+
+## Problem
+
+You want to convert a string, such as `"42.5"`, into a number so that you can
+compare it or do arithmetic with it.
+
+## Solution
+
+Use the <code class="node">Change</code> node with a Set rule, and set the value
+to the JSONata expression `$number(payload)`.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+Values that arrive from outside Node-RED, such as MQTT messages, HTTP query
+parameters, serial data or lines of a file, are often strings even when they
+contain a number. Comparing or adding strings gives unexpected results: `"10" > "9"`
+is `false`, and `"1" + 1` is `"11"`.
+
+In the example, the first <code class="node">Inject</code> node sends the string
+`"42.5"`. The <code class="node">Change</code> node sets `msg.payload` to the
+result of `$number(payload)`, so the <code class="node">Debug</code> node shows
+the number `42.5`.
+
+The second <code class="node">Inject</code> node sends the string `"hello"`,
+which cannot be converted. `$number` throws an error, so the
+<code class="node">Change</code> node logs:
+
+~~~text
+Invalid JSONata expression: Unable to cast value to a number: "hello"
+~~~
+
+and the message is not sent on. Strings with leading or trailing spaces, and
+empty strings, are rejected in the same way. To handle bad input you can:
+
+ - add a <code class="node">Catch</code> node to deal with the error, or
+ - check the value before converting it, with a
+   <code class="node">Switch</code> node or with an expression such as
+   `$contains(payload, /^-?[0-9]+(\.[0-9]+)?$/) ? $number(payload) : null`,
+   which gives `null` for a string that is not a plain decimal number.
+
+`$number` also accepts numbers in exponent form, such as `"1e3"`, and
+hexadecimal (`"0x1F"`), octal (`"0o17"`) and binary (`"0b101"`) strings.
+
+In a <code class="node">Function</code> node, the equivalent is
+`Number(msg.payload)`. It returns `NaN` for a string it cannot convert rather
+than throwing an error, so check the result with `isNaN()`. Note that
+`Number("")` is `0`, not `NaN`.
+`parseFloat(msg.payload)` reads as much of the string as it can, so
+`parseFloat("21.5°C")` gives `21.5`.
+
+If the string is a JSON document, such as `"{\"value\": 42.5}"`, use the
+<code class="node">JSON</code> node instead (see [Convert to/from JSON](/cookbook/formats/convert-json)).

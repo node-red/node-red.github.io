@@ -1,0 +1,65 @@
+[
+    {
+        "id": "605f3a7389cb7102",
+        "type": "inject",
+        "z": "ab965873778a82f3",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "sensor-12",
+        "payload": "{\"room\":\"kitchen\",\"temperature\":21.5}",
+        "payloadType": "json",
+        "x": 130,
+        "y": 80,
+        "wires": [
+            [
+                "ac5d1f6ee9ba0c6d"
+            ]
+        ]
+    },
+    {
+        "id": "ac5d1f6ee9ba0c6d",
+        "type": "template",
+        "z": "ab965873778a82f3",
+        "name": "",
+        "field": "payload",
+        "fieldType": "msg",
+        "format": "handlebars",
+        "syntax": "mustache",
+        "template": "The {{payload.room}} temperature is {{payload.temperature}}°C (sensor {{topic}}).",
+        "output": "str",
+        "x": 330,
+        "y": 80,
+        "wires": [
+            [
+                "69c5f6c7d26c065d"
+            ]
+        ]
+    },
+    {
+        "id": "69c5f6c7d26c065d",
+        "type": "debug",
+        "z": "ab965873778a82f3",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 520,
+        "y": 80,
+        "wires": []
+    }
+]

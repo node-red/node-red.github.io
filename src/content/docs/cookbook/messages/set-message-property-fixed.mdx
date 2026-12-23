@@ -1,0 +1,35 @@
+---
+title: "Set a message property to a fixed value"
+description: "You want to set a message property to a fixed value."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './set-message-property-fixed.flow.json';
+
+## Problem
+
+You want to set a message property to a fixed value.
+
+## Solution
+
+Use the <code class="node">Change</code> node to set the property of the message.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+The <code class="node">Change</code> node can be used to set properties of a message.
+
+The node supports setting various JavaScript types as well as some Node-RED specific types.
+
+ - strings: `"hello world"`
+ - numbers: `42`
+ - boolean: `true`/`false`
+ - timestamp: the current time, in milliseconds, since epoch (January 1st, 1970)
+ - JSON: a JSON string that will be parsed to its Object representation
+ - Buffer: a Node.js Buffer object
+
+It also supports setting a property to a value based on the value of context properties,
+other message properties or a JSONata expression.

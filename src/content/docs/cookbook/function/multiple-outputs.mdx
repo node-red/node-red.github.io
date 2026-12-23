@@ -1,0 +1,54 @@
+---
+title: "Return messages to different outputs"
+description: "You want a Function node to send a message to one of several outputs, depending on the message."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './multiple-outputs.flow.json';
+
+## Problem
+
+You want a <code class="node">Function</code> node to send a message to one of
+several outputs, depending on the message.
+
+## Solution
+
+Set **Outputs** on the <code class="node">Function</code> node's **Setup** tab to the
+number of outputs you need, then return an array with one element per output. Use
+`null` for any output that should not send anything.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+The <code class="node">Function</code> node in the example has **Outputs** set to `2`
+and this code on its **On Message** tab:
+
+~~~javascript
+if (msg.payload >= 0) {
+    return [msg, null];
+} else {
+    return [null, msg];
+}
+~~~
+
+The first element of the returned array goes to the first (top) output and the second
+element to the second output. Injecting `5` shows `5` in the `positive` Debug node;
+injecting `-3` shows `-3` in `negative`.
+
+Returning `null` on its own sends nothing at all, which is how a
+<code class="node">Function</code> node drops a message. A shorter array than the
+number of outputs also works: `return [msg]` sends to the first output only.
+
+To send the same message to more than one output, put it in each position, for
+example `return [msg, msg]`. Node-RED copies the message for each output, so a change
+made further along one branch does not affect the other.
+
+Each output can also send several messages at once; see
+[Send several messages from one input](/cookbook/function/send-multiple-messages).
+
+If the decision only compares a property with fixed values, a
+<code class="node">Switch</code> node does the same without code. See
+[Route a message based on one of its properties](/cookbook/routing/route-on-property).

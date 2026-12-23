@@ -11,7 +11,7 @@ Node-RED flows that will be reusable, easier to maintain and more robust.
 
 This guide assumes that you are already familiar with the basic usage of Node-RED.
 If you are looking for more information about using Node-RED, the [User Guide](https://nodered.org/docs/user-guide/)
-and [Cookbook](https://cookbook.nodered.org/) are good resources to help you get
+and [Cookbook](/cookbook/) are good resources to help you get
 started.
 
 

@@ -1,0 +1,35 @@
+---
+title: "Set a request header"
+description: "You need to send an HTTP request with specific request headers."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './set-request-header.flow.json';
+
+## Problem
+
+You need to send an HTTP request with specific request headers.
+
+## Solution
+
+Set the `msg.headers` field to the field value pairs of the request headers you would like to include in the
+message sent to the <code class="node">HTTP request</code> node.
+
+### Example
+
+<FlowExample flow={flow} />
+
+In this example we set the `X-Auth-User` and `X-Auth-Key` request headers to call public HttpBin post test service.
+
+The code in the <code class="node">Function</code> node below adds these additional message
+fields by adding a `msg.headers` object, and setting the header field/values in this object as shown.
+
+~~~text
+msg.payload = "data to post";
+msg.headers = {};
+msg.headers['X-Auth-User'] = 'mike';
+msg.headers['X-Auth-Key'] = 'fred-key';
+return msg;
+~~~
+
+These can be seen by expanding the debug object headers twistie - as the test service echos back the request.

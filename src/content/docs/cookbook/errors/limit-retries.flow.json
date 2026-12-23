@@ -1,0 +1,206 @@
+[
+    {
+        "id": "a08396f944317ff9",
+        "type": "inject",
+        "z": "f509cacdd7436c12",
+        "name": "sometimes fails",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "flaky",
+        "payloadType": "str",
+        "x": 140,
+        "y": 80,
+        "wires": [
+            [
+                "f7a120882744a76c"
+            ]
+        ]
+    },
+    {
+        "id": "7ad193d5b128f195",
+        "type": "inject",
+        "z": "f509cacdd7436c12",
+        "name": "always fails",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "broken",
+        "payloadType": "str",
+        "x": 130,
+        "y": 140,
+        "wires": [
+            [
+                "f7a120882744a76c"
+            ]
+        ]
+    },
+    {
+        "id": "f7a120882744a76c",
+        "type": "function",
+        "z": "f509cacdd7436c12",
+        "name": "Unreliable action",
+        "func": "// Simulate an action that can fail.\n// \"broken\" always fails, anything else\n// fails half of the time.\nif (msg.payload === \"broken\" || Math.random() < 0.5) {\n    node.error(\"action failed\", msg);\n    return null;\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 350,
+        "y": 100,
+        "wires": [
+            [
+                "89356c834d52a1ed"
+            ]
+        ]
+    },
+    {
+        "id": "89356c834d52a1ed",
+        "type": "debug",
+        "z": "f509cacdd7436c12",
+        "name": "success",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 560,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "7433ab549c96aa15",
+        "type": "catch",
+        "z": "f509cacdd7436c12",
+        "name": "",
+        "scope": [
+            "f7a120882744a76c"
+        ],
+        "uncaught": false,
+        "x": 130,
+        "y": 220,
+        "wires": [
+            [
+                "48bd971b13f0884c"
+            ]
+        ]
+    },
+    {
+        "id": "48bd971b13f0884c",
+        "type": "change",
+        "z": "f509cacdd7436c12",
+        "name": "count retries",
+        "rules": [
+            {
+                "t": "set",
+                "p": "retries",
+                "pt": "msg",
+                "to": "$exists(retries) ? retries + 1 : 1",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 300,
+        "y": 220,
+        "wires": [
+            [
+                "7af0b44032dc4b41"
+            ]
+        ]
+    },
+    {
+        "id": "7af0b44032dc4b41",
+        "type": "switch",
+        "z": "f509cacdd7436c12",
+        "name": "retries <= 3",
+        "property": "retries",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "lte",
+                "v": "3",
+                "vt": "num"
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 2,
+        "x": 470,
+        "y": 220,
+        "wires": [
+            [
+                "3937d9468d9fefa0"
+            ],
+            [
+                "a1cfcaa352a54adc"
+            ]
+        ]
+    },
+    {
+        "id": "3937d9468d9fefa0",
+        "type": "delay",
+        "z": "f509cacdd7436c12",
+        "name": "",
+        "pauseType": "delay",
+        "timeout": "1",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 660,
+        "y": 200,
+        "wires": [
+            [
+                "f7a120882744a76c"
+            ]
+        ]
+    },
+    {
+        "id": "a1cfcaa352a54adc",
+        "type": "debug",
+        "z": "f509cacdd7436c12",
+        "name": "gave up",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 660,
+        "y": 260,
+        "wires": []
+    }
+]

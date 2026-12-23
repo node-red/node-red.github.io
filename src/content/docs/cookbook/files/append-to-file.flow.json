@@ -1,0 +1,189 @@
+[
+    {
+        "id": "1de8aab87f424255",
+        "type": "inject",
+        "z": "65e08bea435c137c",
+        "name": "Pump started",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "Pump started",
+        "payloadType": "str",
+        "x": 140,
+        "y": 80,
+        "wires": [
+            [
+                "0a3ef6017bc319cf"
+            ]
+        ]
+    },
+    {
+        "id": "3bd156117a4287c3",
+        "type": "inject",
+        "z": "65e08bea435c137c",
+        "name": "Pump stopped",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "Pump stopped",
+        "payloadType": "str",
+        "x": 140,
+        "y": 140,
+        "wires": [
+            [
+                "0a3ef6017bc319cf"
+            ]
+        ]
+    },
+    {
+        "id": "0a3ef6017bc319cf",
+        "type": "change",
+        "z": "65e08bea435c137c",
+        "name": "add timestamp",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "$now() & \" \" & payload",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 340,
+        "y": 110,
+        "wires": [
+            [
+                "47b493d44de39499"
+            ]
+        ]
+    },
+    {
+        "id": "47b493d44de39499",
+        "type": "file",
+        "z": "65e08bea435c137c",
+        "name": "",
+        "filename": "/tmp/node-red.log",
+        "filenameType": "str",
+        "appendNewline": true,
+        "createDir": true,
+        "overwriteFile": "false",
+        "encoding": "none",
+        "x": 540,
+        "y": 110,
+        "wires": [
+            [
+                "d9012b5966b0e329"
+            ]
+        ]
+    },
+    {
+        "id": "d9012b5966b0e329",
+        "type": "debug",
+        "z": "65e08bea435c137c",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 740,
+        "y": 110,
+        "wires": []
+    },
+    {
+        "id": "51de3d9ea0871636",
+        "type": "inject",
+        "z": "65e08bea435c137c",
+        "name": "Show log",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 140,
+        "y": 200,
+        "wires": [
+            [
+                "a785c41a5be37e2a"
+            ]
+        ]
+    },
+    {
+        "id": "a785c41a5be37e2a",
+        "type": "file in",
+        "z": "65e08bea435c137c",
+        "name": "",
+        "filename": "/tmp/node-red.log",
+        "filenameType": "str",
+        "format": "utf8",
+        "chunk": false,
+        "sendError": false,
+        "encoding": "none",
+        "allProps": false,
+        "x": 340,
+        "y": 200,
+        "wires": [
+            [
+                "6c92084cbfa1cd7c"
+            ]
+        ]
+    },
+    {
+        "id": "6c92084cbfa1cd7c",
+        "type": "debug",
+        "z": "65e08bea435c137c",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 540,
+        "y": 200,
+        "wires": []
+    }
+]

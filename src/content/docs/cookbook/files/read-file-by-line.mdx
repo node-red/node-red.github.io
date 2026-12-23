@@ -1,0 +1,69 @@
+---
+title: "Read a file line by line"
+description: "You want to read a text file and handle each line as a separate message."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './read-file-by-line.flow.json';
+
+## Problem
+
+You want to read a text file and handle each line as a separate message.
+
+## Solution
+
+Use the <code class="node">Read File</code> node with **Output** set to
+`a msg per line`. If you later need the whole text again, a
+<code class="node">Join</code> node in automatic mode puts the lines back together.
+
+### Example
+
+<FlowExample flow={flow} />
+
+Click **Create file**, then **Read file**. The upper <code class="node">Debug</code>
+node shows three messages, `one`, `two` and `three`, and the lower one shows the
+reassembled text, `"one\ntwo\nthree"`.
+
+## Discussion
+
+The **Create file** branch writes three lines to `/tmp/node-red-lines.txt` so the
+example has something to read. Its <code class="node">Write File</code> node overwrites
+the file each time.
+
+The <code class="node">Read File</code> node reads the file named in its **Filename**
+field, or in a message property such as `msg.filename` if the field is set to use one.
+With `a msg per line` it sends one message for each line, with the line text in
+`msg.payload` and the trailing `\n` removed. It reads the file as a stream, so this
+also works for files too large to hold in memory at once.
+
+Each message has a `msg.parts` property that marks it as part of a sequence:
+
+~~~json
+{
+    "index": 2,
+    "count": 3,
+    "ch": "\n",
+    "type": "string",
+    "id": "949bbd315664e175"
+}
+~~~
+
+`msg.parts.index` gives the line number, counting from 0. Only the last message
+carries `msg.parts.count`, because the node does not know how many lines there are
+until it reaches the end of the file. The <code class="node">Join</code> node,
+in automatic mode, uses this information to rebuild the original string, joining
+the lines with the `\n` from `msg.parts.ch`. Other sequence nodes, such as
+<code class="node">Batch</code> or <code class="node">Sort</code>, can also work with
+these messages.
+
+By default, each line message only carries `msg.payload`, `msg.topic`,
+`msg.filename` and `msg.parts`. Select **include all existing properties in each
+msg** to copy every property of the incoming message onto each line.
+
+If the file ends with a newline, which is common, the node sends a final message
+with an empty string as its payload. Add a <code class="node">Switch</code> node
+with an `is not empty` rule if you need to drop it.
+
+To get the whole file in one message instead, set **Output** to
+`a single utf8 string`. For binary files, such as images, use
+`a single Buffer object`, or `a stream of Buffers` to read a large file in chunks.

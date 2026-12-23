@@ -1,0 +1,28 @@
+---
+title: "Get binary response"
+description: "You want to get a binary HTTP response from an HTTP request."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './get-binary-response.flow.json';
+
+## Problem
+
+You want to get a binary HTTP response from an HTTP request.
+
+## Solution
+
+The <code class="node">HTTP Request</code> node will return the body of a response in the `msg.payload` as a string by default.
+Change the `Return` configuration of this node to `a binary buffer` to return the response as a binary buffer in the `msg.payload`.
+
+### Example
+
+<FlowExample flow={flow} />
+
+We have modified the flow from the [Set the URL of a Request URL recipe](set-request-url.html) by changing the
+<code class="node">HTTP Request</code> node `Return` configuration to `a binary buffer`.  The <code class="node">Debug</code> node
+will display the payload as a binary buffer such as:
+
+~~~text
+[ 80, 75, 3, 4, 20, 0, 6, 0, 8, 0 … ]
+~~~

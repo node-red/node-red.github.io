@@ -1,0 +1,127 @@
+[
+    {
+        "id": "73873c759aa907b3",
+        "type": "inject",
+        "z": "f589325a53c2aaf7",
+        "name": "readings",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "[{\"topic\":\"kitchen\",\"payload\":20},{\"topic\":\"kitchen\",\"payload\":21},{\"topic\":\"hall\",\"payload\":17},{\"topic\":\"kitchen\",\"payload\":22},{\"topic\":\"hall\",\"payload\":18},{\"topic\":\"garage\",\"payload\":9}]",
+        "payloadType": "json",
+        "x": 120,
+        "y": 80,
+        "wires": [
+            [
+                "a12c58771563df3b"
+            ]
+        ]
+    },
+    {
+        "id": "a12c58771563df3b",
+        "type": "split",
+        "z": "f589325a53c2aaf7",
+        "name": "",
+        "splt": "\\n",
+        "spltType": "str",
+        "arraySplt": 1,
+        "arraySpltType": "len",
+        "stream": false,
+        "addname": "",
+        "property": "payload",
+        "x": 270,
+        "y": 80,
+        "wires": [
+            [
+                "3fb170b2a24cad20"
+            ]
+        ]
+    },
+    {
+        "id": "3fb170b2a24cad20",
+        "type": "change",
+        "z": "f589325a53c2aaf7",
+        "name": "set topic & payload",
+        "rules": [
+            {
+                "t": "set",
+                "p": "topic",
+                "pt": "msg",
+                "to": "payload.topic",
+                "tot": "msg"
+            },
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.payload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 430,
+        "y": 80,
+        "wires": [
+            [
+                "b492c1a16ee057a0"
+            ]
+        ]
+    },
+    {
+        "id": "b492c1a16ee057a0",
+        "type": "delay",
+        "z": "f589325a53c2aaf7",
+        "name": "",
+        "pauseType": "timed",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "2",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": true,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 620,
+        "y": 80,
+        "wires": [
+            [
+                "b7bb0d17e12c204d"
+            ]
+        ]
+    },
+    {
+        "id": "b7bb0d17e12c204d",
+        "type": "debug",
+        "z": "f589325a53c2aaf7",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 790,
+        "y": 80,
+        "wires": []
+    }
+]

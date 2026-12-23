@@ -1,0 +1,126 @@
+[
+    {
+        "id": "b05640c7182962eb",
+        "type": "inject",
+        "z": "6b8e14f1ca292ba2",
+        "name": "readings",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "[20,20.2,20.4,20.6,21.5,21.6,20.9]",
+        "payloadType": "json",
+        "x": 120,
+        "y": 120,
+        "wires": [
+            [
+                "ac3215a75d3f7bc8"
+            ]
+        ]
+    },
+    {
+        "id": "ac3215a75d3f7bc8",
+        "type": "split",
+        "z": "6b8e14f1ca292ba2",
+        "name": "",
+        "splt": "\\n",
+        "spltType": "str",
+        "arraySplt": 1,
+        "arraySpltType": "len",
+        "stream": false,
+        "addname": "",
+        "property": "payload",
+        "x": 280,
+        "y": 120,
+        "wires": [
+            [
+                "6eeeb00a9d298d5e",
+                "a384333c71fe725b"
+            ]
+        ]
+    },
+    {
+        "id": "6eeeb00a9d298d5e",
+        "type": "rbe",
+        "z": "6b8e14f1ca292ba2",
+        "name": "vs last output",
+        "func": "deadband",
+        "gap": "0.5",
+        "start": "",
+        "inout": "out",
+        "septopics": true,
+        "property": "payload",
+        "topi": "topic",
+        "x": 460,
+        "y": 80,
+        "wires": [
+            [
+                "6cc233a8c7360faa"
+            ]
+        ]
+    },
+    {
+        "id": "a384333c71fe725b",
+        "type": "rbe",
+        "z": "6b8e14f1ca292ba2",
+        "name": "vs last input",
+        "func": "deadband",
+        "gap": "0.5",
+        "start": "",
+        "inout": "in",
+        "septopics": true,
+        "property": "payload",
+        "topi": "topic",
+        "x": 460,
+        "y": 160,
+        "wires": [
+            [
+                "4396088e063bd2e3"
+            ]
+        ]
+    },
+    {
+        "id": "6cc233a8c7360faa",
+        "type": "debug",
+        "z": "6b8e14f1ca292ba2",
+        "name": "last output",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 660,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "4396088e063bd2e3",
+        "type": "debug",
+        "z": "6b8e14f1ca292ba2",
+        "name": "last input",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 660,
+        "y": 160,
+        "wires": []
+    }
+]

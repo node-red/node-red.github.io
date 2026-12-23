@@ -1,0 +1,48 @@
+---
+title: "Subscribe to a topic"
+description: "You want to subscribe to messages on an MQTT topic."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './subscribe-to-topic.flow.json';
+
+## Problem
+
+You want to subscribe to messages on an MQTT topic.
+
+## Solution
+
+Use the <code class="node">MQTT Input</code> node to subscribe to the broker and
+receive messages published to matching topics.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+You can use MQTT wildcards, `+` for a single topic level or `#` for multiple. This allows
+you to receive multiple topics with a single node. The messages will be sent from
+the node with `msg.topic` set to the actual topic received.
+
+### Changing the topic at runtime
+
+If the topic isn't known in advance, set the node's **Action** to `Dynamic subscription`.
+The node then gains an input, and you control its subscriptions by passing it messages
+with `msg.action` set to one of:
+
+- `subscribe` - subscribe to the topic in `msg.topic`
+- `unsubscribe` - unsubscribe from the topic in `msg.topic`
+- `getSubscriptions` - send a message listing the current subscriptions
+- `connect` - connect to the broker
+- `disconnect` - disconnect from the broker
+
+For `subscribe` and `unsubscribe`, `msg.topic` can be a single topic string, an object
+with `topic` and `qos` properties, or an array of either to handle several topics at once.
+
+### Using an environment variable
+
+If the topic only needs to vary between deployments, set it to an environment variable
+such as `${MY_TOPIC}`. Node-RED substitutes the value of the environment variable when
+the flows start. Node-RED reads environment variables when it starts, so changing the value
+requires a restart.

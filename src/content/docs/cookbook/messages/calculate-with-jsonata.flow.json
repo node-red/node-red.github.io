@@ -1,0 +1,73 @@
+[
+    {
+        "id": "99746ec10a81f3c7",
+        "type": "inject",
+        "z": "95ae455d9707c252",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"price\":12.49,\"quantity\":3}",
+        "payloadType": "json",
+        "x": 130,
+        "y": 80,
+        "wires": [
+            [
+                "ef01316a2915e99b"
+            ]
+        ]
+    },
+    {
+        "id": "ef01316a2915e99b",
+        "type": "change",
+        "z": "95ae455d9707c252",
+        "name": "Calculate total",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload.total",
+                "pt": "msg",
+                "to": "$round(payload.price * payload.quantity * 1.2, 2)",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 320,
+        "y": 80,
+        "wires": [
+            [
+                "b08b268cb79de271"
+            ]
+        ]
+    },
+    {
+        "id": "b08b268cb79de271",
+        "type": "debug",
+        "z": "95ae455d9707c252",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 510,
+        "y": 80,
+        "wires": []
+    }
+]

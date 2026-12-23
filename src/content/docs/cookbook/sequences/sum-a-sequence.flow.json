@@ -1,0 +1,144 @@
+[
+    {
+        "id": "69e0e4881e4a22c0",
+        "type": "inject",
+        "z": "a3ad01aa76521945",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "[3,8,2,7]",
+        "payloadType": "json",
+        "x": 120,
+        "y": 100,
+        "wires": [
+            [
+                "9792a27b46c11b8a"
+            ]
+        ]
+    },
+    {
+        "id": "9792a27b46c11b8a",
+        "type": "split",
+        "z": "a3ad01aa76521945",
+        "name": "",
+        "splt": "\\n",
+        "spltType": "str",
+        "arraySplt": 1,
+        "arraySpltType": "len",
+        "stream": false,
+        "addname": "",
+        "property": "payload",
+        "x": 270,
+        "y": 100,
+        "wires": [
+            [
+                "d706a9fe4a08fcd6",
+                "622f8b5e1be3bc62"
+            ]
+        ]
+    },
+    {
+        "id": "d706a9fe4a08fcd6",
+        "type": "join",
+        "z": "a3ad01aa76521945",
+        "name": "total",
+        "mode": "reduce",
+        "build": "object",
+        "property": "payload",
+        "propertyType": "msg",
+        "key": "topic",
+        "joiner": "\\n",
+        "joinerType": "str",
+        "useparts": false,
+        "accumulate": "false",
+        "timeout": "",
+        "count": "",
+        "reduceRight": false,
+        "reduceExp": "$A + payload",
+        "reduceInit": "0",
+        "reduceInitType": "num",
+        "reduceFixup": "",
+        "x": 420,
+        "y": 60,
+        "wires": [
+            [
+                "c3e2616652adcbee"
+            ]
+        ]
+    },
+    {
+        "id": "622f8b5e1be3bc62",
+        "type": "join",
+        "z": "a3ad01aa76521945",
+        "name": "average",
+        "mode": "reduce",
+        "build": "object",
+        "property": "payload",
+        "propertyType": "msg",
+        "key": "topic",
+        "joiner": "\\n",
+        "joinerType": "str",
+        "useparts": false,
+        "accumulate": "false",
+        "timeout": "",
+        "count": "",
+        "reduceRight": false,
+        "reduceExp": "$A + payload",
+        "reduceInit": "0",
+        "reduceInitType": "num",
+        "reduceFixup": "$A / $N",
+        "x": 430,
+        "y": 140,
+        "wires": [
+            [
+                "80036ae96ecb037d"
+            ]
+        ]
+    },
+    {
+        "id": "c3e2616652adcbee",
+        "type": "debug",
+        "z": "a3ad01aa76521945",
+        "name": "total",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 580,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "80036ae96ecb037d",
+        "type": "debug",
+        "z": "a3ad01aa76521945",
+        "name": "average",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 580,
+        "y": 140,
+        "wires": []
+    }
+]

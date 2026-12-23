@@ -1,0 +1,72 @@
+---
+title: "Count messages"
+description: "You want to count how many messages have passed through a flow, and be able to reset the count."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './count-messages.flow.json';
+
+## Problem
+
+You want to count how many messages have passed through a flow, and be able to
+reset the count.
+
+## Solution
+
+Use a <code class="node">Change</code> node to add one to a flow context
+property each time a message arrives, using the JSONata expression
+`($flowContext("count") ?? 0) + 1`. Use another <code class="node">Change</code>
+node to set the property back to `0`.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+In the example, each press of the **Message** <code class="node">Inject</code>
+node passes a message to the **Increment count** <code class="node">Change</code>
+node, which has two rules:
+
+1. Set `flow.count` to the expression `($flowContext("count") ?? 0) + 1`.
+2. Set `msg.payload` to `flow.count`.
+
+The <code class="node">Debug</code> node shows `1`, `2`, `3` and so on.
+
+The `?? 0` part handles the first message. Before anything has been stored,
+`$flowContext("count")` returns nothing, and adding `1` to nothing gives no
+result, so the count would never start. The `??` operator uses `0` when the
+value on its left is missing.
+
+The rules run in order, so the second rule sees the value the first one has
+just stored.
+
+The **Reset** <code class="node">Inject</code> node triggers the
+**Reset count** <code class="node">Change</code> node, which sets `flow.count`
+to `0`. The next message is counted as `1`. A Delete rule on `flow.count` would
+have the same effect.
+
+The same count can be kept in a <code class="node">Function</code> node:
+
+~~~javascript
+let count = context.get("count") || 0;
+if (msg.reset) {
+    count = 0;
+} else {
+    count += 1;
+}
+context.set("count", count);
+msg.payload = count;
+return msg;
+~~~
+
+This uses node context, which only that <code class="node">Function</code> node
+can see, so resetting it has to be done by sending the node a message, here one
+with `msg.reset` set. Node context is also cleared when the node is redeployed,
+for example after you edit it, whereas flow context is kept. The flow context
+version also lets any node on the tab read or reset the count.
+
+The count is held in memory and starts again from zero when Node-RED restarts.
+See [Keep values across a restart](/cookbook/context/persist-context) to change that, and
+[Remember a value between messages](/cookbook/context/remember-value) for more about
+context.

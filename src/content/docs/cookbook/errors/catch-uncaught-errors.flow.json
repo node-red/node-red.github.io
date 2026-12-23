@@ -1,0 +1,154 @@
+[
+    {
+        "id": "8ed0959b3d4c2316",
+        "type": "inject",
+        "z": "4f18f5af40aab231",
+        "name": "run A",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 110,
+        "y": 80,
+        "wires": [
+            [
+                "d896db602ec0e463"
+            ]
+        ]
+    },
+    {
+        "id": "d896db602ec0e463",
+        "type": "function",
+        "z": "4f18f5af40aab231",
+        "name": "Action A",
+        "func": "node.error(node.name + \" failed\", msg);\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 300,
+        "y": 80,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e70fab386c531aec",
+        "type": "inject",
+        "z": "4f18f5af40aab231",
+        "name": "run B",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 110,
+        "y": 140,
+        "wires": [
+            [
+                "aa7e34097ce90990"
+            ]
+        ]
+    },
+    {
+        "id": "aa7e34097ce90990",
+        "type": "function",
+        "z": "4f18f5af40aab231",
+        "name": "Action B",
+        "func": "node.error(node.name + \" failed\", msg);\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 300,
+        "y": 140,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "3494f27f685e5d69",
+        "type": "catch",
+        "z": "4f18f5af40aab231",
+        "name": "",
+        "scope": [
+            "d896db602ec0e463"
+        ],
+        "uncaught": false,
+        "x": 120,
+        "y": 220,
+        "wires": [
+            [
+                "11f123e0bcab44fe"
+            ]
+        ]
+    },
+    {
+        "id": "11f123e0bcab44fe",
+        "type": "debug",
+        "z": "4f18f5af40aab231",
+        "name": "handle A",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "error",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 310,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "412ff01d274d9292",
+        "type": "catch",
+        "z": "4f18f5af40aab231",
+        "name": "",
+        "scope": null,
+        "uncaught": true,
+        "x": 130,
+        "y": 280,
+        "wires": [
+            [
+                "1699e38eec6ce36f"
+            ]
+        ]
+    },
+    {
+        "id": "1699e38eec6ce36f",
+        "type": "debug",
+        "z": "4f18f5af40aab231",
+        "name": "anything else",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "error",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 320,
+        "y": 280,
+        "wires": []
+    }
+]

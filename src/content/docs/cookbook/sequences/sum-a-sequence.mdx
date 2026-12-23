@@ -1,0 +1,74 @@
+---
+title: "Combine a sequence into a total"
+description: "You want to combine the values in a sequence of messages into a single result, such as their total or average."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './sum-a-sequence.flow.json';
+
+## Problem
+
+You want to combine the values in a sequence of messages into a single result,
+such as their total or average.
+
+## Solution
+
+Use the <code class="node">Join</code> node in **reduce sequence** mode, with a
+JSONata **Reduce exp** that adds each value to a running total.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+In the example, the <code class="node">Inject</code> node sends the array
+`[3, 8, 2, 7]`, and the <code class="node">Split</code> node turns it into a
+sequence of four messages. Both <code class="node">Join</code> nodes are set to
+**reduce sequence** mode with:
+
+- **Reduce exp**: `$A + payload`
+- **Initial value**: the number `0`
+
+The **total** node sends a single message with `msg.payload` set to `20`. The
+**average** node also has a **Fix-up exp** of `$A / $N`, and sends `5`.
+
+The reduce expression is evaluated once for each message in the sequence, in
+order. Its result is kept and passed to the next evaluation. Inside the
+expression, `payload` refers to the current message's `msg.payload`, and three
+special variables are available:
+
+- `$A` is the accumulated value: the result of the previous evaluation, or the
+  **Initial value** for the first message.
+- `$I` is the position of the current message in the sequence, starting at `0`.
+- `$N` is the number of messages in the sequence.
+
+So the **total** node works out `0 + 3`, then `3 + 8`, then `11 + 2`, then
+`13 + 7`. The **Initial value** can be any type. To build a string, for
+example, use a string initial value and the `&` operator, such as
+`$A & payload & ";"`.
+
+The **Fix-up exp** is optional and runs once, after the last message, on the
+final accumulated value. It can use `$A` and `$N`, but not the message
+properties. Dividing the total by `$N` gives the average.
+
+Other reductions follow the same pattern:
+
+- Largest value: `$I = 0 ? payload : $max([$A, payload])`. This uses the
+  first value as the starting point. `$max([$A, payload])` with an
+  **Initial value** of `0` would give `0` if all the values were negative.
+- Count matching messages: `payload > 5 ? $A + 1 : $A`, with an
+  **Initial value** of `0`.
+
+The <code class="node">Join</code> node relies on the `msg.parts` property set by
+the <code class="node">Split</code> node to know how many messages to expect, so
+it only sends its result once the whole sequence has arrived. The message it
+sends is the last message of the sequence, with `msg.payload` replaced by the
+result.
+
+If you only have the array and want its total, a single
+<code class="node">Change</code> node can set `msg.payload` to the JSONata
+expression `$sum(payload)`. The reduce mode is for when the values arrive as
+separate messages, for example after
+[processing them in batches](/cookbook/sequences/process-in-batches), or when each message
+has had other work done to it along the way.

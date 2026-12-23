@@ -1,0 +1,118 @@
+[
+    {
+        "id": "80b9e01834b41057",
+        "type": "inject",
+        "z": "c85e3f0eea69b1ab",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "Hello",
+        "payloadType": "str",
+        "x": 140,
+        "y": 80,
+        "wires": [
+            [
+                "c93a28e01e275507"
+            ]
+        ]
+    },
+    {
+        "id": "c93a28e01e275507",
+        "type": "file",
+        "z": "c85e3f0eea69b1ab",
+        "name": "",
+        "filename": "/tmp/node-red-watch.txt",
+        "filenameType": "str",
+        "appendNewline": true,
+        "createDir": false,
+        "overwriteFile": "true",
+        "encoding": "none",
+        "x": 340,
+        "y": 80,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "2b1bfd8589a38afd",
+        "type": "watch",
+        "z": "c85e3f0eea69b1ab",
+        "name": "",
+        "files": "/tmp/node-red-watch.txt",
+        "recursive": "",
+        "x": 140,
+        "y": 140,
+        "wires": [
+            [
+                "84880a73a3f3dbc7",
+                "de2bec47dbc69b1a"
+            ]
+        ]
+    },
+    {
+        "id": "84880a73a3f3dbc7",
+        "type": "debug",
+        "z": "c85e3f0eea69b1ab",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 360,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "de2bec47dbc69b1a",
+        "type": "file in",
+        "z": "c85e3f0eea69b1ab",
+        "name": "",
+        "filename": "filename",
+        "filenameType": "msg",
+        "format": "utf8",
+        "chunk": false,
+        "sendError": false,
+        "encoding": "none",
+        "allProps": false,
+        "x": 340,
+        "y": 200,
+        "wires": [
+            [
+                "9dea6b156e7a46cd"
+            ]
+        ]
+    },
+    {
+        "id": "9dea6b156e7a46cd",
+        "type": "debug",
+        "z": "c85e3f0eea69b1ab",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 540,
+        "y": 200,
+        "wires": []
+    }
+]

@@ -1,0 +1,89 @@
+[
+    {
+        "id": "8a09934212237da7",
+        "type": "tab",
+        "label": "Sensors",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "c6e2196618e8b82b",
+        "type": "tab",
+        "label": "Logging",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "99574e85f6ffd97f",
+        "type": "inject",
+        "z": "8a09934212237da7",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "temperature",
+        "payload": "21.5",
+        "payloadType": "num",
+        "x": 120,
+        "y": 80,
+        "wires": [
+            [
+                "2c9afd21faef9031"
+            ]
+        ]
+    },
+    {
+        "id": "2c9afd21faef9031",
+        "type": "link out",
+        "z": "8a09934212237da7",
+        "name": "to logging",
+        "mode": "link",
+        "links": [
+            "985b0f100e77b67f"
+        ],
+        "x": 315,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "985b0f100e77b67f",
+        "type": "link in",
+        "z": "c6e2196618e8b82b",
+        "name": "from sensors",
+        "links": [
+            "2c9afd21faef9031"
+        ],
+        "x": 155,
+        "y": 80,
+        "wires": [
+            [
+                "e889599e31293ad2"
+            ]
+        ]
+    },
+    {
+        "id": "e889599e31293ad2",
+        "type": "debug",
+        "z": "c6e2196618e8b82b",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 330,
+        "y": 80,
+        "wires": []
+    }
+]

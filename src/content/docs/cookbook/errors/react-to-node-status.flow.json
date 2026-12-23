@@ -1,0 +1,171 @@
+[
+    {
+        "id": "7130896fe0d2f4bd",
+        "type": "inject",
+        "z": "7b4ad1ff11ee53aa",
+        "name": "connect",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "connect",
+        "payloadType": "str",
+        "x": 120,
+        "y": 80,
+        "wires": [
+            [
+                "6d57e60496310537"
+            ]
+        ]
+    },
+    {
+        "id": "7da8d018b41878db",
+        "type": "inject",
+        "z": "7b4ad1ff11ee53aa",
+        "name": "disconnect",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "disconnect",
+        "payloadType": "str",
+        "x": 130,
+        "y": 140,
+        "wires": [
+            [
+                "6d57e60496310537"
+            ]
+        ]
+    },
+    {
+        "id": "6d57e60496310537",
+        "type": "function",
+        "z": "7b4ad1ff11ee53aa",
+        "name": "Simulated connection",
+        "func": "// Stand-in for a node that manages a connection,\n// such as MQTT In. It only sets its status.\nif (msg.payload === \"connect\") {\n    node.status({ fill: \"green\", shape: \"dot\", text: \"connected\" });\n} else {\n    node.status({ fill: \"red\", shape: \"ring\", text: \"disconnected\" });\n}\nreturn null;",
+        "outputs": 0,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 340,
+        "y": 110,
+        "wires": []
+    },
+    {
+        "id": "6a911f8740134e34",
+        "type": "status",
+        "z": "7b4ad1ff11ee53aa",
+        "name": "",
+        "scope": [
+            "6d57e60496310537"
+        ],
+        "x": 120,
+        "y": 200,
+        "wires": [
+            [
+                "511202602e58bb97",
+                "069296793c1e1a02"
+            ]
+        ]
+    },
+    {
+        "id": "511202602e58bb97",
+        "type": "debug",
+        "z": "7b4ad1ff11ee53aa",
+        "name": "all status",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "status",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 320,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "069296793c1e1a02",
+        "type": "switch",
+        "z": "7b4ad1ff11ee53aa",
+        "name": "is red?",
+        "property": "status.fill",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "red",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 310,
+        "y": 260,
+        "wires": [
+            [
+                "6c16848fc25216db"
+            ]
+        ]
+    },
+    {
+        "id": "6c16848fc25216db",
+        "type": "change",
+        "z": "7b4ad1ff11ee53aa",
+        "name": "alert text",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "\"Connection lost: \" & status.source.name & \" is \" & status.text",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 470,
+        "y": 260,
+        "wires": [
+            [
+                "33e3e6826ec9bb5b"
+            ]
+        ]
+    },
+    {
+        "id": "33e3e6826ec9bb5b",
+        "type": "debug",
+        "z": "7b4ad1ff11ee53aa",
+        "name": "alert",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 630,
+        "y": 260,
+        "wires": []
+    }
+]

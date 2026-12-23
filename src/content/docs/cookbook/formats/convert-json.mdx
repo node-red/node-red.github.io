@@ -1,0 +1,34 @@
+---
+title: "Convert to/from JSON"
+description: "You want to convert a message property between a JSON string and the JavaScript object it represents."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './convert-json.flow.json';
+
+## Problem
+
+You want to convert a message property between a JSON string and the JavaScript object
+it represents.
+
+## Solution
+
+The <code class="node">JSON</code> node can be used to convert between the two
+formats.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+In the example, the first flow injects the JSON string `'{"a":1}'` which the
+<code class="node">JSON</code> node converts to the equivalent JavaScript object.
+
+The second flow does the reverse, injecting the object `{ a: 1 }` and converting
+it to JSON.
+
+The <code class="node">JSON</code> will, by default, detect what it is being given
+to convert. It can also be configured to ensure the property is a given type. For
+example if your flow could receive either JSON or an Object, the <code class="node">JSON</code>
+node can be configured to ensure the property is an Object.

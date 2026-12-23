@@ -1,0 +1,68 @@
+---
+title: "Catch anything not handled elsewhere"
+description: "You want to handle errors from some nodes with their own dedicated flows, and catch every other error on the tab in one place."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './catch-uncaught-errors.flow.json';
+
+## Problem
+
+You want to handle errors from some nodes with their own dedicated flows, and
+catch every other error on the tab in one place.
+
+## Solution
+
+Use a <code class="node">Catch</code> node scoped to the nodes that need dedicated
+handling, and a second <code class="node">Catch</code> node set to catch errors
+from all nodes with **Ignore errors handled by other Catch nodes** selected.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+In the example, both <code class="node">Function</code> nodes report an error for
+every message they receive.
+
+The first <code class="node">Catch</code> node has **Catch errors from** set to
+**selected nodes**, with only `Action A` selected. The second has
+**Catch errors from** set to **all nodes** and the
+**Ignore errors handled by other Catch nodes** option selected; its label in the
+workspace changes to `catch: uncaught`.
+
+Clicking `run A` produces one message, at the `handle A`
+<code class="node">Debug</code> node. The error is handled by the scoped
+<code class="node">Catch</code> node, so the uncaught one ignores it. Clicking
+`run B` produces one message at the `anything else` <code class="node">Debug</code>
+node, as no other <code class="node">Catch</code> node handles errors from
+`Action B`.
+
+Without the **Ignore errors handled by other Catch nodes** option, a
+<code class="node">Catch</code> node set to **all nodes** receives every error on the
+tab, including those from `Action A`. When several
+<code class="node">Catch</code> nodes match an error, they all receive their own copy
+of the message.
+
+A <code class="node">Catch</code> node only receives errors from nodes on the same
+tab. When it is inside a group, it can also be set to catch errors from nodes
+**in same group**, including any groups nested inside it. Catch nodes in the
+same group as the node that reported the error are handled before those outside
+the group. An uncaught <code class="node">Catch</code> node inside a group therefore
+still receives an error that is also handled by a <code class="node">Catch</code>
+node outside the group.
+
+Errors inside a subflow are first offered to the <code class="node">Catch</code>
+nodes inside the subflow. If none of them handles the error, it is passed up to
+the tab containing the subflow instance, where it is treated as coming from the
+subflow node. Select the subflow node in a scoped <code class="node">Catch</code>
+node to handle its errors.
+
+An error that no <code class="node">Catch</code> node handles is written to the log
+and shown in the Debug sidebar instead. A node can only pass an error to a
+<code class="node">Catch</code> node if it reports it along with the message it was
+handling, as in `node.error("...", msg)` in a <code class="node">Function</code>
+node. See
+[Trigger a flow when a node throws an error](/cookbook/errors/trigger-on-error) for the
+contents of `msg.error`.

@@ -1,0 +1,180 @@
+[
+    {
+        "id": "d6943aabe05ac85a",
+        "type": "inject",
+        "z": "6d62d39906dbb75e",
+        "name": "Create file",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 140,
+        "y": 80,
+        "wires": [
+            [
+                "933ab67591386e7f"
+            ]
+        ]
+    },
+    {
+        "id": "933ab67591386e7f",
+        "type": "template",
+        "z": "6d62d39906dbb75e",
+        "name": "three lines",
+        "field": "payload",
+        "fieldType": "msg",
+        "format": "text",
+        "syntax": "plain",
+        "template": "one\ntwo\nthree",
+        "output": "str",
+        "x": 320,
+        "y": 80,
+        "wires": [
+            [
+                "7fe175d86ed30476"
+            ]
+        ]
+    },
+    {
+        "id": "7fe175d86ed30476",
+        "type": "file",
+        "z": "6d62d39906dbb75e",
+        "name": "",
+        "filename": "/tmp/node-red-lines.txt",
+        "filenameType": "str",
+        "appendNewline": false,
+        "createDir": false,
+        "overwriteFile": "true",
+        "encoding": "none",
+        "x": 520,
+        "y": 80,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "80142fc2bc8a8ee9",
+        "type": "inject",
+        "z": "6d62d39906dbb75e",
+        "name": "Read file",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 140,
+        "y": 140,
+        "wires": [
+            [
+                "c1a30b7fbd7ea15b"
+            ]
+        ]
+    },
+    {
+        "id": "c1a30b7fbd7ea15b",
+        "type": "file in",
+        "z": "6d62d39906dbb75e",
+        "name": "",
+        "filename": "/tmp/node-red-lines.txt",
+        "filenameType": "str",
+        "format": "lines",
+        "chunk": false,
+        "sendError": false,
+        "encoding": "none",
+        "allProps": false,
+        "x": 340,
+        "y": 140,
+        "wires": [
+            [
+                "5c092faad661f1ff",
+                "6e284771e73cf065"
+            ]
+        ]
+    },
+    {
+        "id": "5c092faad661f1ff",
+        "type": "debug",
+        "z": "6d62d39906dbb75e",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 560,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "6e284771e73cf065",
+        "type": "join",
+        "z": "6d62d39906dbb75e",
+        "name": "",
+        "mode": "auto",
+        "build": "object",
+        "property": "payload",
+        "propertyType": "msg",
+        "key": "topic",
+        "joiner": "\\n",
+        "joinerType": "str",
+        "useparts": false,
+        "accumulate": false,
+        "timeout": "",
+        "count": "",
+        "reduceRight": false,
+        "reduceExp": "",
+        "reduceInit": "",
+        "reduceInitType": "",
+        "reduceFixup": "",
+        "x": 530,
+        "y": 200,
+        "wires": [
+            [
+                "d952c1bef3d80be5"
+            ]
+        ]
+    },
+    {
+        "id": "d952c1bef3d80be5",
+        "type": "debug",
+        "z": "6d62d39906dbb75e",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 700,
+        "y": 200,
+        "wires": []
+    }
+]

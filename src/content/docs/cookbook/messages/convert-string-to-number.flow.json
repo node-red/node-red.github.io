@@ -1,0 +1,102 @@
+[
+    {
+        "id": "6020fdfe81d46617",
+        "type": "inject",
+        "z": "07ad4aca39842416",
+        "name": "\"42.5\"",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "42.5",
+        "payloadType": "str",
+        "x": 130,
+        "y": 80,
+        "wires": [
+            [
+                "c4797c267290ecec"
+            ]
+        ]
+    },
+    {
+        "id": "453b2aa5ff0841e0",
+        "type": "inject",
+        "z": "07ad4aca39842416",
+        "name": "\"hello\"",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "hello",
+        "payloadType": "str",
+        "x": 130,
+        "y": 140,
+        "wires": [
+            [
+                "c4797c267290ecec"
+            ]
+        ]
+    },
+    {
+        "id": "c4797c267290ecec",
+        "type": "change",
+        "z": "07ad4aca39842416",
+        "name": "Convert to number",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "$number(payload)",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 320,
+        "y": 80,
+        "wires": [
+            [
+                "26ac622251952523"
+            ]
+        ]
+    },
+    {
+        "id": "26ac622251952523",
+        "type": "debug",
+        "z": "07ad4aca39842416",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 500,
+        "y": 80,
+        "wires": []
+    }
+]

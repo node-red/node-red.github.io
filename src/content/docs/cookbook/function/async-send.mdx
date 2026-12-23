@@ -1,0 +1,59 @@
+---
+title: "Send a message asynchronously"
+description: "You want a Function node to send its message later, after a timer or some asynchronous work has finished."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './async-send.flow.json';
+
+## Problem
+
+You want a <code class="node">Function</code> node to send its message later, after
+a timer or some asynchronous work has finished.
+
+## Solution
+
+Call `node.send(msg)` when the work is done, then `node.done()`, and return nothing
+from the function.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+The `wait 2 seconds` <code class="node">Function</code> node has this code:
+
+~~~javascript
+setTimeout(function () {
+    msg.payload = "Sent after 2 seconds";
+    node.send(msg);
+    node.done();
+}, 2000);
+return;
+~~~
+
+The function returns straight away without a message, so nothing is sent at that
+point. Two seconds later the timer callback sets `msg.payload` and sends the message
+with `node.send()`. The same pattern works with a promise or `await`: send the
+message once the result is available.
+
+`node.done()` tells Node-RED the node has finished with the message. The
+<code class="node">Complete</code> node in the example is watching the
+<code class="node">Function</code> node, so the `completed` Debug node shows the
+message at the same time as the first one, two seconds after the Inject.
+
+If the code does not contain a call to `node.done()`, Node-RED treats the message as
+finished as soon as the function returns. A <code class="node">Complete</code> node
+would then fire immediately, before the asynchronous message is sent. Once your code
+calls `node.done()` it must call it for every message, including on error paths,
+or those messages never complete. To report an error to a
+<code class="node">Catch</code> node from asynchronous code, call
+`node.error(err, msg)`.
+
+Use the `setTimeout` and `setInterval` functions available in the
+<code class="node">Function</code> node, as here. Node-RED tracks the timers they
+create and cancels any that are still waiting when the node is stopped, for example
+on a redeploy. A message waiting in a cancelled timer is never sent.
+
+For a fixed delay without code, use a <code class="node">Delay</code> node.

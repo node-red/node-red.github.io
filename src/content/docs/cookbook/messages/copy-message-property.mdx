@@ -1,0 +1,36 @@
+---
+title: "Copy a message property"
+description: "You want to copy a message property to another property."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './copy-message-property.flow.json';
+
+## Problem
+
+You want to copy a message property to another property.
+
+## Solution
+
+Use the <code class="node">Change</code> node with a Set rule, and set the value
+to the `msg.` property you want to copy.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+In the example, the <code class="node">Inject</code> node sends a message with
+`msg.topic` set to `Hello`. The <code class="node">Change</code> node sets
+`msg.payload` to the value of `msg.topic`, so the <code class="node">Debug</code>
+node shows `Hello`. Unlike [moving a property](/cookbook/messages/move-message-property),
+`msg.topic` is left unchanged.
+
+If the property being copied is an object or an array, the Set rule copies a reference
+to it by default. Both properties then point to the same value, so a change made
+to one later in the flow also shows up in the other. To avoid this, select the rule's
+**Deep copy value** option to make an independent copy.
+
+The same rule can copy a value from flow or global context, or from an environment
+variable, by changing the type of the value.

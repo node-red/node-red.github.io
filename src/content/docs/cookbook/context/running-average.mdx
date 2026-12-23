@@ -1,0 +1,67 @@
+---
+title: "Calculate a running average"
+description: "You want to calculate the average of the most recent readings, for example to smooth out the values from a noisy sensor."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './running-average.flow.json';
+
+## Problem
+
+You want to calculate the average of the most recent readings, for example to
+smooth out the values from a noisy sensor.
+
+## Solution
+
+Use a <code class="node">Function</code> node that keeps the last few readings in
+node context and outputs their average with each new reading.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+In the example, each press of the <code class="node">Inject</code> node sends a
+random number between 0 and 100 as a stand-in for a sensor reading. The
+**Average of last 5** <code class="node">Function</code> node runs:
+
+~~~javascript
+const readings = context.get('readings') || [];
+readings.push(msg.payload);
+if (readings.length > 5) {
+    readings.shift();
+}
+context.set('readings', readings);
+
+const sum = readings.reduce((a, b) => a + b, 0);
+msg.payload = sum / readings.length;
+return msg;
+~~~
+
+The first time the node runs, nothing has been stored, so `context.get` returns
+`undefined` and the code starts with an empty array. Each reading is added to
+the end of the array, and once it holds more than five, the oldest is removed.
+The node then sends the average of the readings it holds. Until five readings
+have arrived, the average is of however many there are. For readings of 10,
+20, 30, 40, 50 and 60, the outputs are 15 after the second reading, 30 after the
+fifth and 40 after the sixth, once 10 has dropped out.
+
+`context` in a <code class="node">Function</code> node is node context: only this
+node can read or change it. That suits a running average, because the readings
+are an internal detail of the calculation. If you copy the node, each copy
+keeps its own readings. Use `flow.get()` and `flow.set()` instead only if other
+nodes on the tab need to see the stored readings. See
+[Remember a value between messages](/cookbook/context/remember-value) for more on context
+scopes.
+
+To change the number of readings, change the `5`. If readings arrive from
+several sensors through the same node, keep a separate array for each one, for
+example with `context.get('readings_' + msg.topic)`.
+
+The array is held in memory, so the average starts again when Node-RED
+restarts. With the default settings, node context is also cleared whenever the
+node is restarted by a deploy, such as a full deploy or after you edit the
+node; flow and global context are kept. Configuring a context store, as
+described in [Keep values across a restart](/cookbook/context/persist-context), keeps
+node context across both.

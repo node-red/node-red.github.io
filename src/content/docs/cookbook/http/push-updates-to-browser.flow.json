@@ -1,0 +1,96 @@
+[
+    {
+        "id": "05202accfd3b0ef4",
+        "type": "http in",
+        "z": "95e55aaf17b1528e",
+        "name": "",
+        "url": "/live",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 130,
+        "y": 80,
+        "wires": [
+            [
+                "012b2dce7befb35a"
+            ]
+        ]
+    },
+    {
+        "id": "012b2dce7befb35a",
+        "type": "template",
+        "z": "95e55aaf17b1528e",
+        "name": "page",
+        "field": "payload",
+        "fieldType": "msg",
+        "format": "html",
+        "syntax": "plain",
+        "template": "<!DOCTYPE html>\n<html>\n<head><title>Live updates</title></head>\n<body>\n<h1>Live updates</h1>\n<p id=\"status\">Connecting...</p>\n<ul id=\"messages\"></ul>\n<script>\n// Build ws://host/.../ws/live from this page's own URL\nvar url = new URL(\"ws/live\", location.href);\nurl.protocol = url.protocol.replace(\"http\", \"ws\");\nvar statusEl = document.getElementById(\"status\");\nvar list = document.getElementById(\"messages\");\nvar socket = new WebSocket(url);\nsocket.onopen = function() { statusEl.textContent = \"Connected\"; };\nsocket.onclose = function() { statusEl.textContent = \"Disconnected\"; };\nsocket.onmessage = function(event) {\n    var item = document.createElement(\"li\");\n    item.textContent = event.data;\n    list.prepend(item);\n    while (list.children.length > 10) { list.lastChild.remove(); }\n};\n</script>\n</body>\n</html>",
+        "output": "str",
+        "x": 300,
+        "y": 80,
+        "wires": [
+            [
+                "030c2ee65515097e"
+            ]
+        ]
+    },
+    {
+        "id": "030c2ee65515097e",
+        "type": "http response",
+        "z": "95e55aaf17b1528e",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 450,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "344a01509d8b8dc7",
+        "type": "inject",
+        "z": "95e55aaf17b1528e",
+        "name": "every second",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "$moment().format(\"HH:mm:ss\")",
+        "payloadType": "jsonata",
+        "x": 160,
+        "y": 140,
+        "wires": [
+            [
+                "ac7b9422aaa5ecbd"
+            ]
+        ]
+    },
+    {
+        "id": "ac7b9422aaa5ecbd",
+        "type": "websocket out",
+        "z": "95e55aaf17b1528e",
+        "name": "",
+        "server": "5046c49fd55d9a17",
+        "client": "",
+        "x": 390,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "5046c49fd55d9a17",
+        "type": "websocket-listener",
+        "path": "/ws/live",
+        "wholemsg": "false"
+    }
+]

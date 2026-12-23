@@ -1,0 +1,78 @@
+---
+title: "Handle a failed HTTP request"
+description: "You want to handle an HTTP request that fails, either because the server returns an error status or because the server cannot be reached at all."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './handle-request-errors.flow.json';
+
+## Problem
+
+You want to handle an HTTP request that fails, either because the server returns
+an error status or because the server cannot be reached at all.
+
+## Solution
+
+Use a <code class="node">Switch</code> node on `msg.statusCode` after the
+<code class="node">HTTP Request</code> node to separate successful responses from
+error responses, and a <code class="node">Catch</code> node scoped to the
+<code class="node">HTTP Request</code> node to handle requests that get no
+response.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+The three <code class="node">Inject</code> nodes set `msg.url` for the
+<code class="node">HTTP Request</code> node, which has its **URL** field left blank:
+
+- `page exists` requests `https://nodered.org/`, which returns `200`.
+- `page missing` requests `https://nodered.org/this-page-does-not-exist`, which
+  returns `404`.
+- `no server` requests `http://127.0.0.1:1`, where nothing is listening, so the
+  connection is refused.
+
+A response with an error status code is still a response. The
+<code class="node">HTTP Request</code> node does not report an error for a `404` or
+a `500`: it sends the message on as normal, with `msg.statusCode` set and the body
+of the error page in `msg.payload`. The <code class="node">Switch</code> node sends
+codes from 200 to 299 to the `success` <code class="node">Debug</code> node and
+everything else to `HTTP error`, so the second request shows `404` there.
+
+When there is no response at all, for example the connection is refused, the host
+name cannot be found or the request times out, the node reports an error that the
+<code class="node">Catch</code> node receives. `msg.error.message` describes the
+problem and `msg.error.code` holds the error code:
+
+~~~json
+{
+    "message": "RequestError: connect ECONNREFUSED 127.0.0.1:1",
+    "code": "ECONNREFUSED",
+    "source": { "id": "<id of the node>", "type": "http request", "count": 1 }
+}
+~~~
+
+`msg.error` also includes the `stack` of the underlying error.
+
+An unknown host, such as `http://example.invalid/`, gives the code `ENOTFOUND`.
+
+In the example, the <code class="node">HTTP Request</code> node has the
+**Only send non-2xx responses to Catch node** option selected. Despite its label,
+this option only affects these connection-level errors: with it selected, a failed
+request goes only to the <code class="node">Catch</code> node. Without it, the node
+also sends the message from its output, with `msg.statusCode` set to the error
+code (such as `ECONNREFUSED`) and `msg.payload` set to the error text, so it would
+arrive at the `HTTP error` output of the <code class="node">Switch</code> node as
+well as at the <code class="node">Catch</code> node.
+
+By default, a request times out after 120 seconds. Change this for all
+<code class="node">HTTP Request</code> nodes with the `httpRequestTimeout` setting in
+the settings file, or for a single request by setting `msg.requestTimeout` to the
+number of milliseconds to wait. A request that times out is reported to the
+<code class="node">Catch</code> node with `msg.error.message` set to
+`no response from server` and no `msg.error.code`.
+
+To try a failed request again, combine this with
+[Limit the number of retries](/cookbook/errors/limit-retries).

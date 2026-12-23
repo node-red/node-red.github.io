@@ -1,0 +1,69 @@
+---
+title: "Continue after a node with no output"
+description: "You want to continue a flow after a node that has no output has finished handling a message."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './continue-after-node-without-output.flow.json';
+
+## Problem
+
+You want to continue a flow after a node that has no output has finished handling a
+message.
+
+## Solution
+
+Use the <code class="node">Complete</code> node, set to watch the node with no
+output. It sends a copy of the message once that node has finished with it.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+Some nodes are the end of a flow and have no output port, such as
+<code class="node">HTTP Response</code> and <code class="node">Debug</code>. To do
+something once they have finished, for example to log that a request has been
+answered, the <code class="node">Complete</code> node can start a second flow.
+
+In the example, the <code class="node">HTTP In</code>,
+<code class="node">Template</code> and <code class="node">HTTP Response</code> nodes
+serve a page at `/hello-complete`. The <code class="node">Complete</code> node is
+set to watch the <code class="node">HTTP Response</code> node. Once the response has
+been sent, it passes on the message the <code class="node">HTTP Response</code> node
+received, so the <code class="node">Change</code> node can use `msg.req` to build a
+log entry:
+
+~~~text
+Responded to /hello-complete at 2026-12-23T12:26:56.204Z
+~~~
+
+The <code class="node">Complete</code> node adds `msg.complete.source`, with the
+`id`, `type` and `name` of the node that finished.
+
+Unlike the <code class="node">Catch</code> and <code class="node">Status</code>
+nodes, the <code class="node">Complete</code> node has no option to watch every node
+on the tab: you must select the nodes to watch.
+
+A node only triggers the <code class="node">Complete</code> node if it tells the
+runtime when it has finished with each message, by calling the `done` function it is
+given along with the message. Most core nodes do this, but the
+<code class="node">Switch</code> and <code class="node">Filter</code> nodes do not.
+Many contributed nodes written before Node-RED 1.0 do not either, so check that
+the node you want to watch supports it.
+
+If the node reports an error instead of finishing, the
+<code class="node">Complete</code> node does not trigger and the error goes to any
+<code class="node">Catch</code> node as normal.
+
+A <code class="node">Function</code> node triggers the
+<code class="node">Complete</code> node when its code returns. If the code contains a
+call to `node.done()`, it triggers when that is called instead, which is useful when
+the function does some asynchronous work before finishing:
+
+~~~javascript
+setTimeout(function() {
+    node.done();
+}, 1000);
+~~~

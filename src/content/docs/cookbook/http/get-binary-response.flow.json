@@ -1,0 +1,50 @@
+[
+    {
+        "id": "871ee927.0d69c8",
+        "type": "inject",
+        "z": "c9a81b70.8abed8",
+        "name": "",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "x": 240,
+        "y": 660,
+        "wires": [
+            [
+                "8ea4e52a.03d678"
+            ]
+        ]
+    },
+    {
+        "id": "8ea4e52a.03d678",
+        "type": "http request",
+        "z": "c9a81b70.8abed8",
+        "name": "binary http request",
+        "method": "GET",
+        "ret": "bin",
+        "url": "http://localhost:1880/binary",
+        "tls": "",
+        "x": 410,
+        "y": 660,
+        "wires": [
+            [
+                "70309d0c.4dc504"
+            ]
+        ]
+    },
+    {
+        "id": "70309d0c.4dc504",
+        "type": "debug",
+        "z": "c9a81b70.8abed8",
+        "name": "",
+        "active": true,
+        "console": "false",
+        "complete": "false",
+        "x": 590,
+        "y": 660,
+        "wires": []
+    }
+]

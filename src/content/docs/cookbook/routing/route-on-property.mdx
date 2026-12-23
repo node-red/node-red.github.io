@@ -1,0 +1,31 @@
+---
+title: "Route a message based on one of its properties"
+description: "You want to route a message to different flows according to the value of the msg.topic property. For example, you have an MQTT node subscribed to multiple sensors and you want to pass the messages to different Dashboard ui_gauge nodes."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './route-on-property.flow.json';
+
+## Problem
+
+You want to route a message to different flows according to the value of the
+`msg.topic` property. For example, you have an <code class="node">MQTT</code> node
+subscribed to multiple sensors and you want to pass the messages to different
+Dashboard <code class="node">ui_gauge</code> nodes.
+
+## Solution
+
+Use the <code class="node">Switch</code> node to check the value of the property
+against different values corresponding to different outputs of the node.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+The <code class="node">Switch</code> node will send on messages it receives on the
+outputs that corresponding to rules that match.
+
+It can be configured to send on all rules that match, or only on the first one that
+matches.

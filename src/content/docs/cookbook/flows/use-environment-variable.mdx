@@ -1,0 +1,77 @@
+---
+title: "Use an environment variable in a flow"
+description: "You want to use the value of an environment variable in a flow, for example so the same flow can run with different settings on different machines."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './use-environment-variable.flow.json';
+
+## Problem
+
+You want to use the value of an environment variable in a flow, for example so
+the same flow can run with different settings on different machines.
+
+## Solution
+
+Use the <code class="node">Change</code> node with a Set rule, and set the value
+type to `env variable` with the name of the variable.
+
+### Example
+
+<FlowExample flow={flow} />
+
+~~~json
+{
+    "_msgid": "2cbac8467717272d",
+    "payload": "/home/nol",
+    "topic": "",
+    "flowName": "Flow 1",
+    "greeting": "This is Read env vars on Flow 1"
+}
+~~~
+
+## Discussion
+
+The example uses variables that are always available, so it works without any
+setup; the values you see depend on your system and the name of your tab.
+The <code class="node">Change</code> node has three rules:
+
+ - `msg.payload` is set from `HOME`, the home directory of the user running
+   Node-RED, which the operating system provides.
+ - `msg.flowName` is set from `NR_FLOW_NAME`, the name of the tab the node is on.
+ - `msg.greeting` is set from `This is ${NR_NODE_NAME} on ${NR_FLOW_NAME}`. When
+   the value contains `${...}`, each one is replaced by the variable's value,
+   so it can be combined with other text.
+
+Node-RED provides these built-in variables:
+
+ - `NR_NODE_NAME`, `NR_NODE_ID` and `NR_NODE_PATH` for the node using the
+   variable
+ - `NR_FLOW_NAME` and `NR_FLOW_ID` for the tab containing the node
+ - `NR_GROUP_NAME` and `NR_GROUP_ID` for the group containing the node, if it
+   is in one
+ - `NR_SUBFLOW_NAME`, `NR_SUBFLOW_ID` and `NR_SUBFLOW_PATH` inside a subflow
+
+You can also define your own variables without touching the operating system:
+
+ - on a tab, by double-clicking the tab and adding them under
+   **Environment Variables**. They apply to the nodes on that tab.
+ - for all flows, in the **Environment** section of the User Settings dialog,
+   under **Global Environment Variables**.
+
+If a variable is defined in more than one place, the nearest one wins: a group,
+then the tab, then the global settings, then the operating system environment.
+Variables set in the editor take effect when you deploy. Variables from the
+operating system are read when Node-RED starts, so changing one needs a restart.
+
+Most node properties can also take a variable directly: if the whole value of
+a text field is `${NAME}`, it is replaced by the variable's value when the flow
+is deployed. This works in nodes that have no `env variable` type, such as a
+server name in a configuration node. Only the whole field is replaced:
+`dir: ${HOME}` stays as written.
+
+In a JSONata expression, use `$env("NAME")`. In a
+<code class="node">Function</code> node, use `env.get("NAME")`. In a
+<code class="node">Template</code> node, use `{{env.NAME}}`.
+In the <code class="node">Change</code> node and in JSONata, a variable that is not
+set gives an empty string; `env.get()` returns `undefined`.

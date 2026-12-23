@@ -1,0 +1,94 @@
+[
+    {
+        "id": "ed8a02ec864fc873",
+        "type": "inject",
+        "z": "4bde5008644b7754",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 120,
+        "y": 80,
+        "wires": [
+            [
+                "807ff44245035901"
+            ]
+        ]
+    },
+    {
+        "id": "807ff44245035901",
+        "type": "function",
+        "z": "4bde5008644b7754",
+        "name": "wait 2 seconds",
+        "func": "setTimeout(function () {\n    msg.payload = \"Sent after 2 seconds\";\n    node.send(msg);\n    node.done();\n}, 2000);\nreturn;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 300,
+        "y": 80,
+        "wires": [
+            [
+                "ba4d83cb756b8adb"
+            ]
+        ]
+    },
+    {
+        "id": "ba4d83cb756b8adb",
+        "type": "debug",
+        "z": "4bde5008644b7754",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 480,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "9a38b1a9bfc13ae7",
+        "type": "complete",
+        "z": "4bde5008644b7754",
+        "name": "",
+        "scope": [
+            "807ff44245035901"
+        ],
+        "uncaught": false,
+        "x": 310,
+        "y": 140,
+        "wires": [
+            [
+                "c2ebf20a547f0e7c"
+            ]
+        ]
+    },
+    {
+        "id": "c2ebf20a547f0e7c",
+        "type": "debug",
+        "z": "4bde5008644b7754",
+        "name": "completed",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 480,
+        "y": 140,
+        "wires": []
+    }
+]

@@ -1,0 +1,30 @@
+---
+title: "Handle messages at a regular rate"
+description: "You want to handle messages at a regular rate, ignoring messages that arrive too quickly. For example, you have a sensor sending data every second but you only want to handle an update every 5 seconds. The messages you handle must be the most recent."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './rate-limit-message-stream.flow.json';
+
+## Problem
+
+You want to handle messages at a regular rate, ignoring messages that arrive too
+quickly. For example, you have a sensor sending data every second but you only
+want to handle an update every 5 seconds. The messages you handle must be the most
+recent.
+
+## Solution
+
+Use a <code class="node">Delay</code> node configured to rate limit the messages
+passing through it with the option to drop intermediate messages enabled.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+The rate limiting mode of the <code class="node">Delay</code> node can be used to
+change the rate of messages passing through it. With the option to drop intermediate
+messages enabled, it will discard any message that arrives within the rate limit
+interval.

@@ -1,0 +1,66 @@
+---
+title: "Send several messages from one input"
+description: "You want a Function node to send several messages in response to one incoming message."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './send-multiple-messages.flow.json';
+
+## Problem
+
+You want a <code class="node">Function</code> node to send several messages in
+response to one incoming message.
+
+## Solution
+
+Return an array of messages inside the array of outputs, for example
+`return [[msg1, msg2, msg3]]`. Alternatively, call `node.send()` once for each
+message.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+The <code class="node">Inject</code> node sends the array `["apple","banana","cherry"]`
+to two <code class="node">Function</code> nodes, and each one sends three messages,
+`apple`, `banana` and `cherry`, to its Debug node.
+
+The `return array` node builds a list of new messages and returns it:
+
+~~~javascript
+const messages = msg.payload.map(item => {
+    return { payload: item };
+});
+return [messages];
+~~~
+
+The outer array lists the outputs, and the inner array is the list of messages for
+the first output. Returning `messages` without the outer array would instead send one
+message to each of three outputs. With more outputs you can mix the two, for example
+`return [[m1, m2], m3]`.
+
+The `node.send in loop` node sends each message as it goes, then returns `null` so
+it does not send the original message as well:
+
+~~~javascript
+for (const item of msg.payload) {
+    node.send({ payload: item });
+}
+return null;
+~~~
+
+Create a new object for each message, as both examples do, rather than changing
+`msg` and returning it several times. If you change `msg.payload` in a loop and add
+`msg` to the returned array each time, every entry is the same object, so all the
+messages arrive with the last value. `node.send()` copies the message when it is
+called, so reusing `msg` there gives the right values, but new objects are clearer.
+To keep the other properties of the original message, copy it first with
+`RED.util.cloneMessage(msg)`.
+
+To split an array into one message per element without any code, use a
+<code class="node">Split</code> node, as in
+[Perform an operation on each element in an array](/cookbook/sequences/operate-on-array). It also adds the
+`msg.parts` property a <code class="node">Join</code> node needs to put the
+messages back together.

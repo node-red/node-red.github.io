@@ -1,0 +1,203 @@
+---
+/**
+ * A Cookbook recipe's example flow, drawn in the browser by
+ * @flowfuse/flow-renderer. The renderer adds its own tabs (for flows across
+ * several tabs, or with a subflow), and Copy, View source and Download
+ * controls. Without JavaScript, the JSON is shown instead, so the flow can
+ * still be copied into the editor's Import dialog.
+ *
+ * Usage, in a recipe's .mdx file:
+ *   import flow from './my-recipe.flow.json';
+ *   <FlowExample flow={flow} />
+ */
+interface Props {
+	flow: Array<Record<string, any>>;
+}
+
+const { flow } = Astro.props;
+
+// Containers that the renderer shows as tabs
+const isContainer = (n: Record<string, any>) => n.type === 'tab' || n.type === 'subflow';
+const containerIds = new Set(flow.filter(isContainer).map((n) => n.id));
+
+// A flow with a subflow but no tab node would open on the inside of the
+// subflow, hiding the flow that uses it. Give such flows a tab, so they open on
+// the main flow. Only the drawing uses this; Copy still gives the original.
+let drawn = flow;
+if (flow.some((n) => n.type === 'subflow') && !flow.some((n) => n.type === 'tab')) {
+	const mainZ = [...new Set(flow.filter((n) => n.z && !containerIds.has(n.z)).map((n) => n.z))];
+	drawn = [...mainZ.map((id, i) => ({ id, type: 'tab', label: `Flow ${i + 1}` })), ...flow];
+}
+
+// Work around a flow-renderer 0.7.0 bug: a Debug node showing one property
+// (complete: "payload") is labelled "msg.undefined", because the renderer reads
+// this.complete instead of node.complete. Name such nodes with the label the
+// editor would show. Remove once fixed upstream.
+drawn = drawn.map((n) =>
+	n.type === 'debug' && !n.name && n.targetType !== 'jsonata' && typeof n.complete === 'string' &&
+	!['true', 'false', ''].includes(n.complete)
+		? { ...n, name: `msg.${n.complete}` }
+		: n
+);
+
+// The tab the renderer opens first: the first tab, else the first subflow,
+// else everything.
+const firstTab = drawn.find((n) => n.type === 'tab') ?? drawn.find((n) => n.type === 'subflow');
+const hasTabs = Boolean(firstTab);
+const shown = drawn.filter(
+	(n) => typeof n.y === 'number' && !isContainer(n) && (!firstTab || n.z === firstTab.id)
+);
+
+// Reserve the drawing's height now, so the page doesn't jump when it appears.
+// Node positions are their centres; a node is about 30px tall and, with its
+// label, roughly 160px wide. Wide flows are scaled down to fit the content
+// column (about 600px), which makes them shorter too. Leave room for the tab
+// bar and the renderer's toolbar at the bottom.
+const xs = shown.map((n) => n.x ?? 0);
+const ys = shown.map((n) => n.y);
+const width = xs.length ? Math.max(...xs) - Math.min(...xs) + 160 : 0;
+const scale = width > 600 ? 600 / width : 1;
+const span = ys.length ? (Math.max(...ys) - Math.min(...ys) + 30) * scale : 0;
+const height = Math.round(Math.min(Math.max(span + 32 + 56 + (hasTabs ? 36 : 0), 150), 520));
+
+// JSON inside a <script> element: escape "<" so "</script>" can't end it early
+const json = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
+---
+
+<figure class="nr-flow-example not-content" data-pagefind-ignore>
+	<div
+		class="nr-flow-canvas"
+		style={`height: ${height}px`}
+		role="img"
+		aria-label="Diagram of the example flow"
+	>
+	</div>
+	<script type="application/json" class="nr-flow-data" set:html={json(drawn)} />
+	<script type="application/json" class="nr-flow-copy" set:html={json(flow)} />
+	<noscript>
+		<p>Copy this flow and import it into Node-RED:</p>
+		<pre class="nr-flow-noscript"><code>{JSON.stringify(flow)}</code></pre>
+	</noscript>
+</figure>
+
+<script>
+	import FlowRenderer from '@flowfuse/flow-renderer';
+
+	// Space to keep clear around the drawing, and at the bottom for the
+	// renderer's toolbar (View source, Copy, Download, zoom)
+	const PAD = 16;
+	const TOOLBAR = 40;
+
+	/** The screen box around everything drawn: nodes, labels and wires. */
+	function drawnBounds(svgGroup: SVGGElement) {
+		let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
+		for (const el of svgGroup.querySelectorAll('rect, text, path, image')) {
+			if (el.closest('.flow_grid')) continue;
+			const box = el.getBoundingClientRect();
+			if (!box.width && !box.height) continue;
+			left = Math.min(left, box.left);
+			top = Math.min(top, box.top);
+			right = Math.max(right, box.right);
+			bottom = Math.max(bottom, box.bottom);
+		}
+		return Number.isFinite(left) ? { left, top, right, bottom } : null;
+	}
+
+	/**
+	 * The renderer's autoZoom estimates node widths and ignores its own
+	 * padding, so wide flows can be cut off at the right. Measure what was
+	 * drawn, scale it down further if needed, and scroll it into the corner.
+	 * Records whether anything is still cut off in data-overflow, which the
+	 * site's checks read.
+	 */
+	function fitDrawing(figure: HTMLElement, container: HTMLElement) {
+		const chart = container.querySelector<HTMLElement>('.red-ui-workspace-chart');
+		const group = chart?.querySelector<SVGGElement>('g.outerContainer');
+		const svg = group?.ownerSVGElement;
+		if (!chart || !group || !svg) return;
+		let drawn = drawnBounds(group);
+		if (!drawn) return;
+		const view = chart.getBoundingClientRect();
+		const factor = Math.min(
+			1,
+			(view.width - 2 * PAD) / (drawn.right - drawn.left),
+			(view.height - PAD - TOOLBAR) / (drawn.bottom - drawn.top)
+		);
+		if (factor < 1) {
+			const scale = parseFloat(group.getAttribute('_scale_current') || '1') * factor;
+			group.setAttribute('transform', `scale(${scale})`);
+			group.setAttribute('_scale_current', String(scale));
+			group.setAttribute('_scale_original', String(scale));
+			svg.style.width = `${parseFloat(svg.style.width) * factor}px`;
+			svg.style.height = `${parseFloat(svg.style.height) * factor}px`;
+			drawn = drawnBounds(group)!;
+		}
+		chart.scrollLeft += drawn.left - view.left - PAD;
+		chart.scrollTop += drawn.top - view.top - PAD;
+		drawn = drawnBounds(group)!;
+		const cut = drawn.right > view.right + 1 || drawn.bottom > view.bottom + 1 || drawn.left < view.left - 1;
+		figure.dataset.overflow = String(cut);
+	}
+
+	const renderer = new FlowRenderer();
+	for (const figure of document.querySelectorAll<HTMLElement>('.nr-flow-example')) {
+		const container = figure.querySelector<HTMLElement>('.nr-flow-canvas');
+		const data = figure.querySelector('.nr-flow-data')?.textContent;
+		if (!container || !data) continue;
+		try {
+			renderer.renderFlows(JSON.parse(data), {
+				container,
+				scope: 'nr-flow-renderer',
+				gridLines: true,
+				images: true,
+				labels: true,
+				linkLines: true,
+				// Needed for autoZoom. Zooming by hand takes Ctrl/⌘ + wheel, so a
+				// plain wheel still scrolls the page.
+				zoom: true,
+				autoZoom: true,
+				autoScroll: true,
+			});
+			fitDrawing(figure, container);
+			// Switching tabs redraws the flow: fit the new one
+			container.querySelector('.red-ui-tabs')?.addEventListener('click', () => {
+				requestAnimationFrame(() => fitDrawing(figure, container));
+			});
+		} catch (err) {
+			// Leave the noscript-style fallback: show the JSON so it can be copied
+			console.error('Flow drawing failed', err);
+			const pre = document.createElement('pre');
+			pre.className = 'nr-flow-noscript';
+			pre.textContent = figure.querySelector('.nr-flow-copy')?.textContent ?? data;
+			container.replaceWith(pre);
+		}
+	}
+</script>
+
+<style>
+	.nr-flow-example {
+		/* The drawing must not widen the page (it would overflow on phones) */
+		contain: inline-size;
+		max-width: 100%;
+		margin: 1.5rem 0;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+		overflow: hidden;
+		/* The renderer draws on a light canvas, like the editor, in both themes */
+		background: #fff;
+		color: #333;
+	}
+	.nr-flow-canvas {
+		position: relative;
+		width: 100%;
+	}
+	.nr-flow-noscript {
+		margin: 0;
+		padding: 1rem;
+		max-height: 16rem;
+		overflow: auto;
+		white-space: pre-wrap;
+		word-break: break-all;
+		font-size: var(--sl-text-xs);
+	}
+</style>

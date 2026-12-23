@@ -1,0 +1,26 @@
+---
+title: "Set the topic of a published message"
+description: "You want to set the topic of a published MQTT message dynamically."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './set-publish-topic.flow.json';
+
+## Problem
+
+You want to set the topic of a published MQTT message dynamically.
+
+## Solution
+
+Set the `topic` message property, before sending the message to an <code class="node">MQTT Output</code> node.
+
+### Example
+
+<FlowExample flow={flow} />
+
+In this example, the <code class="node">Inject</code> node sets the `msg.topic`,
+but you don't always need to use an inject node to do this.
+
+## Discussion
+
+Ensure the `Topic` field in the <code class="node">MQTT Output</code> configuration dialog is left blank to use the `topic` message property.

@@ -1,0 +1,84 @@
+---
+title: "Run steps strictly in order"
+description: "You want a series of steps to run in a fixed order, and each message to finish all of them before the next message starts, even when some of the steps take time to complete."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './run-steps-in-order.flow.json';
+
+## Problem
+
+You want a series of steps to run in a fixed order, and each message to finish
+all of them before the next message starts, even when some of the steps take
+time to complete.
+
+## Solution
+
+Wire the steps one after another, never as branches from the same output. If any
+step is asynchronous, put a <code class="node">Delay</code> node in rate limit
+mode in front of them as a queue, and send it a message with `msg.flush` set to
+`1` when each message has finished, to release the next one.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+Nodes wired in series always run in order for a given message: a node only
+receives a message once the node before it has sent it on. That is not true of
+branches. When one output is wired to several nodes, each of them gets its own
+copy of the message, and you cannot choose in the editor which one gets it
+first. If one branch does something that takes time, the other can finish
+first. If one step depends on another, wire them in a line.
+
+Order between messages is a separate problem. Many nodes, such as
+<code class="node">HTTP Request</code>, <code class="node">Exec</code>, file and
+database nodes, and <code class="node">Function</code> nodes that use timers or
+promises, send their output some time after the message arrives. Node-RED does
+not wait for one message to finish before passing the next one in, so several
+messages can be in the same steps at once, and a later message can overtake an
+earlier one.
+
+The example shows both cases. Each **slow step** <code class="node">Function</code>
+node takes longer for lower numbers: 900 ms for `1`, 600 ms for `2` and 300 ms
+for `3`.
+
+In the top row, the three messages go straight into the slow step. The
+**unordered** <code class="node">Debug</code> node shows `3`, `2`, `1`: the
+messages came out in the opposite order to how they went in.
+
+In the bottom row, the **one at a time** <code class="node">Delay</code> node is
+set to **Rate Limit**, 1 message per 30 seconds, with
+**Queue intermediate messages**. It passes the first message on straight away
+and queues the rest. When the slow step has finished with a message, it is also
+sent to the **release next** <code class="node">Function</code> node, which
+returns a new message with only `msg.flush` set:
+
+~~~javascript
+return { flush: 1 };
+~~~
+
+A message with `msg.flush` set to a number tells the
+<code class="node">Delay</code> node to release that many messages from its queue
+straight away. The **in order** <code class="node">Debug</code> node shows `1`,
+`2`, `3`, and only one message is ever in the slow step at a time. The node's
+status shows how many messages are waiting.
+
+Put the release at the point where a message has finished all the steps you need
+to protect. If the steps can fail, make sure the error path also sends the
+release, or the queue stops until the rate limit lets the next message through.
+The rate, here 30 seconds, sets that time limit, so set it a little longer than
+the steps should ever take.
+
+The release message must carry only `msg.flush`. If it has any other properties,
+such as `msg.payload` or `msg.topic`, the <code class="node">Delay</code> node
+also adds it to the queue as a new message, which then runs through the steps
+and sends another release, in an endless loop. That is why the example creates
+a new message rather than adding `msg.flush` to the one that has finished.
+
+Calling the steps with a <code class="node">Link Call</code> node, as in
+[Reuse a flow from several places](/cookbook/flows/reuse-flow-with-link-call), does not
+change any of this. Each message waits for its own result to come back, but
+several messages can be in the called flow at the same time, so the queue is
+still needed in front of it.

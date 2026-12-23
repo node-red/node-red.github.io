@@ -1,0 +1,76 @@
+---
+title: "Initialise and clean up a Function node"
+description: "You want a Function node to run some code once when it starts, before any message arrives, and to clean up when it stops."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './on-start-on-stop.flow.json';
+
+## Problem
+
+You want a <code class="node">Function</code> node to run some code once when it
+starts, before any message arrives, and to clean up when it stops.
+
+## Solution
+
+Put the start-up code on the <code class="node">Function</code> node's **On Start**
+tab, and the clean-up code on its **On Stop** tab.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+The `count ticks` <code class="node">Function</code> node keeps a counter that goes
+up every 5 seconds and shows it in the node's status. The code on each tab is hidden
+in the flow JSON, so here it is.
+
+**On Start** sets the counter to `0` and starts a timer that adds one to it every
+5 seconds:
+
+~~~javascript
+context.set("count", 0);
+const timer = setInterval(function () {
+    const count = context.get("count") + 1;
+    context.set("count", count);
+    node.status({ text: "count: " + count });
+}, 5000);
+context.set("timer", timer);
+~~~
+
+**On Message** runs for each message. Pressing the `reset` Inject sends the current
+count and sets it back to `0`. Pressing it 11 seconds after deploying shows
+`Count reset, was 2` in the Debug node:
+
+~~~javascript
+const count = context.get("count");
+context.set("count", 0);
+msg.payload = "Count reset, was " + count;
+return msg;
+~~~
+
+**On Stop** stops the timer and clears the status:
+
+~~~javascript
+clearInterval(context.get("timer"));
+node.status({});
+~~~
+
+On Start runs each time the node starts: when Node-RED starts, and when the node is
+deployed. On Stop runs when the node stops: when it is redeployed or deleted, or
+Node-RED shuts down. A redeploy runs On Stop on the old version of the node, then On
+Start on the new one.
+
+The three tabs share the node's context, so a value stored with `context.set()` in
+On Start is available to the other two. Variables declared with `const` or `let` on
+one tab are not.
+
+Node-RED itself cancels timers created with the <code class="node">Function</code>
+node's `setTimeout` and `setInterval` when the node stops, so the `clearInterval`
+here makes the clean-up explicit rather than being strictly required. On Stop matters
+most for things Node-RED does not know about, such as a connection opened with an
+external module.
+
+If On Start returns a promise, the node waits for it to resolve before handling any
+messages. Use this for asynchronous set-up, such as loading data the function needs.

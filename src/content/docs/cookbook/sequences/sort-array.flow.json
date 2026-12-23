@@ -1,0 +1,69 @@
+[
+    {
+        "id": "7e52b045502564f7",
+        "type": "inject",
+        "z": "b32ef96b2cdbcfe1",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "[{\"name\":\"orange\",\"price\":80},{\"name\":\"banana\",\"price\":250},{\"name\":\"apple\",\"price\":100},{\"name\":\"kiwi\",\"price\":320}]",
+        "payloadType": "json",
+        "x": 120,
+        "y": 80,
+        "wires": [
+            [
+                "aa83dbfb79c78cfa"
+            ]
+        ]
+    },
+    {
+        "id": "aa83dbfb79c78cfa",
+        "type": "sort",
+        "z": "b32ef96b2cdbcfe1",
+        "name": "",
+        "order": "ascending",
+        "as_num": false,
+        "target": "payload",
+        "targetType": "msg",
+        "msgKey": "price",
+        "msgKeyType": "jsonata",
+        "seqKey": "payload",
+        "seqKeyType": "msg",
+        "x": 300,
+        "y": 80,
+        "wires": [
+            [
+                "8ab02fea79c4ad7d"
+            ]
+        ]
+    },
+    {
+        "id": "8ab02fea79c4ad7d",
+        "type": "debug",
+        "z": "b32ef96b2cdbcfe1",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 460,
+        "y": 80,
+        "wires": []
+    }
+]

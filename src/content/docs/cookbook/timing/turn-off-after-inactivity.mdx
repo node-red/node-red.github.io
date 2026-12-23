@@ -1,0 +1,60 @@
+---
+title: "Turn something off after a period of inactivity"
+description: "You want to turn something on when a message arrives, and turn it off again once no messages have arrived for a set time. For example, a motion sensor turns on a light, and the light should go off 5 seconds after the last motion is detected."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './turn-off-after-inactivity.flow.json';
+
+## Problem
+
+You want to turn something on when a message arrives, and turn it off again once
+no messages have arrived for a set time. For example, a motion sensor turns on a
+light, and the light should go off 5 seconds after the last motion is detected.
+
+## Solution
+
+Use the <code class="node">Trigger</code> node set to send `on`, then wait before
+sending `off`, with **extend delay if new message arrives** selected.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+The **motion** <code class="node">Inject</code> node stands in for a motion
+sensor. The <code class="node">Trigger</code> node is configured to:
+
+- **Send** the string `on`
+- **then wait for** `5` seconds
+- **then send** the string `off`
+- **extend delay if new message arrives**
+
+When the first message arrives, the <code class="node">Trigger</code> node sends
+`on` straight away and starts its 5 second timer. Each further message that
+arrives before the timer runs out restarts the timer, and does not send another
+`on`. Only when 5 seconds pass with no new messages does the node send `off`.
+The next message after that starts the cycle again with a new `on`.
+
+Press the **motion** button a few times, a second or two apart. The
+<code class="node">Debug</code> node shows a single `on`, then a single `off`
+5 seconds after the last press.
+
+Without **extend delay if new message arrives**, the node sends `off` 5 seconds
+after the first message, however many arrive in between, and ignores the
+messages that arrive while it is waiting.
+
+The [trigger timeout](/cookbook/timing/trigger-timeout) recipe uses the same node, but sets
+the first output to *nothing*. That makes it a watchdog, which only sends a
+message when the regular messages stop. This recipe sends a message at both
+ends of the period of activity.
+
+To turn the light off straight away, send the <code class="node">Trigger</code>
+node a message with `msg.reset` set. That cancels the timer, but does not send
+`off`, so send the `off` command to the light separately. The node can also be set
+to reset when `msg.payload` equals a given value, using the
+**Reset the trigger if** option.
+
+If several sensors share one <code class="node">Trigger</code> node, set
+**Handling** to **each** `msg.topic` so that each topic gets its own timer.

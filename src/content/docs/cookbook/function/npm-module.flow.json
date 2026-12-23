@@ -1,0 +1,67 @@
+[
+    {
+        "id": "80f73c65f3206e53",
+        "type": "inject",
+        "z": "4831835cb5563360",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 120,
+        "y": 80,
+        "wires": [
+            [
+                "d83d923f67731779"
+            ]
+        ]
+    },
+    {
+        "id": "d83d923f67731779",
+        "type": "function",
+        "z": "4831835cb5563360",
+        "name": "format date",
+        "func": "msg.payload = dayjs(msg.payload).format(\"dddd D MMMM YYYY, HH:mm\");\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [
+            {
+                "var": "dayjs",
+                "module": "dayjs"
+            }
+        ],
+        "x": 310,
+        "y": 80,
+        "wires": [
+            [
+                "1aaa0407eeb188ec"
+            ]
+        ]
+    },
+    {
+        "id": "1aaa0407eeb188ec",
+        "type": "debug",
+        "z": "4831835cb5563360",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 500,
+        "y": 80,
+        "wires": []
+    }
+]

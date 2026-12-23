@@ -1,0 +1,202 @@
+[
+    {
+        "id": "394649e99e609e8a",
+        "type": "inject",
+        "z": "35f6d4efd50986be",
+        "name": "page exists",
+        "props": [
+            {
+                "p": "url",
+                "v": "https://nodered.org/",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 120,
+        "y": 80,
+        "wires": [
+            [
+                "b191920395774380"
+            ]
+        ]
+    },
+    {
+        "id": "de483f62724d5ace",
+        "type": "inject",
+        "z": "35f6d4efd50986be",
+        "name": "page missing",
+        "props": [
+            {
+                "p": "url",
+                "v": "https://nodered.org/this-page-does-not-exist",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 120,
+        "y": 140,
+        "wires": [
+            [
+                "b191920395774380"
+            ]
+        ]
+    },
+    {
+        "id": "0def09344ea4a7fc",
+        "type": "inject",
+        "z": "35f6d4efd50986be",
+        "name": "no server",
+        "props": [
+            {
+                "p": "url",
+                "v": "http://127.0.0.1:1",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 120,
+        "y": 200,
+        "wires": [
+            [
+                "b191920395774380"
+            ]
+        ]
+    },
+    {
+        "id": "b191920395774380",
+        "type": "http request",
+        "z": "35f6d4efd50986be",
+        "name": "",
+        "method": "GET",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": true,
+        "headers": [],
+        "x": 330,
+        "y": 140,
+        "wires": [
+            [
+                "5909fbf107d884ca"
+            ]
+        ]
+    },
+    {
+        "id": "5909fbf107d884ca",
+        "type": "switch",
+        "z": "35f6d4efd50986be",
+        "name": "status code",
+        "property": "statusCode",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "btwn",
+                "v": "200",
+                "vt": "num",
+                "v2": "299",
+                "v2t": "num"
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 2,
+        "x": 520,
+        "y": 140,
+        "wires": [
+            [
+                "a633a93f2f8b148c"
+            ],
+            [
+                "1c92cd772f1aac36"
+            ]
+        ]
+    },
+    {
+        "id": "a633a93f2f8b148c",
+        "type": "debug",
+        "z": "35f6d4efd50986be",
+        "name": "success",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "statusCode",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 710,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "1c92cd772f1aac36",
+        "type": "debug",
+        "z": "35f6d4efd50986be",
+        "name": "HTTP error",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "statusCode",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 720,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "9c8cf1e4fb3adf7c",
+        "type": "catch",
+        "z": "35f6d4efd50986be",
+        "name": "",
+        "scope": [
+            "b191920395774380"
+        ],
+        "uncaught": false,
+        "x": 330,
+        "y": 220,
+        "wires": [
+            [
+                "4d942c8aae339f37"
+            ]
+        ]
+    },
+    {
+        "id": "4d942c8aae339f37",
+        "type": "debug",
+        "z": "35f6d4efd50986be",
+        "name": "request failed",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "error",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 520,
+        "y": 220,
+        "wires": []
+    }
+]

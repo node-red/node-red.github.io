@@ -1,0 +1,31 @@
+---
+title: "Trigger a flow when a node throws an error"
+description: "You want to trigger a flow when a node throws an error."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './trigger-on-error.flow.json';
+
+## Problem
+
+You want to trigger a flow when a node throws an error.
+
+## Solution
+
+Use the <code class="node">Catch</code> node to receive the error and trigger a flow.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+The <code class="node">Catch</code> node can be configured to catch errors from
+specific nodes in the flow or from any node. This allows you to create different
+error handling flows for different nodes.
+
+The <code class="node">Catch</code> node sends on the message that was logged with
+the error. It also sets `msg.error` with details of the error and which node triggered
+it.
+
+Note that this requires nodes to properly log their errors so that they can be caught.

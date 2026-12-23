@@ -1,0 +1,80 @@
+---
+title: "Work with cookies"
+description: "You want to create an HTTP flow that uses cookies."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './work-with-cookies.flow.json';
+
+## Problem
+
+You want to create an HTTP flow that uses cookies.
+
+## Solution
+
+The messages sent by the <code class="node">HTTP In</code> node include the
+`msg.req.cookies` property that lists the cookies set on the current request.
+
+The <code class="node">HTTP Response</code> node will use the `msg.cookies` property
+in order to set or clear cookies.
+
+The <code class="node">HTTP Request</code> node will accept an input property of `msg.cookies` containing the cookies to be sent with that request.
+### Example
+
+<FlowExample flow={flow} />
+
+This example provides three HTTP endpoints:
+
+ - `/hello-cookie` returns a page that lists the cookies currently set
+ - `/hello-cookie/add` adds a new cookie and redirects back to `/hello-cookie`
+ - `/hello-cookie/clear` clears all cookies created by the example and redirects back to `/hello-cookie`
+
+## Discussion
+
+The `msg.req.cookies` property is an object of key/value pairs containing the cookies
+set on the current request.
+
+~~~javascript
+var mySessionId = msg.req.cookies['sessionId'];
+~~~
+
+In order to set a cookie in the response, the `msg.cookies` property should be set
+to a similar key/value object.
+
+The value can be either a string to set the value of the cookie with default
+options, or it can be an object of options.
+
+The following example sets two cookies - one called `name` with a value of `Nick`, the other called `session` with a value of `1234` and an expiry set to 15 minutes.
+
+~~~javascript
+msg.cookies = {
+    name: 'nick',
+    session: {
+        value: '1234',
+        maxAge: 900000
+    }
+}
+~~~
+
+The valid options include:
+
+- `domain` - (String) domain name for the cookie
+- `expires` - (Date) expiry date in GMT. If not specified or set to 0, creates a session cookie
+- `maxAge` - (String) expiry date as relative to the current time in milliseconds
+- `path` - (String) path for the cookie. Defaults to /
+- `value` - (String) the value to use for the cookie
+
+To delete a cookie, set its value to null.
+
+### URL Encoding of Cookies
+The <code class="node">HTTP Request</code> node will  accept a property of `encode : false` within the cookie which will avoid the value being URL Encoded when sent in the request
+
+~~~javascript
+msg.cookies = {
+  myCookie : {
+      Path : "/", 
+      value : "ysjLVJA==",
+      encode : false
+  }
+ }
+ ~~~

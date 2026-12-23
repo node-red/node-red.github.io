@@ -1,0 +1,34 @@
+---
+title: "Serve a local file"
+description: "You want to create an HTTP endpoint that responds to GET requests with content from a local file, such an png image."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './serve-a-local-file.flow.json';
+
+## Problem
+
+You want to create an HTTP endpoint that responds to GET requests with content
+from a local file, such an png image.
+
+## Solution
+
+Use the <code class="node">File In</code> node to load the required content and
+set the `Content-Type` to the appropriate value for the file type being returned.
+
+### Example
+
+<FlowExample flow={flow} />
+
+~~~text frame="terminal"
+[~]$ curl  http://localhost:1880/hello-file > file.png
+~~~
+
+## Discussion
+
+When loading a non-text file such as an image, the <code class="node">File In</code>
+node must be configured to return a `Buffer` object.
+
+So that the receiver knows how to handle the file, the `Content-Type` header must
+be set to the appropriate mime type. The example above, which returns a `.png` file
+sets the `Content-Type` header to `image/png`.

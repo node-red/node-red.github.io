@@ -1,0 +1,117 @@
+[
+    {
+        "id": "9a0f7b724d36fc6e",
+        "type": "inject",
+        "z": "8c24b36abee4b9a8",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 120,
+        "y": 80,
+        "wires": [
+            [
+                "ebf2b12d4075ecc1"
+            ]
+        ]
+    },
+    {
+        "id": "ebf2b12d4075ecc1",
+        "type": "function",
+        "z": "8c24b36abee4b9a8",
+        "name": "send 1 to 10",
+        "func": "for (let i = 1; i <= 10; i++) {\n    node.send({ payload: i });\n}\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 290,
+        "y": 80,
+        "wires": [
+            [
+                "b481712657f1f36e"
+            ]
+        ]
+    },
+    {
+        "id": "b481712657f1f36e",
+        "type": "batch",
+        "z": "8c24b36abee4b9a8",
+        "name": "",
+        "mode": "count",
+        "count": "4",
+        "overlap": "0",
+        "interval": "10",
+        "allowEmptySequence": false,
+        "honourParts": false,
+        "topics": [],
+        "x": 460,
+        "y": 80,
+        "wires": [
+            [
+                "a9484937a7acb38f"
+            ]
+        ]
+    },
+    {
+        "id": "a9484937a7acb38f",
+        "type": "join",
+        "z": "8c24b36abee4b9a8",
+        "name": "",
+        "mode": "auto",
+        "build": "object",
+        "property": "payload",
+        "propertyType": "msg",
+        "key": "topic",
+        "joiner": "\\n",
+        "joinerType": "str",
+        "useparts": false,
+        "accumulate": "false",
+        "timeout": "",
+        "count": "",
+        "reduceRight": false,
+        "reduceExp": "",
+        "reduceInit": "",
+        "reduceInitType": "",
+        "reduceFixup": "",
+        "x": 600,
+        "y": 80,
+        "wires": [
+            [
+                "e6d17e720bb22d54"
+            ]
+        ]
+    },
+    {
+        "id": "e6d17e720bb22d54",
+        "type": "debug",
+        "z": "8c24b36abee4b9a8",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 750,
+        "y": 80,
+        "wires": []
+    }
+]

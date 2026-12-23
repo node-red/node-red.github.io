@@ -1,0 +1,67 @@
+---
+title: "Append to a log file"
+description: "You want to add a line of text to the end of a log file each time a message arrives."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './append-to-file.flow.json';
+
+## Problem
+
+You want to add a line of text to the end of a log file each time a message arrives.
+
+## Solution
+
+Use a <code class="node">Change</code> node to build a timestamped line of text, then
+a <code class="node">Write File</code> node with its **Action** set to `append to file`
+and **Add newline (\n) to each payload?** selected.
+
+### Example
+
+<FlowExample flow={flow} />
+
+After clicking the three upper <code class="node">Inject</code> buttons, then
+**Show log**, the last <code class="node">Debug</code> message contains:
+
+~~~text
+2026-12-23T12:25:27.307Z Pump started
+2026-12-23T12:25:27.911Z Pump stopped
+2026-12-23T12:25:28.517Z Pump started
+~~~
+
+## Discussion
+
+The <code class="node">Change</code> node sets `msg.payload` using the JSONata
+expression `$now() & " " & payload`, which puts an ISO 8601 timestamp in front of the
+original text. The <code class="node">Write File</code> node then adds that payload to
+the end of `/tmp/node-red.log`, creating the file if it does not exist. With **Add
+newline (\n) to each payload?** selected, each message ends up on its own line. The
+newline added is the operating system's line ending, so on Windows it is `\r\n`.
+
+If `msg.payload` is an object, the node writes it as a JSON string. Buffers are
+written as they are and never get a newline added.
+
+Once the data is written, the node sends the original message on unchanged, so you
+can chain further nodes after it, for example to only continue once the line is safely
+in the file. The **Show log** branch uses a <code class="node">Read File</code> node
+to check what the file contains; see [Read a file line by line](/cookbook/files/read-file-by-line)
+for reading it back one line at a time.
+
+The **Filename** field can be a fixed string, as here, or set to take its value from a
+message property, such as `msg.filename`, or an environment variable. Switching it to
+`msg.filename` lets one node write to different files, such as a file per day. When the
+field is a fixed string, any `msg.filename` on the incoming message is ignored. With a
+fixed filename the node keeps the file open between writes, which is faster than a
+dynamic filename where the file is opened and closed for every message.
+
+**Create directory if it doesn't exist?** makes the node create any missing parent
+directories before writing, which is useful when the filename includes a date-based
+folder. Without it, writing to a missing directory fails with an error.
+
+The **Encoding** option controls how the text is converted to bytes. The default
+writes UTF-8; you can pick another encoding from the list, or choose `set by
+msg.encoding` to pass it in with each message.
+
+A relative filename is resolved against the working directory of the Node-RED
+process (or the `fileWorkingDirectory` setting, if set), so use an absolute path to be
+sure where the file ends up.

@@ -1,0 +1,73 @@
+---
+title: "Calculate a value with JSONata"
+description: "You want to calculate a new value from the properties of a message without writing a Function node."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './calculate-with-jsonata.flow.json';
+
+## Problem
+
+You want to calculate a new value from the properties of a message without
+writing a Function node.
+
+## Solution
+
+Use the <code class="node">Change</code> node with a Set rule, and set the value
+type to `expression` so the value is calculated by a
+[JSONata](https://jsonata.org) expression.
+
+### Example
+
+<FlowExample flow={flow} />
+
+~~~json
+{
+    "price": 12.49,
+    "quantity": 3,
+    "total": 44.96
+}
+~~~
+
+## Discussion
+
+In the example, the <code class="node">Inject</code> node sends an object with
+a `price` and a `quantity`. The <code class="node">Change</code> node sets
+`msg.payload.total` using the expression:
+
+~~~
+$round(payload.price * payload.quantity * 1.2, 2)
+~~~
+
+This multiplies the price by the quantity, adds 20% tax, and rounds the result to
+two decimal places.
+
+The expression is evaluated against the message itself, so properties are
+written relative to `msg`: use `payload.price`, not `msg.payload.price`.
+Expressions that still use `msg.` are run in a compatibility mode, which the
+editor warns about.
+
+JSONata provides a library of built-in functions, all starting with `$`, such
+as `$round`, `$sum`, `$string`, `$uppercase` and `$now`. Node-RED adds a few of
+its own:
+
+ - `$flowContext("name")` and `$globalContext("name")` read a value from flow or
+   global context.
+ - `$env("NAME")` reads an environment variable.
+ - `$moment()` gives access to the Moment.js date library.
+
+To write and check an expression, click the **...** button next to the value to
+open the **JSONata Expression editor**. It lists the available functions, and its
+**Test** tab evaluates the expression against an **Example message** you
+provide, showing the **Result** as you type. The test cannot evaluate the context
+and `$env` functions, as they need a running flow.
+
+If the expression fails at runtime, for example because a function is given a
+value of the wrong type, the <code class="node">Change</code> node logs an
+error and does not send the message. A <code class="node">Catch</code> node can
+be used to handle the error.
+
+JSONata expressions can also be used in other nodes wherever the `expression`
+type is offered, including the <code class="node">Inject</code>,
+<code class="node">Switch</code>, <code class="node">Sort</code> and
+<code class="node">Join</code> nodes.

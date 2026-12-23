@@ -1,0 +1,98 @@
+[
+    {
+        "id": "ecfb1c2040d7e707",
+        "type": "inject",
+        "z": "ec84454a9ade008f",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "[\"apple\",\"banana\",\"cherry\"]",
+        "payloadType": "json",
+        "x": 120,
+        "y": 80,
+        "wires": [
+            [
+                "bdc4cf2192ce5568",
+                "9dd2442727fb0a19"
+            ]
+        ]
+    },
+    {
+        "id": "bdc4cf2192ce5568",
+        "type": "function",
+        "z": "ec84454a9ade008f",
+        "name": "return array",
+        "func": "const messages = msg.payload.map(item => {\n    return { payload: item };\n});\nreturn [messages];",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 320,
+        "y": 80,
+        "wires": [
+            [
+                "ee4810d2d7b36937"
+            ]
+        ]
+    },
+    {
+        "id": "9dd2442727fb0a19",
+        "type": "function",
+        "z": "ec84454a9ade008f",
+        "name": "node.send in loop",
+        "func": "for (const item of msg.payload) {\n    node.send({ payload: item });\n}\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 320,
+        "y": 140,
+        "wires": [
+            [
+                "06016dbc0dab8299"
+            ]
+        ]
+    },
+    {
+        "id": "ee4810d2d7b36937",
+        "type": "debug",
+        "z": "ec84454a9ade008f",
+        "name": "returned",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 510,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "06016dbc0dab8299",
+        "type": "debug",
+        "z": "ec84454a9ade008f",
+        "name": "sent",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 510,
+        "y": 140,
+        "wires": []
+    }
+]

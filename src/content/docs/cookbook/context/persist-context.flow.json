@@ -1,0 +1,127 @@
+[
+    {
+        "id": "d576a2f4539fd296",
+        "type": "inject",
+        "z": "d9952afcc5285fef",
+        "name": "Store timestamp",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 140,
+        "y": 80,
+        "wires": [
+            [
+                "ccbdb9a313d8c396"
+            ]
+        ]
+    },
+    {
+        "id": "ccbdb9a313d8c396",
+        "type": "change",
+        "z": "d9952afcc5285fef",
+        "name": "Store in file store",
+        "rules": [
+            {
+                "t": "set",
+                "p": "#:(file)::lastValue",
+                "pt": "flow",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 340,
+        "y": 80,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "0573fa526fe761ca",
+        "type": "inject",
+        "z": "d9952afcc5285fef",
+        "name": "Read value",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 140,
+        "y": 140,
+        "wires": [
+            [
+                "07276de20e06c1fb"
+            ]
+        ]
+    },
+    {
+        "id": "07276de20e06c1fb",
+        "type": "change",
+        "z": "d9952afcc5285fef",
+        "name": "Read from file store",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "#:(file)::lastValue",
+                "tot": "flow"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 340,
+        "y": 140,
+        "wires": [
+            [
+                "81abd90dfa784cd3"
+            ]
+        ]
+    },
+    {
+        "id": "81abd90dfa784cd3",
+        "type": "debug",
+        "z": "d9952afcc5285fef",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 550,
+        "y": 140,
+        "wires": []
+    }
+]
