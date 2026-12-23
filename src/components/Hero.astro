@@ -1,7 +1,9 @@
 ---
-// Replaces Starlight's hero, which only the homepage uses. The title, tagline
-// and buttons come from the hero front matter of src/content/docs/index.mdx;
-// the page description is shown above the title.
+// Replaces Starlight's hero, which only the homepage and the 404 page use.
+// The title, tagline and buttons come from the hero front matter of
+// src/content/docs/index.mdx (or 404.mdx); the page description is shown
+// above the title. The 404 page has its own picture and notes, and no
+// install command.
 //
 // In the style of a maker's notebook, the title's last word is underlined by
 // hand, and handwritten notes point at parts of the editor picture. Each note's
@@ -9,12 +11,14 @@
 // draws the arrows (and a ring, for `data-ring`) to fit the picture's size.
 import CopyCommand from './home/CopyCommand.astro';
 import EditorIllustration from './home/EditorIllustration.astro';
+import NotFoundIllustration from './NotFoundIllustration.astro';
 
 // Starlight's page title ID (not exported by the package): the "On this
 // page" list and skip link point at it.
 const PAGE_TITLE_ID = '_top';
 
-const { data } = Astro.locals.starlightRoute.entry;
+const { data, id } = Astro.locals.starlightRoute.entry;
+const isNotFound = id === '404';
 const { title = data.title, tagline, actions = [] } = data.hero || {};
 // "Wire up anything." -> "Wire up" + "anything.", which gets the underline
 const words = title.trim().split(/\s+/);
@@ -28,7 +32,7 @@ const leadWords = words.join(' ');
 		<h1 id={PAGE_TITLE_ID} data-page-title>
 			{leadWords}{leadWords && ' '}<span class="underlined">{lastWord}<svg viewBox="0 0 260 16" preserveAspectRatio="none" aria-hidden="true"><path d="M4 9 C 40 3, 80 13, 120 7 S 200 4, 254 8" /></svg></span>
 		</h1>
-		<p class="hand aside">(yes, even the cat flap)</p>
+		<p class="hand aside">{isNotFound ? '(we checked behind the sofa)' : '(yes, even the cat flap)'}</p>
 		{tagline && <p class="tagline" set:html={tagline} />}
 		{
 			actions.length > 0 && (
@@ -44,15 +48,26 @@ const leadWords = words.join(' ');
 				</div>
 			)
 		}
-		<CopyCommand command="npm install -g node-red" />
+		{!isNotFound && <CopyCommand command="npm install -g node-red" />}
 	</div>
-	<div class="annotated">
-		<EditorIllustration />
-		<p class="hand note note--bell" data-for="doorbell">someone rings the bell</p>
-		<p class="hand note note--deploy" data-for="deploy">hit deploy and it's live.<br />that's it.</p>
-		<p class="hand note note--dark" data-for="sunset" data-ring>only after dark. no point lighting the porch at noon</p>
-		<svg class="arrows" aria-hidden="true"></svg>
-	</div>
+	{
+		isNotFound ? (
+			<div class="annotated annotated--404">
+				<NotFoundIllustration />
+				<p class="hand note note--request" data-for="request">your request came in here…</p>
+				<p class="hand note note--end" data-for="end" data-ring>…but nobody wired this up</p>
+				<svg class="arrows" aria-hidden="true" />
+			</div>
+		) : (
+			<div class="annotated">
+				<EditorIllustration />
+				<p class="hand note note--bell" data-for="doorbell">someone rings the bell</p>
+				<p class="hand note note--deploy" data-for="deploy">hit deploy and it's live.<br />that's it.</p>
+				<p class="hand note note--dark" data-for="sunset" data-ring>only after dark. no point lighting the porch at noon</p>
+				<svg class="arrows" aria-hidden="true" />
+			</div>
+		)
+	}
 </section>
 
 <script>
@@ -155,6 +170,13 @@ const leadWords = words.join(' ');
 		line-height: 1.55;
 		color: var(--sl-color-gray-2);
 	}
+	/* The hero is outside Starlight's content styles, which colour links */
+	.tagline :global(a) {
+		color: var(--sl-color-text-accent);
+	}
+	.tagline :global(a:hover) {
+		color: var(--sl-color-white);
+	}
 	.actions {
 		display: flex;
 		flex-wrap: wrap;
@@ -222,6 +244,21 @@ const leadWords = words.join(' ');
 	.note--dark {
 		bottom: 0.25rem;
 		left: 30%;
+		transform: rotate(-1.5deg);
+	}
+	/* The 404 page's notes */
+	.annotated--404 {
+		flex-basis: 30rem;
+	}
+	.note--request {
+		top: 0.5rem;
+		left: 0.5rem;
+		transform: rotate(-3deg);
+	}
+	.note--end {
+		bottom: 0;
+		right: 0.5rem;
+		text-align: right;
 		transform: rotate(-1.5deg);
 	}
 	.arrows {

@@ -1,0 +1,116 @@
+---
+// The 404 page's picture, in the style of the homepage's editor picture
+// (src/components/home/EditorIllustration.astro): an http in node for the
+// requested path, whose wire leads nowhere. Messages set off along it and
+// fade out before they arrive. The `data-note` elements are what the
+// handwritten notes in src/components/Hero.astro point at.
+---
+
+<figure
+	class="editor not-content"
+	role="img"
+	aria-label="A Node-RED flow: an http in node for the requested page, wired to nothing. The wire trails off into empty space."
+>
+	<div class="titlebar" aria-hidden="true">
+		<span class="tabs"><span class="tab-current">nodered.org</span></span>
+		<span class="deploy">Deploy</span>
+	</div>
+	<div class="workspace" aria-hidden="true">
+		<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet">
+			<!-- The wire, trailing off into a loose end -->
+			<path
+				class="wire"
+				d="M196 78 C 250 78, 238 140, 290 146 S 340 150, 356 138"
+				fill="none"
+				stroke="#a39b92"
+				stroke-width="2"
+				stroke-linecap="round"
+			/>
+			<g class="pulses" fill="#8f0000">
+				<circle r="4.5">
+					<animateMotion
+						dur="2.8s"
+						repeatCount="indefinite"
+						path="M196 78 C 250 78, 238 140, 290 146 S 340 150, 356 138"
+					/>
+					<animate attributeName="opacity" dur="2.8s" repeatCount="indefinite" values="1;1;0" keyTimes="0;0.55;1" />
+				</circle>
+			</g>
+			<!-- Where the wire ends, for the ring and arrow -->
+			<rect x="342" y="128" width="26" height="20" fill="none" data-note="end" />
+			<g font-family="Schibsted Grotesk, sans-serif" font-size="12" fill="#1f1b18">
+				<rect x="24" y="62" width="172" height="32" rx="5" fill="#e7e7ae" stroke="#b9b97e" data-note="request" />
+				<rect x="191" y="73" width="10" height="10" rx="2" fill="#d9d9d9" stroke="#999999" />
+				<text x="36" y="82" data-request-label>[get] /this-page</text>
+			</g>
+			<text x="24" y="112" font-family="Geist Mono, monospace" font-size="10" fill="#6b635c">http in</text>
+		</svg>
+	</div>
+</figure>
+
+<script>
+	// Show the address that was asked for on the node, shortened to fit
+	for (const label of document.querySelectorAll('[data-request-label]')) {
+		let path = decodeURIComponent(location.pathname);
+		if (path.length > 20) path = path.slice(0, 19) + '…';
+		label.textContent = `[get] ${path}`;
+	}
+</script>
+
+<style>
+	.editor {
+		margin: 0;
+		min-width: 0;
+		/* It's a picture: don't let its labels be selected or dragged */
+		user-select: none;
+		-webkit-user-select: none;
+		background: #ffffff;
+		border: 1px solid #e9e4dc;
+		border-radius: 14px;
+		overflow: hidden;
+		box-shadow:
+			0 1px 2px rgba(31, 27, 24, 0.06),
+			0 24px 48px -28px rgba(31, 27, 24, 0.25);
+		color: #1f1b18;
+		font-size: 11px;
+		line-height: 1.4;
+	}
+	.titlebar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		height: 38px;
+		padding: 0 12px;
+		background: #fbfaf7;
+		border-bottom: 1px solid #e9e4dc;
+		color: #6b635c;
+		font-size: 13px;
+	}
+	.tab-current {
+		color: #1f1b18;
+		font-weight: 600;
+	}
+	.deploy {
+		padding: 3px 10px;
+		border-radius: 5px;
+		background: #8f0000;
+		color: #ffffff;
+		font-size: 12px;
+		font-weight: 600;
+	}
+	.workspace {
+		background-color: #ffffff;
+		background-image: radial-gradient(#e3ded6 1px, transparent 1px);
+		background-size: 20px 20px;
+	}
+	.workspace svg {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.pulses {
+			display: none;
+		}
+	}
+</style>

@@ -90,6 +90,9 @@ export default defineConfig({
 	integrations: [
 		starlight({
 			title: 'Node-RED',
+			// The 404 page is src/content/docs/404.mdx, built like any other page,
+			// rather than Starlight's own (which would clash with it)
+			disable404Route: true,
 			head: [
 				// Verifies the site for the project's Mastodon account (the Jekyll
 				// footer had a visible rel="me" link to it)
