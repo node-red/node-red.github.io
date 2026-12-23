@@ -6,11 +6,11 @@ excerpt: Node-RED 0.4.0 is now available to download or npm install. Please read
   the upgrade instructions.
 ---
 
-Node-RED 0.4.0 is now available to [download](https://github.com/node-red/node-red/archive/0.4.0.zip) or [npm install](https://npmjs.org/package/node-red). Please read the [upgrade instructions](http://nodered.org/docs/getting-started/upgrading.html).
+Node-RED 0.4.0 is now available to [download](https://github.com/node-red/node-red/archive/0.4.0.zip) or [npm install](https://npmjs.org/package/node-red). Please read the [upgrade instructions](/docs/getting-started/local#upgrading-node-red).
 
 ### New configuration options
 
-This release brings a few new configuration options. They're all documented [here](http://nodered.org/docs/configuration.html), but there are a couple worth calling out.
+This release brings a few new configuration options. They're all documented [here](/docs/user-guide/runtime/configuration), but there are a couple worth calling out.
 
 By default, all the user data is normally stored in the Node-RED install directory. This isn't ideal when you are using `npm` to install as it will all get lost when you come to `npm update` to the next release. Similarly, any custom nodes you've added to the `nodes` directory will be removed.
 
@@ -19,7 +19,7 @@ To solve this, we've added two new configuration options:
 - `userDir` points at the directory to store all of your data in. If not set, it uses the install directory as before.
 - `nodesDir` points at a directory that contains nodes you want to add to the palette. This directory is searched in addition to the existing `nodes` directory, so you can use either.
 
-A common scenario for embedding Node-RED is to put it behind a dashboard that presents the data being generated. Previously, you would have had to [embed](http://nodered.org/docs/embedding.html) the Node-RED into another node.js app to achieve this.
+A common scenario for embedding Node-RED is to put it behind a dashboard that presents the data being generated. Previously, you would have had to [embed](/docs/user-guide/runtime/embedding) the Node-RED into another node.js app to achieve this.
 
 To make this even easier, the new `httpStatic` property can be used to point at a directory of files that should be served up when someone points their browser at http://localhost:1880 (or wherever you've configured Node-RED to listen). For this to work, you *must* also set `httpRoot` to move the editor UI away from `/`.
 

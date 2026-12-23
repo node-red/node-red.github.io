@@ -7,7 +7,7 @@ excerpt: Node-RED 0.14.3 is now available to download or npm install.
 
 Node-RED 0.14.3 is now available to [download](https://github.com/node-red/node-red/releases/download/0.14.3/node-red-0.14.3.zip) or [npm install](https://npmjs.org/package/node-red).
 
-If upgrading, please read the [upgrade instructions](http://nodered.org/docs/getting-started/upgrading.html).
+If upgrading, please read the [upgrade instructions](/docs/getting-started/local#upgrading-node-red).
 
 If you are using the pre-installed version on Raspberry Pi Jessie, the repositories will be updated in the near future.
 

@@ -6,7 +6,7 @@ excerpt: Node-RED 3.1 is now available to install. If upgrading, please read the
   upgrade instructions.
 ---
 
-Node-RED 3.1 is now available to [install](https://npmjs.org/package/node-red). If upgrading, please read the [upgrade instructions](http://nodered.org/docs/getting-started/upgrading.html).
+Node-RED 3.1 is now available to [install](https://npmjs.org/package/node-red). If upgrading, please read the [upgrade instructions](/docs/getting-started/local#upgrading-node-red).
 
 This release is a little overdue to say the least. We released the first beta
 back in February - thinking it would be the only one we did. But one thing lead

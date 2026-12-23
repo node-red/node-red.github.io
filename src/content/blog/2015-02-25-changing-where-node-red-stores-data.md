@@ -33,7 +33,7 @@ To ensure complete backwards compatibility, the following steps are taken by Nod
 
  3. if none of the above applies, we will use `$HOME/.node-red`. In other words, brand new installs will do this.
 
-The documentation on [how to upgrade](http://nodered.org/docs/getting-started/upgrading.html) will be updated to include a guide on how to manually migrate your data into `$HOME/.node-red`.
+The documentation on [how to upgrade](/docs/getting-started/local#upgrading-node-red) will be updated to include a guide on how to manually migrate your data into `$HOME/.node-red`.
 
 
 ## Installing Node-RED

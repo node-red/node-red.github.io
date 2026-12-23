@@ -6,7 +6,7 @@ excerpt: Node-RED 2.1 is now available to install. If upgrading, please read the
   upgrade instructions.
 ---
 
-Node-RED 2.1 is now available to [install](https://npmjs.org/package/node-red). If upgrading, please read the [upgrade instructions](http://nodered.org/docs/getting-started/upgrading.html).
+Node-RED 2.1 is now available to [install](https://npmjs.org/package/node-red). If upgrading, please read the [upgrade instructions](/docs/getting-started/local#upgrading-node-red).
 
 The [Change Log](https://github.com/node-red/node-red/blob/21304a695c3450fbf80cee69c84fe71ce753b076/CHANGELOG.md) has the full list of changes in this release, but here are the highlights.
 

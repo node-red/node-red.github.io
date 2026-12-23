@@ -3,6 +3,7 @@ import { defineConfig, fontProviders } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import { satteri } from '@astrojs/markdown-satteri';
 import directoryIndexes from './src/integrations/directory-indexes.mjs';
+import bareSearchUrls from './src/integrations/bare-search-urls.mjs';
 import redirects from './src/redirects.json' with { type: 'json' };
 import starlightSidebarTopics from 'starlight-sidebar-topics';
 import { topics, topicFolders } from './src/sidebar.mjs';
@@ -145,7 +146,6 @@ export default defineConfig({
 			],
 			social: [
 				{ icon: 'github', label: 'GitHub', href: 'https://github.com/node-red/node-red' },
-				{ icon: 'discourse', label: 'Forum', href: 'https://discourse.nodered.org' },
 			],
 			// The Jekyll docs use ### and #### for their main headings, so
 			// include them in the "On this page" list.
@@ -154,5 +154,7 @@ export default defineConfig({
 		// After Starlight, so the copies are made after Pagefind has indexed the
 		// site and don't appear twice in search results
 		directoryIndexes(),
+		// After Starlight, which builds the search index this rewrites
+		bareSearchUrls(),
 	],
 });

@@ -1,14 +1,17 @@
-// Route middleware for every page. It gives the homepage and section index
-// pages their folder address (see useFolderAddress), and keeps the
-// previous/next links at the foot of each docs page within the page's section
-// (Get started, User guide, ...). By default Starlight follows the whole
-// sidebar, so the last page of one section links to the first page of the
-// next.
+// Route middleware for every page. It:
+// - gives every page its address without `.html` (see bareUrl and
+//   usePageAddress), in the links Starlight generates and in the page's
+//   canonical link;
+// - keeps the previous/next links at the foot of each docs page within the
+//   page's section (Get started, User guide, ...). By default Starlight
+//   follows the whole sidebar, so the last page of one section links to the
+//   first page of the next.
 //
 // Runs after the starlight-sidebar-topics middleware, which has already
 // narrowed the sidebar and links to the current topic (Docs or About).
 import { defineRouteMiddleware, type StarlightRouteData } from '@astrojs/starlight/route-data';
 import { sectionLabels } from './sidebar.mjs';
+import { bareUrl } from './lib/bare-url.mjs';
 
 type SidebarEntry = StarlightRouteData['sidebar'][number];
 
@@ -43,38 +46,50 @@ function hasSections(entries: SidebarEntry[]): boolean {
 
 /**
  * Whether a page's address is a folder (`/docs/`) rather than a file
- * (`/docs/faq.html`): the homepage and the index page of each section, as the
+ * (`/docs/faq`): the homepage and the index page of each section, as the
  * Jekyll site served them, and the blog's front and listing pages
  * (`/blog/`, `/blog/page/2/`).
  */
 function isFolderPage(filePath: string | undefined, pathname: string): boolean {
 	if (filePath && /(^|\/)index\.mdx?$/.test(filePath)) return true;
-	return /^\/blog(\/page\/\d+)?\.html$/.test(pathname);
+	return /^\/blog(\/page\/\d+)?(\.html|\/)?$/.test(pathname);
 }
 
 /**
- * Gives a folder page its folder address (`https://nodered.org/` rather than
- * `.../index.html`, `/docs/` rather than `/docs.html`) in its canonical link and
- * sharing (og:url) tag. With `build.format: 'file'` Starlight gives every page
- * a `.html` address; both forms work, but the folder one is the established URL.
+ * Sets the page's address in its canonical link and sharing (og:url) tag:
+ * the folder address for folder pages (`https://nodered.org/`, `/docs/`) and
+ * the bare address for the rest (`/docs/faq`), rather than Starlight's
+ * `.html` address. All forms work; these are the established URLs.
  */
-function useFolderAddress(route: StarlightRouteData, pathname: string) {
-	if (!isFolderPage(route.entry.filePath, pathname)) return;
+function usePageAddress(route: StarlightRouteData, pathname: string) {
+	const isFolder = isFolderPage(route.entry.filePath, pathname);
 	for (const { tag, attrs } of route.head) {
 		const isCanonical = tag === 'link' && attrs?.rel === 'canonical';
 		const isShareUrl = tag === 'meta' && attrs?.property === 'og:url';
 		const key = isCanonical ? 'href' : isShareUrl ? 'content' : undefined;
 		if (!key || typeof attrs?.[key] !== 'string') continue;
 		const url = new URL(attrs[key]);
-		url.pathname = url.pathname.replace(/(\/index)?\.html$/, '/');
+		url.pathname = isFolder
+			? url.pathname.replace(/(\/index)?\.html$/, '/')
+			: bareUrl(url.pathname);
 		attrs[key] = url.href;
 	}
 }
 
-export const onRequest = defineRouteMiddleware(({ locals, url }) => {
-	useFolderAddress(locals.starlightRoute, url.pathname);
+/** Removes `.html` from the sidebar's links. */
+function useBareSidebarLinks(entries: SidebarEntry[]) {
+	for (const entry of entries) {
+		if (entry.type === 'link') entry.href = bareUrl(entry.href);
+		else useBareSidebarLinks(entry.entries);
+	}
+}
 
-	const { sidebar, pagination, hasSidebar } = locals.starlightRoute;
+export const onRequest = defineRouteMiddleware(({ locals, url }) => {
+	const route = locals.starlightRoute;
+	usePageAddress(route, url.pathname);
+	route.siteTitleHref = bareUrl(route.siteTitleHref);
+
+	const { sidebar, pagination, hasSidebar } = route;
 
 	// Only docs and About pages: blog posts set their own (older/newer post)
 	if (!hasSidebar) return;
@@ -94,4 +109,9 @@ export const onRequest = defineRouteMiddleware(({ locals, url }) => {
 
 	if (pagination.prev && !allowed.has(pagination.prev.href)) pagination.prev = undefined;
 	if (pagination.next && !allowed.has(pagination.next.href)) pagination.next = undefined;
+
+	// After the checks above, which compare Starlight's own hrefs
+	useBareSidebarLinks(sidebar);
+	if (pagination.prev) pagination.prev.href = bareUrl(pagination.prev.href);
+	if (pagination.next) pagination.next.href = bareUrl(pagination.next.href);
 });

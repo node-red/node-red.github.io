@@ -7,7 +7,7 @@ excerpt: Node-RED 0.7.0 is now available to download or npm install.
 
 Node-RED 0.7.0 is now available to [download](https://github.com/node-red/node-red/archive/0.7.0.zip) or [npm install](https://npmjs.org/package/node-red).
 
-Please read the [upgrade instructions](http://nodered.org/docs/getting-started/upgrading.html). Above all, don't forget to run `npm update` after grabbing the latest code!
+Please read the [upgrade instructions](/docs/getting-started/local#upgrading-node-red). Above all, don't forget to run `npm update` after grabbing the latest code!
 
 ### What's new
 

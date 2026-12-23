@@ -12,7 +12,7 @@ excerpt: Update 0.10.10 has been release to fix a permissions issue with the
 
 Node-RED 0.10.~~89~~10 is now available to [download](https://github.com/node-red/node-red/releases/download/0.10.10/node-red-0.10.10.zip) or [npm install](https://npmjs.org/package/node-red).
 
-If upgrading, please read the [upgrade instructions](http://nodered.org/docs/getting-started/upgrading.html).
+If upgrading, please read the [upgrade instructions](/docs/getting-started/local#upgrading-node-red).
 
 Remember, at this time, we **do not** support Node.js v0.12 or io.js.
 

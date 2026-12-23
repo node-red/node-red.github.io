@@ -6,7 +6,7 @@ excerpt: Node-RED 0.6.0 is now available to download or npm install. Please read
   the upgrade instructions.
 ---
 
-Node-RED 0.6.0 is now available to [download](https://github.com/node-red/node-red/archive/0.6.0.zip) or [npm install](https://npmjs.org/package/node-red). Please read the [upgrade instructions](http://nodered.org/docs/getting-started/upgrading.html).
+Node-RED 0.6.0 is now available to [download](https://github.com/node-red/node-red/archive/0.6.0.zip) or [npm install](https://npmjs.org/package/node-red). Please read the [upgrade instructions](/docs/getting-started/local#upgrading-node-red).
 
 If you are embedding Node-RED in another application, this release brings some api changes that will affect you. Be sure you read the release notes below and the updated documentation.
 
@@ -52,7 +52,7 @@ These there are two new properties of `RED` to use:
  - `RED.httpAdmin` - should be used for all admin related http endpoints. For example, managing user credentials as the MQTT node does. As the name suggests, endpoints attached here are subject to the `httpAdmin*` configuration settings. Any code that uses the deprecated RED.app will actually be using this property under the covers.
  - `RED.httpNode` - should be used for non-admin http endpoints. Again, as the name suggests, `httpNode*` configuration applies here.
 
-If you have embedded Node-RED in your own node.js application, there is an extra required step as a result of now having two express apps to attach. Using the example from the docs (http://nodered.org/docs/embedding.html), rather than just do:
+If you have embedded Node-RED in your own node.js application, there is an extra required step as a result of now having two express apps to attach. Using the example from the docs (/docs/user-guide/runtime/embedding), rather than just do:
 
     app.use(settings.httpRoot,RED.app);
 

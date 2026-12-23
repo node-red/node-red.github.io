@@ -6,7 +6,7 @@ excerpt: A bit later than planned, Node-RED 0.5.0 is now available to download
   or npm install. Please read the upgrade instructions.
 ---
 
-A bit later than planned, Node-RED 0.5.0 is now available to [download](https://github.com/node-red/node-red/archive/0.5.0.zip) or [npm install](https://npmjs.org/package/node-red). Please read the [upgrade instructions](http://nodered.org/docs/getting-started/upgrading.html).
+A bit later than planned, Node-RED 0.5.0 is now available to [download](https://github.com/node-red/node-red/archive/0.5.0.zip) or [npm install](https://npmjs.org/package/node-red). Please read the [upgrade instructions](/docs/getting-started/local#upgrading-node-red).
 
 ### What's new
 

@@ -142,7 +142,8 @@ const legal = [
 		position: relative;
 		z-index: calc(var(--sl-z-index-menu) + 1);
 		margin-top: auto;
-		margin-inline-start: calc(-1 * var(--sl-content-inline-start, 0rem));
+		margin-inline-start: calc(-1 * (var(--sl-content-inline-start, 0rem) + var(--nr-gutter, 0px)));
+		margin-inline-end: calc(-1 * var(--nr-gutter, 0px));
 		border-top: 1px solid var(--sl-color-hairline);
 		background: var(--footer-bg);
 		color: var(--footer-text);
