@@ -1,0 +1,86 @@
+---
+title: "Filter items out of an array"
+description: "You want to remove the items from an array that do not match a condition, and keep the rest as an array."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './filter-array.flow.json';
+
+## Problem
+
+You want to remove the items from an array that do not match a condition, and
+keep the rest as an array.
+
+## Solution
+
+Use a <code class="node">Split</code> node to turn the array into a sequence of
+messages, a <code class="node">Switch</code> node with
+**recreate message sequences** selected to keep the items you want, and a
+<code class="node">Join</code> node in automatic mode to turn them back into an
+array.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+The <code class="node">Inject</code> node sends an array of fruit and their
+prices:
+
+~~~json
+[
+    {"name": "apple", "price": 5},
+    {"name": "pear", "price": 12},
+    {"name": "plum", "price": 8},
+    {"name": "mango", "price": 15}
+]
+~~~
+
+The <code class="node">Split</code> node sends each item as a separate message,
+and the <code class="node">Switch</code> node only passes on the ones where
+`msg.payload.price` is greater than `10`. The <code class="node">Join</code>
+node puts them back into an array, and the
+**Split/Switch/Join** <code class="node">Debug</code> node shows:
+
+~~~json
+[
+    {"name": "pear", "price": 12},
+    {"name": "mango", "price": 15}
+]
+~~~
+
+The **recreate message sequences** option is what makes this work. Each message
+from the <code class="node">Split</code> node has a `msg.parts` property that
+records its position in the sequence and how many messages there are in total,
+here `4`. In automatic mode, the <code class="node">Join</code> node waits until
+it has received that many messages before sending the result. Without the
+option, the <code class="node">Switch</code> node passes on only 2 of the 4
+messages, the <code class="node">Join</code> node keeps waiting for the other
+2, and nothing is sent.
+
+With the option selected, the <code class="node">Switch</code> node waits for
+the whole sequence, then sends the matching messages as a new sequence with
+`msg.parts` updated to say there are 2 messages. If no items match, the node
+sends nothing, so the <code class="node">Join</code> node sends nothing either.
+
+The Split/Switch/Join approach is useful when you want to do more with each item
+on the way through, such as changing it with a
+<code class="node">Change</code> node before it is joined back together, or
+when the condition is easier to build from the <code class="node">Switch</code>
+node's rules. For a simple condition, a single
+<code class="node">Change</code> node can do the whole job with a JSONata
+expression. The **filter with JSONata** <code class="node">Change</code> node in
+the example sets `msg.payload` to:
+
+~~~text
+[payload[price > 10]]
+~~~
+
+`payload[price > 10]` selects the matching items. The outer square brackets
+make sure the result is always an array: without them, a single match would
+give that item on its own rather than an array of one, and no matches would give no
+value at all. With them, no matches gives an empty array.
+
+For other ways to work with each item in an array, see
+[Perform an operation on each element in an array](/cookbook/sequences/operate-on-array).

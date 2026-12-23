@@ -1,0 +1,156 @@
+[
+    {
+        "id": "5d666cbaa39b73dc",
+        "type": "inject",
+        "z": "449a9302641d0013",
+        "name": "Store 21",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "21",
+        "payloadType": "num",
+        "x": 130,
+        "y": 80,
+        "wires": [
+            [
+                "3c6fb6de2695fad4"
+            ]
+        ]
+    },
+    {
+        "id": "9d9fd84a7d75369b",
+        "type": "inject",
+        "z": "449a9302641d0013",
+        "name": "Store 25",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "25",
+        "payloadType": "num",
+        "x": 130,
+        "y": 140,
+        "wires": [
+            [
+                "3c6fb6de2695fad4"
+            ]
+        ]
+    },
+    {
+        "id": "3c6fb6de2695fad4",
+        "type": "change",
+        "z": "449a9302641d0013",
+        "name": "Store in flow.lastValue",
+        "rules": [
+            {
+                "t": "set",
+                "p": "lastValue",
+                "pt": "flow",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 340,
+        "y": 80,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e24bc852143f6834",
+        "type": "inject",
+        "z": "449a9302641d0013",
+        "name": "Read value",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 130,
+        "y": 200,
+        "wires": [
+            [
+                "2797374ac98fbef6"
+            ]
+        ]
+    },
+    {
+        "id": "2797374ac98fbef6",
+        "type": "change",
+        "z": "449a9302641d0013",
+        "name": "Read flow.lastValue",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "lastValue",
+                "tot": "flow"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 340,
+        "y": 200,
+        "wires": [
+            [
+                "f06a863756b8ad4b"
+            ]
+        ]
+    },
+    {
+        "id": "f06a863756b8ad4b",
+        "type": "debug",
+        "z": "449a9302641d0013",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 560,
+        "y": 200,
+        "wires": []
+    }
+]

@@ -1,0 +1,75 @@
+---
+title: "React when a file changes"
+description: "You want to trigger a flow whenever a file is changed, created or deleted."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './watch-file.flow.json';
+
+## Problem
+
+You want to trigger a flow whenever a file is changed, created or deleted.
+
+## Solution
+
+Use the <code class="node">Watch</code> node to watch the file or directory. It sends
+a message each time something changes. Chain a <code class="node">Read File</code>
+node after it if you need the new content.
+
+### Example
+
+<FlowExample flow={flow} />
+
+The file must exist before the flow is deployed, so create it first:
+
+~~~text frame="terminal"
+[~]$ touch /tmp/node-red-watch.txt
+~~~
+
+Clicking the <code class="node">Inject</code> button, or editing the file outside
+Node-RED, makes the <code class="node">Watch</code> node send a message like this:
+
+~~~json
+{
+    "payload": "/tmp/node-red-watch.txt",
+    "topic": "/tmp/node-red-watch.txt",
+    "file": "node-red-watch.txt",
+    "filename": "/tmp/node-red-watch.txt",
+    "event": "update",
+    "size": 6,
+    "type": "file"
+}
+~~~
+
+## Discussion
+
+In the example, the <code class="node">Inject</code> node writes `Hello` to
+`/tmp/node-red-watch.txt` to give the <code class="node">Watch</code> node something
+to report. The upper <code class="node">Debug</code> node shows the whole message
+it sends:
+
+- `msg.payload` and `msg.filename`: the full path of the file that changed
+- `msg.file`: the file name without its directory
+- `msg.topic`: what the node is watching, as entered in its **File(s)** field (a JSON
+  array string if several are listed)
+- `msg.event`: `update` when a file is created or modified, `remove` when it is deleted
+- `msg.type`: usually `file` or `directory`, or `none` if the file no longer exists
+- `msg.size`: the file size in bytes, only present for files
+
+The <code class="node">Watch</code> node does not read the file. In the example,
+a <code class="node">Read File</code> node with its **Filename** set to
+`msg.filename` reads the content of whichever file changed, and the lower
+<code class="node">Debug</code> node shows it. When a file is deleted, that read
+fails with a `no such file or directory` error, so check `msg.event` with a
+<code class="node">Switch</code> node first if deletions are expected.
+
+The **File(s)** field accepts a comma-separated list of files and directories. When
+it is given a directory, the node reports changes to any file in it, with
+`msg.filename` telling you which one. Select **Watch sub-directories recursively**
+to include files in sub-directories as well.
+
+The file or directory must exist when the flow is deployed; otherwise the node logs a
+`does not exist` error and does not watch anything until it is deployed again.
+Depending on the platform, a file that is deleted and created again may also stop
+being watched, so watching its directory is more reliable for files that get replaced.
+On Windows, use double back-slashes (`\\`) in paths.

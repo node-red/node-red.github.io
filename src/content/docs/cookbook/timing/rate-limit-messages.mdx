@@ -1,0 +1,30 @@
+---
+title: "Slow down messages passing through a flow"
+description: "You want to slow down the messages passing through a flow. For example, you have a message containing an array of values that you split into a stream of messages and want to process each message in that stream at a rate of one per second."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './rate-limit-messages.flow.json';
+
+## Problem
+
+You want to slow down the messages passing through a flow. For example,
+you have a message containing an array of values that you
+[split into a stream of messages](/cookbook/sequences/operate-on-array) and want to process
+each message in that stream at a rate of one per second.
+
+## Solution
+
+Use a <code class="node">Delay</code> node configured to rate limit the messages
+passing through it.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+The rate limiting mode of the <code class="node">Delay</code> node can be used to
+change the rate of messages passing through it. It is configured with the desired
+number of messages to pass through the node per time interval. It will evenly
+spread the delivery of messages across the time period.

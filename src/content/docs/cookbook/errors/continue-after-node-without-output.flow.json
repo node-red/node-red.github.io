@@ -1,0 +1,110 @@
+[
+    {
+        "id": "0a0ae4f59450e98a",
+        "type": "http in",
+        "z": "9b8f96c174ff0fed",
+        "name": "",
+        "url": "/hello-complete",
+        "method": "get",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 140,
+        "y": 80,
+        "wires": [
+            [
+                "b3056dbc885d7d16"
+            ]
+        ]
+    },
+    {
+        "id": "b3056dbc885d7d16",
+        "type": "template",
+        "z": "9b8f96c174ff0fed",
+        "name": "page",
+        "field": "payload",
+        "fieldType": "msg",
+        "format": "html",
+        "syntax": "mustache",
+        "template": "<h1>Hello</h1>",
+        "output": "str",
+        "x": 330,
+        "y": 80,
+        "wires": [
+            [
+                "03048f0bbc471922"
+            ]
+        ]
+    },
+    {
+        "id": "03048f0bbc471922",
+        "type": "http response",
+        "z": "9b8f96c174ff0fed",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 490,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "ecd9cc18cace8e9d",
+        "type": "complete",
+        "z": "9b8f96c174ff0fed",
+        "name": "",
+        "scope": [
+            "03048f0bbc471922"
+        ],
+        "uncaught": false,
+        "x": 140,
+        "y": 140,
+        "wires": [
+            [
+                "9b8ccbee9b9b4115"
+            ]
+        ]
+    },
+    {
+        "id": "9b8ccbee9b9b4115",
+        "type": "change",
+        "z": "9b8f96c174ff0fed",
+        "name": "log entry",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "\"Responded to \" & req.url & \" at \" & $now()",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 330,
+        "y": 140,
+        "wires": [
+            [
+                "a3d15242db534cdc"
+            ]
+        ]
+    },
+    {
+        "id": "a3d15242db534cdc",
+        "type": "debug",
+        "z": "9b8f96c174ff0fed",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 510,
+        "y": 140,
+        "wires": []
+    }
+]

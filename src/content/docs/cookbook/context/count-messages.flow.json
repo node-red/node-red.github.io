@@ -1,0 +1,134 @@
+[
+    {
+        "id": "e579ac6674b226ee",
+        "type": "inject",
+        "z": "d8446743cc2405b5",
+        "name": "Message",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 130,
+        "y": 80,
+        "wires": [
+            [
+                "dd78a37bcdbb33ea"
+            ]
+        ]
+    },
+    {
+        "id": "dd78a37bcdbb33ea",
+        "type": "change",
+        "z": "d8446743cc2405b5",
+        "name": "Increment count",
+        "rules": [
+            {
+                "t": "set",
+                "p": "count",
+                "pt": "flow",
+                "to": "($flowContext(\"count\") ?? 0) + 1",
+                "tot": "jsonata"
+            },
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "count",
+                "tot": "flow"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 330,
+        "y": 80,
+        "wires": [
+            [
+                "dffa94df9025309c"
+            ]
+        ]
+    },
+    {
+        "id": "dffa94df9025309c",
+        "type": "debug",
+        "z": "d8446743cc2405b5",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 540,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "36f25202da192931",
+        "type": "inject",
+        "z": "d8446743cc2405b5",
+        "name": "Reset",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 130,
+        "y": 140,
+        "wires": [
+            [
+                "7e928bc27baf33b4"
+            ]
+        ]
+    },
+    {
+        "id": "7e928bc27baf33b4",
+        "type": "change",
+        "z": "d8446743cc2405b5",
+        "name": "Reset count",
+        "rules": [
+            {
+                "t": "set",
+                "p": "count",
+                "pt": "flow",
+                "to": "0",
+                "tot": "num"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 330,
+        "y": 140,
+        "wires": [
+            []
+        ]
+    }
+]

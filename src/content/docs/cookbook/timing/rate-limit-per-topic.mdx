@@ -1,0 +1,65 @@
+---
+title: "Rate limit each topic separately"
+description: "You want to limit how often messages are passed on, but separately for each msg.topic, so that a busy topic does not crowd out the others. For example, several sensors report temperatures as fast as they like, and you only want the latest reading from each one every few seconds."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './rate-limit-per-topic.flow.json';
+
+## Problem
+
+You want to limit how often messages are passed on, but separately for each
+`msg.topic`, so that a busy topic does not crowd out the others. For example,
+several sensors report temperatures as fast as they like, and you only want the
+latest reading from each one every few seconds.
+
+## Solution
+
+Use the <code class="node">Delay</code> node with **Action** set to
+**Rate Limit**, and **For each msg.topic** selected.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+In the example, the <code class="node">Inject</code> node sends an array of six
+readings from three sensors. The <code class="node">Split</code> node turns them
+into separate messages and the <code class="node">Change</code> node sets each
+message's `msg.topic` and `msg.payload` from the reading. This gives a burst of
+messages:
+
+~~~text
+kitchen: 20, kitchen: 21, hall: 17, kitchen: 22, hall: 18, garage: 9
+~~~
+
+The <code class="node">Delay</code> node is set to a rate of 1 message per
+2 seconds, for each `msg.topic`, and to **Send all topics**. The node only keeps
+the most recent message for each topic: when a new message arrives for a topic
+that already has one waiting, the waiting one is dropped. Every 2 seconds, it
+sends the message it is holding for each topic. The
+<code class="node">Debug</code> node shows `22` for `kitchen`, `18` for `hall`
+and `9` for `garage`, and the older readings are never sent.
+
+At each interval the node can release messages in one of two ways:
+
+- **Send all topics** sends the latest message for every topic that has one
+  waiting. Each topic gets at most one message per interval.
+- **Send each topic in turn** sends the latest message for one topic only, then
+  moves on to the next topic at the next interval. The total rate across all
+  topics is then 1 message per interval. In the example, `kitchen` is sent
+  first, `hall` 2 seconds later and `garage` 2 seconds after that.
+
+The timer runs all the time, not from when a message arrives, so a message can
+wait anything up to the full interval before it is sent.
+
+Unlike the **All messages - even spacing** rate limit, this mode cannot queue
+every message; it always keeps only the latest one for each topic. The intermediate messages can
+either be dropped, or sent to a second output by choosing
+**Send intermediate messages on 2nd output**.
+
+Messages without a `msg.topic` are all treated as a single topic.
+
+To rate limit all messages together, regardless of topic, see
+[Slow down messages passing through a flow](/cookbook/timing/rate-limit-messages).

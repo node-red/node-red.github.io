@@ -1,0 +1,42 @@
+---
+title: "Set the URL of a request"
+description: "You want to set the URL of an HTTP request node dynamically."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './set-request-url.flow.json';
+
+## Problem
+
+You want to set the URL of an HTTP request node dynamically.
+
+## Solution
+
+Set the URL property of the <code class="node">HTTP Request</code> node.
+
+### Example
+
+<FlowExample flow={flow} />
+
+The <code class="node">Inject</code> node generates a string URL, and the <code class="node">Change</code> node sets the msg.url property.  In this flow the URL is set to:
+
+~~~text
+https://jsonplaceholder.typicode.com/todos/1
+~~~
+
+This requests a single to-do item from [JSONPlaceholder](https://jsonplaceholder.typicode.com/),
+a free online service that returns fake data for testing. It returns the following JSON content as
+a string in the debug window:
+
+~~~text
+{
+  "userId": 1,
+  "id": 1,
+  "title": "delectus aut autem",
+  "completed": false
+}
+~~~
+
+## Discussion
+
+A <code class="node">JSON</code> node can be added after the <code class="node">HTTP Request</code> to change the JSON string returned to a JavaScript object for easy access to the data. The [Get a parsed JSON response](/cookbook/http/parse-json-response) recipe shows how the <code class="node">HTTP Request</code> node can do this itself.

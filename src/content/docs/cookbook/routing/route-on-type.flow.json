@@ -1,0 +1,177 @@
+[
+    {
+        "id": "3d6c2b0d6ea0e85e",
+        "type": "inject",
+        "z": "7471aeae37b10c47",
+        "name": "number",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"temperature\":21.5}",
+        "payloadType": "json",
+        "x": 120,
+        "y": 80,
+        "wires": [
+            [
+                "e37de82c514cd65a"
+            ]
+        ]
+    },
+    {
+        "id": "5be55a8ce4a633cf",
+        "type": "inject",
+        "z": "7471aeae37b10c47",
+        "name": "missing",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"humidity\":40}",
+        "payloadType": "json",
+        "x": 120,
+        "y": 140,
+        "wires": [
+            [
+                "e37de82c514cd65a"
+            ]
+        ]
+    },
+    {
+        "id": "806dbca9b4c569ca",
+        "type": "inject",
+        "z": "7471aeae37b10c47",
+        "name": "other",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"temperature\":\"n/a\"}",
+        "payloadType": "json",
+        "x": 120,
+        "y": 200,
+        "wires": [
+            [
+                "e37de82c514cd65a"
+            ]
+        ]
+    },
+    {
+        "id": "e37de82c514cd65a",
+        "type": "switch",
+        "z": "7471aeae37b10c47",
+        "name": "",
+        "property": "payload.temperature",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "istype",
+                "v": "number",
+                "vt": "number"
+            },
+            {
+                "t": "null"
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 3,
+        "x": 320,
+        "y": 140,
+        "wires": [
+            [
+                "d4725b0f22ed9ba5"
+            ],
+            [
+                "d298ab9238f105cc"
+            ],
+            [
+                "05f49ac0de6660fe"
+            ]
+        ]
+    },
+    {
+        "id": "d4725b0f22ed9ba5",
+        "type": "debug",
+        "z": "7471aeae37b10c47",
+        "name": "number",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 500,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "d298ab9238f105cc",
+        "type": "debug",
+        "z": "7471aeae37b10c47",
+        "name": "missing",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 500,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "05f49ac0de6660fe",
+        "type": "debug",
+        "z": "7471aeae37b10c47",
+        "name": "other",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 500,
+        "y": 200,
+        "wires": []
+    }
+]

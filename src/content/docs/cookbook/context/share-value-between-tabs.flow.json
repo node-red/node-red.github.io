@@ -1,0 +1,141 @@
+[
+    {
+        "id": "f0281ca352c53a58",
+        "type": "tab",
+        "label": "Sensors",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "d44ba05103887bac",
+        "type": "tab",
+        "label": "Display",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "e4f5d29d7941055f",
+        "type": "inject",
+        "z": "f0281ca352c53a58",
+        "name": "Temperature 19.5",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "19.5",
+        "payloadType": "num",
+        "x": 140,
+        "y": 80,
+        "wires": [
+            [
+                "c464fa3eacea04b0"
+            ]
+        ]
+    },
+    {
+        "id": "c464fa3eacea04b0",
+        "type": "change",
+        "z": "f0281ca352c53a58",
+        "name": "Store global.temperature",
+        "rules": [
+            {
+                "t": "set",
+                "p": "temperature",
+                "pt": "global",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 350,
+        "y": 80,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "794fb3bddfcac3da",
+        "type": "inject",
+        "z": "d44ba05103887bac",
+        "name": "Read",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 130,
+        "y": 80,
+        "wires": [
+            [
+                "ad67a0c222cd6b6f"
+            ]
+        ]
+    },
+    {
+        "id": "ad67a0c222cd6b6f",
+        "type": "change",
+        "z": "d44ba05103887bac",
+        "name": "Read global.temperature",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "temperature",
+                "tot": "global"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 340,
+        "y": 80,
+        "wires": [
+            [
+                "07854ce18c0ce7e0"
+            ]
+        ]
+    },
+    {
+        "id": "07854ce18c0ce7e0",
+        "type": "debug",
+        "z": "d44ba05103887bac",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 540,
+        "y": 80,
+        "wires": []
+    }
+]

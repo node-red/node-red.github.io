@@ -1,0 +1,41 @@
+---
+title: "Post JSON data to a flow"
+description: "You want to post JSON data in to a flow."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './post-json-data-to-a-flow.flow.json';
+
+## Problem
+
+You want to post JSON data in to a flow.
+
+## Solution
+
+Use the <code class="node">HTTP In</code> node to listen for POST requests that
+have their `Content-Type` set to `application/json` and access the parsed JSON as
+properties of `msg.payload`.
+
+### Example
+
+<FlowExample flow={flow} />
+
+~~~text frame="terminal"
+[~]$ curl -X POST -d '{"name":"Nick"}' -H "Content-type: application/json" http://localhost:1880/hello-form
+<html>
+    <head></head>
+    <body>
+        <h1>Hello Nick!</h1>
+    </body>
+</html>
+~~~
+
+## Discussion
+
+When the <code class="node">HTTP In</code> node receives a request with the `Content-Type`
+header set to `application/json` it parses the body of the request and makes the data
+available under `msg.payload`:
+
+~~~javascript
+var name = msg.payload.name;
+~~~

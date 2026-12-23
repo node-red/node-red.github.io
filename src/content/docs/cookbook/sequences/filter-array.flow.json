@@ -1,0 +1,167 @@
+[
+    {
+        "id": "117bc2a94eb9ec18",
+        "type": "inject",
+        "z": "78edf77f04672be1",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "[{\"name\":\"apple\",\"price\":5},{\"name\":\"pear\",\"price\":12},{\"name\":\"plum\",\"price\":8},{\"name\":\"mango\",\"price\":15}]",
+        "payloadType": "json",
+        "x": 120,
+        "y": 80,
+        "wires": [
+            [
+                "a6d9fe0b9177cb43",
+                "e258f5b1aae8e051"
+            ]
+        ]
+    },
+    {
+        "id": "a6d9fe0b9177cb43",
+        "type": "split",
+        "z": "78edf77f04672be1",
+        "name": "",
+        "splt": "\\n",
+        "spltType": "str",
+        "arraySplt": 1,
+        "arraySpltType": "len",
+        "stream": false,
+        "addname": "",
+        "property": "payload",
+        "x": 280,
+        "y": 80,
+        "wires": [
+            [
+                "23fd27dc8f946c3f"
+            ]
+        ]
+    },
+    {
+        "id": "23fd27dc8f946c3f",
+        "type": "switch",
+        "z": "78edf77f04672be1",
+        "name": "",
+        "property": "payload.price",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "gt",
+                "v": "10",
+                "vt": "num"
+            }
+        ],
+        "checkall": "true",
+        "repair": true,
+        "outputs": 1,
+        "x": 430,
+        "y": 80,
+        "wires": [
+            [
+                "591e2ee8e515c402"
+            ]
+        ]
+    },
+    {
+        "id": "591e2ee8e515c402",
+        "type": "join",
+        "z": "78edf77f04672be1",
+        "name": "",
+        "mode": "auto",
+        "build": "object",
+        "property": "payload",
+        "propertyType": "msg",
+        "key": "topic",
+        "joiner": "\\n",
+        "joinerType": "str",
+        "useparts": false,
+        "accumulate": "false",
+        "timeout": "",
+        "count": "",
+        "reduceRight": false,
+        "reduceExp": "",
+        "reduceInit": "",
+        "reduceInitType": "",
+        "reduceFixup": "",
+        "x": 580,
+        "y": 80,
+        "wires": [
+            [
+                "00181532b6459415"
+            ]
+        ]
+    },
+    {
+        "id": "00181532b6459415",
+        "type": "debug",
+        "z": "78edf77f04672be1",
+        "name": "Split/Switch/Join",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 770,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "e258f5b1aae8e051",
+        "type": "change",
+        "z": "78edf77f04672be1",
+        "name": "filter with JSONata",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "[payload[price > 10]]",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 320,
+        "y": 140,
+        "wires": [
+            [
+                "fc49f8641064dc86"
+            ]
+        ]
+    },
+    {
+        "id": "fc49f8641064dc86",
+        "type": "debug",
+        "z": "78edf77f04672be1",
+        "name": "JSONata",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 520,
+        "y": 140,
+        "wires": []
+    }
+]

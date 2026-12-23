@@ -1,0 +1,32 @@
+---
+title: "Simple GET request"
+description: "You want to make a simple GET request to a web site."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './simple-get-request.flow.json';
+
+## Problem
+
+You want to make a simple GET request to a web site.
+
+## Solution
+
+Use the <code class="node">HTTP Request</code> node to make an HTTP request. The
+response body is returned in `msg.payload`.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+In this example the <code class="node">HTTP Request</code> node fetches the home page
+of [https://nodered.org](https://nodered.org) and passes the HTML of the page to
+the <code class="node">Debug</code> node as a string.
+
+As well as `msg.payload`, the node sets `msg.statusCode` to the HTTP status code of
+the response and `msg.headers` to its headers.
+
+To pull particular pieces of information out of the page, see
+[Extracting data from an HTML page](/cookbook/formats/extract-data-from-html).

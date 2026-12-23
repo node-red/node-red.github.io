@@ -1,0 +1,42 @@
+---
+title: "Serve JSON content"
+description: "You want to respond to an HTTP request with JSON data."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './serve-json-content.flow.json';
+
+## Problem
+
+You want to respond to an HTTP request with JSON data.
+
+## Solution
+
+Set the `content-type` of the response to `application/json` using the `msg.headers`
+object.
+
+### Example
+
+<FlowExample flow={flow} />
+
+~~~text frame="terminal"
+[~]$ curl -i http://localhost:1880/hello-json
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Access-Control-Allow-Origin: *
+Content-Type: application/json; charset=utf-8
+Content-Length: 20
+ETag: W/"14-jgfjeX8FTECC4q5nXp6n5g"
+Date: Sat, 26 Nov 2016 23:07:50 GMT
+Connection: keep-alive
+
+{ "Hello": "World" }
+~~~
+
+## Discussion
+
+The HTTP headers returned in the response can be set using the `msg.headers`
+property. It should be an object of key/value pairs for each header.
+
+To return well-formed JSON, the `Content-Type` header should be set to
+`application/json` so the receiver knows to handle it as JSON data.

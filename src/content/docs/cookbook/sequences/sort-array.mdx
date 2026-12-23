@@ -1,0 +1,73 @@
+---
+title: "Sort an array"
+description: "You want to sort the items of an array, for example a list of objects by the value of one of their properties."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './sort-array.flow.json';
+
+## Problem
+
+You want to sort the items of an array, for example a list of objects by the
+value of one of their properties.
+
+## Solution
+
+Use the <code class="node">Sort</code> node. To sort objects by one of their
+properties, set its **Key** to a JSONata expression that picks out that
+property.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+The <code class="node">Inject</code> node sends an array of fruit and their
+prices. The <code class="node">Sort</code> node is set to sort `msg.payload`,
+with the **Key** set to the JSONata expression `price` and the **Order** set to
+**ascending**. The <code class="node">Debug</code> node shows the array sorted
+by price:
+
+~~~json
+[
+    {"name": "orange", "price": 80},
+    {"name": "apple", "price": 100},
+    {"name": "banana", "price": 250},
+    {"name": "kiwi", "price": 320}
+]
+~~~
+
+The key expression is evaluated against each item in the array, so `price`
+refers to the item's own `price` property. Use `name` to sort the fruit
+alphabetically, or an expression such as `$lowercase(name)` to sort without
+regard to case. Set **Order** to **descending** to reverse the order.
+
+For an array of plain values, such as `[5, 1, 10]` or `["pear", "apple"]`, set
+the **Key** to **element value** to sort the values themselves.
+
+The values are compared as they are, so numbers sort as numbers and strings
+sort alphabetically. Numbers held in strings are a common problem:
+`["1024", "86", "9", "256"]` sorts to `["1024", "256", "86", "9"]`, because it
+compares the text character by character. Select the **as number** option to
+sort them by their numeric value instead, giving `["9", "86", "256", "1024"]`.
+
+The <code class="node">Sort</code> node replaces the property with the sorted
+array and passes the message on. Other properties of the message are not
+changed.
+
+The node can also reorder a sequence of messages, such as those from a
+<code class="node">Split</code> node. Set **Sort** to **message sequence** and
+choose the message property, or a JSONata expression, to sort by. For example,
+if the array in the example is split into separate messages first, a
+<code class="node">Sort</code> node with a key of `msg.payload.price` sends the
+four messages on in order of price.
+
+The node has to receive the whole sequence before it can sort it, so it holds
+on to the messages until it has them all. It relies on the `msg.parts` property
+the <code class="node">Split</code> node adds to know when the sequence is
+complete. A <code class="node">Join</code> node can then put the sorted messages
+back together.
+
+To sort a single array, use the array mode shown in the example: it is quicker
+and does not need the extra nodes.

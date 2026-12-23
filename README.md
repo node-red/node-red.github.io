@@ -24,6 +24,8 @@ before doing so.
 | A docs page | `src/content/docs/docs/<section>/<page>.md` |
 | An About page | `src/content/docs/about/...` |
 | A blog post | `src/content/blog/YYYY-MM-DD-<slug>.md` |
+| A Cookbook recipe | `src/content/docs/cookbook/<category>/<recipe>.mdx`, with its flow in `<recipe>.flow.json` (see `/cookbook/contributing`) |
+| The Cookbook index and its sidebar | `src/data/cookbook.json` |
 | The docs sidebar | `src/sidebar.mjs` |
 | The homepage | `src/content/docs/index.mdx` (hero text and buttons) and `src/components/home/` (each section) |
 | The community nodes on the homepage | `src/data/community-nodes.yml` |
@@ -76,6 +78,67 @@ image: /blog/content/images/2026/06/nr5-social.png
 name. `image` (optional) is the post's sharing image. The blog index shows the
 post's first paragraph; set `excerpt` in the front matter to show something
 else. Put a post's images under `public/blog/content/images/YYYY/MM/`.
+
+### Writing a Cookbook entry
+
+A Cookbook recipe solves one specific problem using only the nodes that come
+with Node-RED. The page readers see, `/cookbook/contributing`
+(`src/content/docs/cookbook/contributing.md`), covers how to structure and
+word a recipe. The practical steps are:
+
+1. **Pick a category folder** under `src/content/docs/cookbook/`: `messages`,
+   `context`, `function`, `routing`, `timing`, `sequences`, `flows`,
+   `errors`, `formats`, `files`, `http` or `mqtt`. The folder is part of the
+   URL, so `timing/rate-limit-messages.mdx` is
+   `/cookbook/timing/rate-limit-messages`.
+2. **Build the example flow in Node-RED**, check it works, and export it into
+   `<recipe>.flow.json` next to the page. Drive it with Inject nodes and show
+   the results in Debug nodes, so it works on its own once imported. The page
+   draws the flow from this file, so no screenshot is needed.
+3. **Write `<recipe>.mdx`**. It's MDX rather than Markdown so it can draw
+   the flow:
+
+   ```mdx
+   ---
+   title: Rate limit messages
+   description: You want to limit how many messages pass through a flow.
+   ---
+
+   import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+   import flow from './rate-limit-messages.flow.json';
+
+   ## Problem
+
+   You want to limit how many messages pass through a flow.
+
+   ## Solution
+
+   Use a <code class="node">Delay</code> node in rate limit mode.
+
+   ### Example
+
+   <FlowExample flow={flow} />
+
+   ## Discussion
+
+   Why it works, its options and its pitfalls.
+   ```
+
+   The `description` is shown in search results. Make it the Problem
+   sentence. Write node names as `<code class="node">Delay</code>`. In MDX,
+   `{`, `}` and `<` in ordinary text are read as code, so put them in
+   back-ticks.
+4. **List it in `src/data/cookbook.json`**, in its category's `recipes`, as
+   `"<folder>/<recipe>"`. That list sets the order on the
+   Cookbook index (`/cookbook/`) and in the sidebar. The build fails if a
+   recipe isn't listed, or a listed one doesn't exist.
+5. **Check the page** with `npm run dev`. The flow is drawn in the browser,
+   so look at the page rather than only running the build. Use the drawing's
+   **Copy** button to import the flow into Node-RED.
+
+Link to other recipes with their full path, such as
+`[Rate limit messages](/cookbook/timing/rate-limit-messages)`. Images a
+recipe needs go in `public/cookbook/<folder>/`.
 
 ## Running the site locally
 
@@ -157,6 +220,13 @@ The repository's Pages source must be set to "GitHub Actions"
 - **The sharing image** (`public/og/home.png`) is rendered from
   `scripts/og-image/home.html`: edit the HTML, run `npm run og-image` and
   commit the PNG. Blog posts with their own `image` use that instead.
+- **The Cookbook** (`/cookbook`) used to be a separate Jekyll site,
+  cookbook.nodered.org. `scripts/import-cookbook.mjs` converted it once, and
+  is kept as the record of how. Don't run it again: it replaces the recipe
+  folders and `src/data/cookbook.json`, losing any edits made here. Recipes
+  are drawn by `src/components/cookbook/FlowExample.astro`, using
+  `@flowfuse/flow-renderer`. That component works around two renderer bugs:
+  Debug node labels, and flows cut off at the right.
 - **Analytics** with Plausible (the `head` entries in `astro.config.mjs`).
 - **The generated module API reference** (`public/docs/api/modules/v/*`,
   JSDoc output) is served as standalone HTML pages with its own look.

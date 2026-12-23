@@ -590,3 +590,19 @@ starlight-toc a[aria-current='true'] {
 	height: auto;
 	aspect-ratio: 16 / 9;
 }
+
+/*
+ * Node names in the Cookbook and elsewhere: <code class="node">Inject</code>.
+ * A small pill, set apart from ordinary inline code, which is used for
+ * message properties and values.
+ */
+.sl-markdown-content code.node {
+	padding: 0.05em 0.4em;
+	border: 1px solid color-mix(in srgb, var(--sl-color-accent) 35%, transparent);
+	border-radius: 0.375rem;
+	background: var(--sl-color-accent-low);
+	color: var(--sl-color-white);
+	font-family: var(--sl-font);
+	font-size: 0.875em;
+	white-space: nowrap;
+}

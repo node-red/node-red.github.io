@@ -1,0 +1,60 @@
+[
+    {
+        "id": "d11f7311.77c15",
+        "type": "inject",
+        "z": "535331d8.55c1f",
+        "name": "",
+        "topic": "Hello",
+        "payload": "",
+        "payloadType": "date",
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "x": 160,
+        "y": 280,
+        "wires": [
+            [
+                "13c01487.eb13cb"
+            ]
+        ]
+    },
+    {
+        "id": "13c01487.eb13cb",
+        "type": "change",
+        "z": "535331d8.55c1f",
+        "name": "",
+        "rules": [
+            {
+                "t": "move",
+                "p": "topic",
+                "pt": "msg",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 360,
+        "y": 280,
+        "wires": [
+            [
+                "89cc4fb1.9b208"
+            ]
+        ]
+    },
+    {
+        "id": "89cc4fb1.9b208",
+        "type": "debug",
+        "z": "535331d8.55c1f",
+        "name": "",
+        "active": true,
+        "console": "false",
+        "complete": "false",
+        "x": 550,
+        "y": 280,
+        "wires": []
+    }
+]

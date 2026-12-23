@@ -1,0 +1,37 @@
+---
+title: "Extracting data from an HTML page"
+description: "You want to extract useful information from an HTML page."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './extract-data-from-html.flow.json';
+
+## Problem
+
+You want to extract useful information from an HTML page.
+
+## Solution
+
+Use the <code class="node">HTML</code> node with a CSS selector to extract elements
+from an HTML document.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+In this example we retrieve the latest version of Node-RED from
+[https://nodered.org](https://nodered.org), using an <code class="node">HTTP Request</code>
+node as shown in [Simple GET request](/cookbook/http/simple-get-request).
+
+To find content in a web page, your browser's developer tools are a useful tool.
+Right click on a page element and select 'Inspect' to see the tags, ids and classes
+applied to it. Using the inspector we can see the version is located in an `<a>` tag
+with the class `release`.
+
+The <code class="node">HTML</code> node is configured with the CSS selector
+`.release` and **Output** set to `as a single message containing an array`. It sends
+one message whose `msg.payload` is an array holding the text of every matching element,
+in this case `["Latest release: v5.0.12"]`. It can instead send a separate message for
+each matching element.

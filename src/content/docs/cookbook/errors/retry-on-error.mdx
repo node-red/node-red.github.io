@@ -1,0 +1,38 @@
+---
+title: "Automatically retry an action after an error"
+description: "You want to retry an action after an error is thrown."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './retry-on-error.flow.json';
+
+## Problem
+
+You want to retry an action after an error is thrown.
+
+## Solution
+
+Use the <code class="node">Catch</code> node to receive the error and connect it
+back to the node that needs to retry the action.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+Some errors are transitory and an action simply needs to be retried in order to succeed.
+Alternatively, there may be some remedial action needed before retrying.
+
+In the example flow, a <code class="node">Function</code> simulates a random
+error - there is a 50% chance it will throw an error rather than pass on the message.
+
+The <code class="node">Catch</code> receives the error which passes the message
+back to the <code class="node">Function</code> node to retry. It also includes
+a <code class="node">Delay</code> node as, in some circumstances, it is suitable
+to wait for a short interval before retrying.
+
+This flow has no retry limit. If the error is permanent, the message loops between
+the <code class="node">Function</code> and the <code class="node">Catch</code> forever.
+In a real flow, count the attempts on the message and stop retrying once a limit is
+reached, as shown in [Limit the number of retries](/cookbook/errors/limit-retries).

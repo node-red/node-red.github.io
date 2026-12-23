@@ -1,0 +1,77 @@
+[
+    {
+        "id": "e95c6faa.ab2e1",
+        "type": "http request",
+        "z": "c9a81b70.8abed8",
+        "name": "",
+        "method": "GET",
+        "ret": "txt",
+        "url": "https://jsonplaceholder.typicode.com/todos?userId={{{userId}}}&completed=true",
+        "tls": "",
+        "x": 470,
+        "y": 420,
+        "wires": [
+            [
+                "7cf30700.5bc978"
+            ]
+        ]
+    },
+    {
+        "id": "7cf30700.5bc978",
+        "type": "debug",
+        "z": "c9a81b70.8abed8",
+        "name": "",
+        "active": true,
+        "console": "false",
+        "complete": "payload",
+        "x": 630,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "637d3c55.eb3084",
+        "type": "inject",
+        "z": "c9a81b70.8abed8",
+        "name": "user id",
+        "topic": "",
+        "payload": "1",
+        "payloadType": "str",
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "x": 120,
+        "y": 420,
+        "wires": [
+            [
+                "b001d489.d8f818"
+            ]
+        ]
+    },
+    {
+        "id": "b001d489.d8f818",
+        "type": "change",
+        "z": "c9a81b70.8abed8",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "userId",
+                "pt": "msg",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 300,
+        "y": 420,
+        "wires": [
+            [
+                "e95c6faa.ab2e1"
+            ]
+        ]
+    }
+]

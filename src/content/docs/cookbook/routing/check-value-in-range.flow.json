@@ -1,0 +1,156 @@
+[
+    {
+        "id": "92ece0e382879e54",
+        "type": "inject",
+        "z": "c906a20a1a29a6e3",
+        "name": "5",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "5",
+        "payloadType": "num",
+        "x": 120,
+        "y": 80,
+        "wires": [
+            [
+                "503e109e4a276cc6"
+            ]
+        ]
+    },
+    {
+        "id": "16c5ba788e656bb6",
+        "type": "inject",
+        "z": "c906a20a1a29a6e3",
+        "name": "20",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "20",
+        "payloadType": "num",
+        "x": 120,
+        "y": 140,
+        "wires": [
+            [
+                "503e109e4a276cc6"
+            ]
+        ]
+    },
+    {
+        "id": "9b4b0ba30a095fcf",
+        "type": "inject",
+        "z": "c906a20a1a29a6e3",
+        "name": "25",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "25",
+        "payloadType": "num",
+        "x": 120,
+        "y": 200,
+        "wires": [
+            [
+                "503e109e4a276cc6"
+            ]
+        ]
+    },
+    {
+        "id": "503e109e4a276cc6",
+        "type": "switch",
+        "z": "c906a20a1a29a6e3",
+        "name": "",
+        "property": "payload",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "btwn",
+                "v": "10",
+                "vt": "num",
+                "v2": "20",
+                "v2t": "num"
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 300,
+        "y": 140,
+        "wires": [
+            [
+                "64afb9adb7f3040d"
+            ],
+            [
+                "3a7488769347f70f"
+            ]
+        ]
+    },
+    {
+        "id": "64afb9adb7f3040d",
+        "type": "debug",
+        "z": "c906a20a1a29a6e3",
+        "name": "in range",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 500,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "3a7488769347f70f",
+        "type": "debug",
+        "z": "c906a20a1a29a6e3",
+        "name": "out of range",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 510,
+        "y": 160,
+        "wires": []
+    }
+]

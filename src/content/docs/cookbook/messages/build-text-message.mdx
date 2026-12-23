@@ -1,0 +1,65 @@
+---
+title: "Build a text message from several properties"
+description: "You want to build a piece of text that includes the values of several message properties."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './build-text-message.flow.json';
+
+## Problem
+
+You want to build a piece of text that includes the values of several message
+properties.
+
+## Solution
+
+Use the <code class="node">Template</code> node with a mustache template that
+refers to the properties with `{{ }}` tags, and set **Output as** to
+`Plain text`.
+
+### Example
+
+<FlowExample flow={flow} />
+
+~~~text
+The kitchen temperature is 21.5°C (sensor sensor-12).
+~~~
+
+## Discussion
+
+In the example, the <code class="node">Inject</code> node sends a message with
+`msg.topic` set to `sensor-12` and `msg.payload` set to an object with `room`
+and `temperature` properties. The <code class="node">Template</code> node
+uses the template:
+
+~~~text
+The {{payload.room}} temperature is {{payload.temperature}}°C (sensor {{topic}}).
+~~~
+
+Each tag names a property of the message, without the `msg.` prefix, using
+the same dot notation as elsewhere in Node-RED. The result replaces
+`msg.payload`, or whichever property is set in the node's **Property** field.
+
+By default, mustache escapes the values it inserts so that they are safe to use
+in HTML. A value of `Tom & Jerry` becomes `Tom &amp; Jerry`, and a `/` in a
+file path becomes `&#x2F;`. When the text is not going into an HTML page, use
+triple braces, such as `{{{payload.room}}}`, to insert the
+value unchanged.
+
+The template can also read values from outside the message:
+
+ - `{{flow.name}}` and `{{global.name}}`
+   insert a value from flow or global context. If you have more than one
+   [context store](/cookbook/context/persist-context), use
+   `{{flow[store].name}}`.
+ - `{{env.NAME}}` inserts an environment variable.
+
+If a property does not exist, the tag is replaced with an empty string rather
+than causing an error.
+
+Setting **Output as** to `Parsed JSON` or `Parsed YAML` makes the node parse
+the generated text, which is a way to build an object rather than a string.
+
+For short strings, a <code class="node">Change</code> node with a JSONata
+expression such as `"Temperature: " & payload.temperature` is an alternative.
+See [Calculate a value with JSONata](/cookbook/messages/calculate-with-jsonata).

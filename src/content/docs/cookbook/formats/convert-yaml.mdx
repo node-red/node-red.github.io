@@ -1,0 +1,39 @@
+---
+title: "Convert to/from YAML"
+description: "You want to convert a message property between a YAML string and the JavaScript object it represents."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './convert-yaml.flow.json';
+
+## Problem
+
+You want to convert a message property between a YAML string and the JavaScript object
+it represents.
+
+## Solution
+
+The <code class="node">YAML</code> node can be used to convert between the two
+formats.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+In the example, the first flow injects the YAML:
+
+~~~yaml
+a: 1
+b:
+  - 1
+  - 2
+  - 3
+~~~
+
+The <code class="node">YAML</code> node then converts it to the equivalent JavaScript
+object.
+
+The second flow does the reverse, injecting the object `{ a: 1, b: [1,2,3] }`
+and converting it to YAML.

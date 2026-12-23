@@ -1,0 +1,75 @@
+---
+title: "React to a node's status, such as a lost connection"
+description: "You want to trigger a flow when a node's status changes, for example when a node loses its connection to a server."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './react-to-node-status.flow.json';
+
+## Problem
+
+You want to trigger a flow when a node's status changes, for example when a node
+loses its connection to a server.
+
+## Solution
+
+Use the <code class="node">Status</code> node to receive the status updates of other
+nodes, then route on `msg.status` with a <code class="node">Switch</code> node.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+Many nodes show a status below them in the workspace, such as an MQTT node showing
+whether it is connected to its broker. The <code class="node">Status</code> node
+sends a message each time one of those statuses changes, so a flow can react to it.
+
+In the example, the <code class="node">Function</code> node named
+`Simulated connection` stands in for a node that manages a connection. It sets its
+status to a green `connected` or a red `disconnected` depending on which
+<code class="node">Inject</code> node is clicked. The
+<code class="node">Status</code> node is set to report the status of only that
+node. Clicking `disconnect` sends this to the `all status`
+<code class="node">Debug</code> node:
+
+~~~json
+{
+    "fill": "red",
+    "shape": "ring",
+    "text": "disconnected",
+    "source": {
+        "id": "<id of the node>",
+        "type": "function",
+        "name": "Simulated connection"
+    }
+}
+~~~
+
+The message has no `msg.payload`. The status is in `msg.status`, with `fill`, `shape`
+and `text` as set by the node, and `source` identifying the node it came from.
+
+The <code class="node">Switch</code> node lets through only statuses with a
+`red` fill, and the <code class="node">Change</code> node turns them into an alert,
+`Connection lost: Simulated connection is disconnected`. In a real flow, this
+could send a notification instead.
+
+To watch a real connection, select an <code class="node">MQTT In</code> node in the
+<code class="node">Status</code> node instead. When it loses its connection to the
+broker, it reports a red `disconnected` status, followed by a yellow `connecting`
+status each time it tries to reconnect. When it reconnects, it reports a green
+`connected` status.
+
+The core nodes set their status `text` as a message catalogue key, which the editor
+translates for display. The <code class="node">Status</code> node passes on the key,
+so an MQTT node's `disconnected` status arrives as
+`node-red:common.status.disconnected`. Routing on `msg.status.fill`, as in the
+example, avoids having to match these keys, and works the same whatever language
+the editor uses.
+
+A <code class="node">Status</code> node set to **all nodes** reports status changes
+from every node on its tab, which can be many messages. Select only the nodes you
+are interested in, or use `msg.status.source.id` to tell them apart. Like the
+<code class="node">Catch</code> node, a <code class="node">Status</code> node inside a
+group can be limited to nodes **in same group**.

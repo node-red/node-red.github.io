@@ -1,0 +1,63 @@
+---
+title: "Remember a value between messages"
+description: "You want to store a value from one message so that it can be used when a later message arrives."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './remember-value.flow.json';
+
+## Problem
+
+You want to store a value from one message so that it can be used when a later
+message arrives.
+
+## Solution
+
+Use a <code class="node">Change</code> node to set a flow context property from
+the message, and another <code class="node">Change</code> node to copy the
+context property back into a later message.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+Each message in Node-RED is independent: once a message has passed through
+a flow, its values are gone. Context is where nodes keep values that need to
+outlive a single message.
+
+In the example, the **Store 21** and **Store 25** <code class="node">Inject</code>
+nodes send a number to the <code class="node">Change</code> node, which sets
+`flow.lastValue` to `msg.payload`. Each new value replaces the previous one.
+That branch does not send anything on.
+
+The **Read value** <code class="node">Inject</code> node triggers the second
+<code class="node">Change</code> node, which sets `msg.payload` to
+`flow.lastValue`. The <code class="node">Debug</code> node shows the last value
+that was stored. If you press **Read value** before storing anything, the
+property does not exist and the payload is `undefined`.
+
+Context has three scopes:
+
+ - **node** context is only visible to the node that set it. It is available in
+   the <code class="node">Function</code> node; see
+   [Calculate a running average](/cookbook/context/running-average).
+ - **flow** context is shared by all the nodes on the same tab.
+ - **global** context is shared by every node in every tab; see
+   [Share a value between tabs](/cookbook/context/share-value-between-tabs).
+
+In the <code class="node">Change</code> node, pick `flow.` or `global.` from the
+property type list. In a <code class="node">Function</code> node, use
+`flow.get("lastValue")` and `flow.set("lastValue", value)`, or the `global`
+equivalents. In a JSONata expression, use `$flowContext("lastValue")`.
+
+The **Context Data** sidebar in the editor shows the current context values.
+Select a node and click the refresh button in the **Node**, **Flow** or
+**Global** section to see them.
+
+By default, context is held in memory, so it is lost when Node-RED restarts. To
+keep values across a restart, see [Keep values across a restart](/cookbook/context/persist-context).
+
+A stored value can also control where later messages go; see
+[Route or block a message based on a context value](/cookbook/routing/route-on-context).

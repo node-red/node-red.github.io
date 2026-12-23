@@ -1,0 +1,87 @@
+[
+    {
+        "id": "c34f9cf35965725a",
+        "type": "inject",
+        "z": "fce2738933c96642",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 130,
+        "y": 80,
+        "wires": [
+            [
+                "5d44932f4f5f3433"
+            ]
+        ]
+    },
+    {
+        "id": "5d44932f4f5f3433",
+        "type": "change",
+        "z": "fce2738933c96642",
+        "name": "Read env vars",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "HOME",
+                "tot": "env"
+            },
+            {
+                "t": "set",
+                "p": "flowName",
+                "pt": "msg",
+                "to": "NR_FLOW_NAME",
+                "tot": "env"
+            },
+            {
+                "t": "set",
+                "p": "greeting",
+                "pt": "msg",
+                "to": "This is ${NR_NODE_NAME} on ${NR_FLOW_NAME}",
+                "tot": "env"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 320,
+        "y": 80,
+        "wires": [
+            [
+                "04437bdf1f82572c"
+            ]
+        ]
+    },
+    {
+        "id": "04437bdf1f82572c",
+        "type": "debug",
+        "z": "fce2738933c96642",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "x": 520,
+        "y": 80,
+        "wires": []
+    }
+]

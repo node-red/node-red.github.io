@@ -1,0 +1,66 @@
+[
+    {
+        "id": "c094f786b4e73c72",
+        "type": "inject",
+        "z": "0b0ec789fd7ab1f6",
+        "name": "Random reading",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "$round($random() * 100)",
+        "payloadType": "jsonata",
+        "x": 140,
+        "y": 80,
+        "wires": [
+            [
+                "bc01e0bb7791ca33"
+            ]
+        ]
+    },
+    {
+        "id": "bc01e0bb7791ca33",
+        "type": "function",
+        "z": "0b0ec789fd7ab1f6",
+        "name": "Average of last 5",
+        "func": "const readings = context.get('readings') || [];\nreadings.push(msg.payload);\nif (readings.length > 5) {\n    readings.shift();\n}\ncontext.set('readings', readings);\n\nconst sum = readings.reduce((a, b) => a + b, 0);\nmsg.payload = sum / readings.length;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 320,
+        "y": 80,
+        "wires": [
+            [
+                "5d1c631390638a09"
+            ]
+        ]
+    },
+    {
+        "id": "5d1c631390638a09",
+        "type": "debug",
+        "z": "0b0ec789fd7ab1f6",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 500,
+        "y": 80,
+        "wires": []
+    }
+]

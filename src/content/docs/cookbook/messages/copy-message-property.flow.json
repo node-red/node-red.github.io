@@ -1,0 +1,61 @@
+[
+    {
+        "id": "6f2a9c1e.b3d4e8",
+        "type": "inject",
+        "z": "535331d8.55c1f",
+        "name": "",
+        "topic": "Hello",
+        "payload": "",
+        "payloadType": "date",
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "x": 160,
+        "y": 280,
+        "wires": [
+            [
+                "a41c7e02.5b9f18"
+            ]
+        ]
+    },
+    {
+        "id": "a41c7e02.5b9f18",
+        "type": "change",
+        "z": "535331d8.55c1f",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "topic",
+                "tot": "msg",
+                "dc": false
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 360,
+        "y": 280,
+        "wires": [
+            [
+                "c7e05b93.1d8a26"
+            ]
+        ]
+    },
+    {
+        "id": "c7e05b93.1d8a26",
+        "type": "debug",
+        "z": "535331d8.55c1f",
+        "name": "",
+        "active": true,
+        "console": "false",
+        "complete": "false",
+        "x": 550,
+        "y": 280,
+        "wires": []
+    }
+]

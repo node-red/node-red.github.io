@@ -7,6 +7,8 @@
 // The order within each section follows the Jekyll site: the section index
 // pages and the toc-*.html includes.
 
+import cookbookData from './data/cookbook.json' with { type: 'json' };
+
 const page = (label, slug) => ({ label, slug: slug ? `docs/${slug}` : 'docs' });
 const about = (label, slug) => ({ label, slug: slug ? `about/${slug}` : 'about' });
 
@@ -142,6 +144,28 @@ const usingNodeRed = {
 	],
 };
 
+// The Cookbook, at /cookbook. Its groups and categories come from
+// src/data/cookbook.json, which also orders the Cookbook index page. Each group
+// is a section, so previous/next links stay within it. A recipe's label is its
+// title, or `sidebar: { label }` in its front matter if that is too long.
+const cookbook = {
+	label: 'Cookbook',
+	items: [
+		{ label: 'All recipes', slug: 'cookbook' },
+		...cookbookData.groups.map((group) =>
+			section(
+				group.label,
+				group.categories.map((category) => ({
+					label: category.label,
+					collapsed: true,
+					items: category.recipes.map((recipe) => ({ slug: `cookbook/${recipe}` })),
+				}))
+			)
+		),
+		{ label: 'Contributing a recipe', slug: 'cookbook/contributing' },
+	],
+};
+
 const extendingNodeRed = {
 	label: 'Extending Node-RED',
 	items: [
@@ -258,7 +282,7 @@ export const topics = [
 		id: 'docs',
 		label: 'Docs',
 		link: '/docs',
-		items: [page('Documentation', ''), usingNodeRed, extendingNodeRed],
+		items: [page('Documentation', ''), usingNodeRed, cookbook, extendingNodeRed],
 	},
 	{
 		id: 'about',
@@ -295,6 +319,6 @@ export const topics = [
 // Pages left out of the sidebars (e.g. pages hidden from the current site's
 // menus) still belong to the sidebar for their folder.
 export const topicFolders = {
-	docs: ['/docs/**'],
+	docs: ['/docs/**', '/cookbook/**'],
 	about: ['/about/**'],
 };

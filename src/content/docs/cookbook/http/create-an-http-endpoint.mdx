@@ -1,0 +1,56 @@
+---
+title: "Create an HTTP Endpoint"
+description: "You want to create an HTTP endpoint that responds to GET requests with some static content, such as an HTML page or CSS stylesheet."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './create-an-http-endpoint.flow.json';
+
+## Problem
+
+You want to create an HTTP endpoint that responds to GET requests with some static
+content, such as an HTML page or CSS stylesheet.
+
+## Solution
+
+Use the <code class="node">HTTP In</code> node to listen for requests, a
+<code class="node">Template</code> node to include the static content, and an
+<code class="node">HTTP Response</code> node to reply to the request.
+
+### Example
+
+<FlowExample flow={flow} />
+
+~~~text frame="terminal"
+[~]$ curl http://localhost:1880/hello
+<html>
+    <head></head>
+    <body>
+        <h1>Hello World!</h1>
+    </body>
+</html>
+~~~
+
+## Discussion
+
+The <code class="node">HTTP In</code> and <code class="node">HTTP Response</code>
+pair of nodes are the starting point for all HTTP endpoints you create.
+
+Any flow that starts with an <code class="node">HTTP In</code> node must have a
+path to an <code class="node">HTTP Response</code> node otherwise requests will
+eventually timeout.
+
+The <code class="node">HTTP Response</code> node uses the `payload` property of
+messages it receives as the body of the response. Other properties can be used to
+further customize the response - they are covered in other recipes.
+
+The <code class="node">Template</code> node provides a convenient way to embed
+a body of content into a flow. It may be desirable to maintain such static content
+outside of the flow.
+
+If you have turned on http authentication then you may need add your userid and password
+to the curl command. e.g.
+
+~~~text
+[~]$ curl -u userid:password  http://localhost:1880/hello 
+~~~

@@ -1,0 +1,73 @@
+[
+    {
+        "id": "e79629a78415db40",
+        "type": "inject",
+        "z": "19f2d11b63346a2c",
+        "name": "motion",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "true",
+        "payloadType": "bool",
+        "x": 120,
+        "y": 80,
+        "wires": [
+            [
+                "9fa400b5088cb307"
+            ]
+        ]
+    },
+    {
+        "id": "9fa400b5088cb307",
+        "type": "trigger",
+        "z": "19f2d11b63346a2c",
+        "name": "",
+        "op1": "on",
+        "op2": "off",
+        "op1type": "str",
+        "op2type": "str",
+        "duration": "5",
+        "extend": true,
+        "overrideDelay": false,
+        "units": "s",
+        "reset": "",
+        "bytopic": "all",
+        "topic": "topic",
+        "outputs": 1,
+        "x": 300,
+        "y": 80,
+        "wires": [
+            [
+                "b82a585c0aad9329"
+            ]
+        ]
+    },
+    {
+        "id": "b82a585c0aad9329",
+        "type": "debug",
+        "z": "19f2d11b63346a2c",
+        "name": "light",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 480,
+        "y": 80,
+        "wires": []
+    }
+]

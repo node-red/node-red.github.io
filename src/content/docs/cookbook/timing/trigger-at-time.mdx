@@ -1,0 +1,28 @@
+---
+title: "Trigger a flow at a specific time"
+description: "You want to trigger a flow at a specific time, such as at 4pm every weekday."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './trigger-at-time.flow.json';
+
+## Problem
+
+You want to trigger a flow at a specific time, such as at 4pm every weekday.
+
+## Solution
+
+Use an <code class="node">Inject</code> node configured to trigger at the desired
+time.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+The <code class="node">Inject</code> node can be configured to trigger at a specific
+time on specific days of the week.
+
+If multiple different times are required, multiple <code class="node">Inject</code>
+nodes should be used.

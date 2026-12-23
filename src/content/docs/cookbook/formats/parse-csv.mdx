@@ -1,0 +1,54 @@
+---
+title: "Parse CSV input"
+description: "You want to parse CSV data to work with the values it contains."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './parse-csv.flow.json';
+
+## Problem
+
+You want to parse CSV data to work with the values it contains.
+
+## Solution
+
+The <code class="node">CSV</code> node can be used to parse CSV and generate
+JavaScript objects from it.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+In the example, the flow injects a payload containing CSV data:
+
+```javascript
+# This is some random data
+a,b,c
+80,18,2
+52,36,10
+91,18,61
+32,47,65
+```
+
+The <code class="node">CSV</code> has been configured to ignore the first line of
+the input so it ignores the initial comment line. It then uses the next line to
+get the column names, and the remaining rows for the data.
+
+In this particular example, the node has also been configured to send a single
+message with all of the data. This results in a message with the payload:
+
+```javascript
+[
+    { a: 80, b: 18, c: 2},
+    { a: 52, b: 36, c: 10},
+    { a: 91, b: 18, c: 61},
+    { a: 32, b: 47, c: 65},
+]
+```
+
+It is also possible to configure the node to emit one message for each row of data.
+In this mode, the messages will also include the `msg.parts` property that allows
+them to be passed to a <code class="node">Join</code> node to reassemble them back
+into a single array.

@@ -1,0 +1,62 @@
+[
+    {
+        "id": "54013424eb8dfd34",
+        "type": "inject",
+        "z": "2e8c5f64c9a2580a",
+        "name": "reset",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 120,
+        "y": 80,
+        "wires": [
+            [
+                "51d12b9454c14170"
+            ]
+        ]
+    },
+    {
+        "id": "51d12b9454c14170",
+        "type": "function",
+        "z": "2e8c5f64c9a2580a",
+        "name": "count ticks",
+        "func": "const count = context.get(\"count\");\ncontext.set(\"count\", 0);\nmsg.payload = \"Count reset, was \" + count;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "context.set(\"count\", 0);\nconst timer = setInterval(function () {\n    const count = context.get(\"count\") + 1;\n    context.set(\"count\", count);\n    node.status({ text: \"count: \" + count });\n}, 5000);\ncontext.set(\"timer\", timer);",
+        "finalize": "clearInterval(context.get(\"timer\"));\nnode.status({});",
+        "libs": [],
+        "x": 320,
+        "y": 80,
+        "wires": [
+            [
+                "4a838d2b6bab240c"
+            ]
+        ]
+    },
+    {
+        "id": "4a838d2b6bab240c",
+        "type": "debug",
+        "z": "2e8c5f64c9a2580a",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 500,
+        "y": 80,
+        "wires": []
+    }
+]

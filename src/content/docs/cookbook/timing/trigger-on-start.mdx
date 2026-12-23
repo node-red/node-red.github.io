@@ -1,0 +1,35 @@
+---
+title: "Trigger a flow whenever Node-RED starts"
+description: "You want to trigger a flow whenever Node-RED starts."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './trigger-on-start.flow.json';
+
+## Problem
+
+You want to trigger a flow whenever Node-RED starts.
+
+This could be used to initialise context variables, or to send a notification
+that Node-RED has been restarted.
+
+## Solution
+
+Use an <code class="node">Inject</code> node configured to fire once on start. Double click the inject node to open it - scroll down and tick the checkbox
+
+   ✅ Inject once after [0.1] seconds, then
+
+Click Done to save the change.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+When configured to fire on start, the <code class="node">Inject</code> node will
+be automatically triggered a few hundred milliseconds after it is deployed. This
+delay is used to help ensure the rest of the flows have been created and Started
+by this point.
+
+The node will trigger whenever it is deployed.

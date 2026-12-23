@@ -1,0 +1,52 @@
+---
+title: "Connect flows across tabs"
+description: "You want to pass messages from a flow on one tab to a flow on another tab."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './link-across-tabs.flow.json';
+
+## Problem
+
+You want to pass messages from a flow on one tab to a flow on another tab.
+
+## Solution
+
+End the first flow with a <code class="node">Link Out</code> node and start the
+second with a <code class="node">Link In</code> node, then connect the two in either
+node's edit dialog.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+Importing the example creates two tabs. On the `Sensors` tab, the
+<code class="node">Inject</code> node sends a reading to the `to logging`
+<code class="node">Link Out</code> node. On the `Logging` tab, the `from sensors`
+<code class="node">Link In</code> node receives it and passes it to the
+<code class="node">Debug</code> node, which shows `21.5`. The two link nodes behave as
+if they were wired together.
+
+To make the connection, open either link node and tick the node it should connect to
+in the list, which is grouped by tab. Giving the link nodes names makes them easier to
+find in that list.
+
+The connections are virtual wires, which the editor only shows while a link node is
+selected. If the other end is on a different tab, the selected node shows a small
+label for that tab; click it to jump to the connected node.
+
+A <code class="node">Link Out</code> node can connect to several
+<code class="node">Link In</code> nodes, and sends each message to all of them. A
+<code class="node">Link In</code> node can also receive from several
+<code class="node">Link Out</code> nodes, so flows on different tabs can feed one
+shared flow.
+
+Link nodes are also useful on a single tab, to tidy up long wires. To replace an
+existing wire with a pair of link nodes, select the wire and choose **Link Nodes**
+from the **Insert** section of the right-click menu.
+
+Links cannot go into or out of a subflow. To call a flow and get a result back, use
+a <code class="node">Link Call</code> node instead, as described in
+[Reuse a flow from several places](/cookbook/flows/reuse-flow-with-link-call).

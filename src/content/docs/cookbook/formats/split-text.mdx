@@ -1,0 +1,54 @@
+---
+title: "Split text into one message per line"
+description: "You want to perform an operation on every line in a block text. For example, you want to add the line number to the beginning of each line."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './split-text.flow.json';
+
+## Problem
+
+You want to perform an operation on every line in a block text. For example,
+you want to add the line number to the beginning of each line.
+
+## Solution
+
+The <code class="node">Split</code> node can be used to split the message into
+one message per line. It can be followed by the nodes needed to operate on the
+individual lines of text, followed by a <code class="node">Join</code> node to
+recombine them back into a single block of text.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+In the example, the <code class="node">Inject</code> and <code class="node">Template</code>
+nodes are used to inject a block of text with multiple lines.
+
+~~~text
+one
+two
+three
+four
+five
+~~~
+
+The <code class="node">Split</code> node's default behaviour when passed a string
+is to split it into one message per line.
+
+The <code class="node">Change</code> node modifies each message payload using
+a JSONata expression: `(parts.index+1) & ": " & payload` - which uses `msg.parts.index`
+to get the line number and prepends it to the existing `msg.payload`.
+
+Finally the <code class="node">Join</code> node reassembles the messages into
+a single block of text:
+
+~~~text
+1: one
+2: two
+3: three
+4: four
+5: five
+~~~

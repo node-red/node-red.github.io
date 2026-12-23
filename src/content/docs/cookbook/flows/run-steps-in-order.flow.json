@@ -1,0 +1,220 @@
+[
+    {
+        "id": "24379ad4b4f9d186",
+        "type": "inject",
+        "z": "b7e6ef8566a72f1e",
+        "name": "without queue",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "[1,2,3]",
+        "payloadType": "json",
+        "x": 120,
+        "y": 80,
+        "wires": [
+            [
+                "d9fb39efbec4ed99"
+            ]
+        ]
+    },
+    {
+        "id": "d9fb39efbec4ed99",
+        "type": "split",
+        "z": "b7e6ef8566a72f1e",
+        "name": "",
+        "splt": "\\n",
+        "spltType": "str",
+        "arraySplt": 1,
+        "arraySpltType": "len",
+        "stream": false,
+        "addname": "",
+        "property": "payload",
+        "x": 290,
+        "y": 80,
+        "wires": [
+            [
+                "9070cde87e932a1f"
+            ]
+        ]
+    },
+    {
+        "id": "9070cde87e932a1f",
+        "type": "function",
+        "z": "b7e6ef8566a72f1e",
+        "name": "slow step",
+        "func": "// Takes longer for lower numbers\nconst wait = (4 - msg.payload) * 300;\nsetTimeout(() => {\n    node.send(msg);\n    node.done();\n}, wait);\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 450,
+        "y": 80,
+        "wires": [
+            [
+                "34400869fa65ff66"
+            ]
+        ]
+    },
+    {
+        "id": "34400869fa65ff66",
+        "type": "debug",
+        "z": "b7e6ef8566a72f1e",
+        "name": "unordered",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 640,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "a62b747bcaa31969",
+        "type": "inject",
+        "z": "b7e6ef8566a72f1e",
+        "name": "with queue",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "[1,2,3]",
+        "payloadType": "json",
+        "x": 120,
+        "y": 160,
+        "wires": [
+            [
+                "201558abb4b77abf"
+            ]
+        ]
+    },
+    {
+        "id": "201558abb4b77abf",
+        "type": "split",
+        "z": "b7e6ef8566a72f1e",
+        "name": "",
+        "splt": "\\n",
+        "spltType": "str",
+        "arraySplt": 1,
+        "arraySpltType": "len",
+        "stream": false,
+        "addname": "",
+        "property": "payload",
+        "x": 290,
+        "y": 160,
+        "wires": [
+            [
+                "971ffe0fa1d23e1c"
+            ]
+        ]
+    },
+    {
+        "id": "971ffe0fa1d23e1c",
+        "type": "delay",
+        "z": "b7e6ef8566a72f1e",
+        "name": "one at a time",
+        "pauseType": "rate",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "30",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 460,
+        "y": 160,
+        "wires": [
+            [
+                "3678904a44826564"
+            ]
+        ]
+    },
+    {
+        "id": "3678904a44826564",
+        "type": "function",
+        "z": "b7e6ef8566a72f1e",
+        "name": "slow step",
+        "func": "// Takes longer for lower numbers\nconst wait = (4 - msg.payload) * 300;\nsetTimeout(() => {\n    node.send(msg);\n    node.done();\n}, wait);\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 640,
+        "y": 160,
+        "wires": [
+            [
+                "148dd382073f35ff",
+                "d6cbc6cf27eab8c3"
+            ]
+        ]
+    },
+    {
+        "id": "148dd382073f35ff",
+        "type": "debug",
+        "z": "b7e6ef8566a72f1e",
+        "name": "in order",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 830,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "d6cbc6cf27eab8c3",
+        "type": "function",
+        "z": "b7e6ef8566a72f1e",
+        "name": "release next",
+        "func": "return { flush: 1 };",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 830,
+        "y": 220,
+        "wires": [
+            [
+                "971ffe0fa1d23e1c"
+            ]
+        ]
+    }
+]

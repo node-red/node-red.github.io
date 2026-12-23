@@ -1,0 +1,25 @@
+---
+title: "Publish messages to a topic"
+description: "You want to publish a message to an MQTT topic on a broker."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './publish-to-topic.flow.json';
+
+## Problem
+
+You want to publish a message to an MQTT topic on a broker.
+
+## Solution
+
+Use the <code class="node">MQTT Output</code> node to publish messages to a topic.
+
+### Example
+
+![The MQTT broker configuration dialog](/cookbook/mqtt/publish-to-topic-config.png)
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+The <code class="node">MQTT Output</code> node with an associated <code class="node">MQTT Config</code> node connected to an MQTT broker can be used to publish messages to a pre-configured topic.

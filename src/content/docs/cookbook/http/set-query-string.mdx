@@ -1,0 +1,47 @@
+---
+title: "Set the query string parameters in a URL"
+description: "You want to set the query string parameters of a URL for an HTTP request."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './set-query-string.flow.json';
+
+## Problem
+
+You want to set the query string parameters of a URL for an HTTP request.
+
+## Solution
+
+Use the <code class="node">HTTP Request</code> node's support for [mustache](http://mustache.github.io/mustache.5.html) to substitute query parameter strings in URLs directly.
+
+### Example
+
+<FlowExample flow={flow} />
+
+The <code class="node">Inject</code> node generates the value to be sent in the query string.  The <code class="node">Change</code> node moves this to `msg.userId`, which is substituted in the mustache template in the <code class="node">HTTP Request</code> node URL property configured as shown:
+
+~~~text
+https://jsonplaceholder.typicode.com/todos?userId={{{userId}}}&completed=true
+~~~
+
+This requests the completed to-do items of user `1` from [JSONPlaceholder](https://jsonplaceholder.typicode.com/),
+a free online service that returns fake data for testing. The returned JSON content starts:
+
+~~~text
+[
+  {
+    "userId": 1,
+    "id": 4,
+    "title": "et porro tempora",
+    "completed": true
+  },
+  …
+~~~
+
+## Discussion
+
+By default, mustache will escape any HTML entities in the values it substitutes. To ensure HTML escaping is not used in your URL use `{{{triple}}}` braces.
+
+Mustache does not URL-encode the values it substitutes. If a value may contain characters such as
+`&`, `=` or `#`, which would change the meaning of the URL, encode it first. For example, use a
+<code class="node">Function</code> node with `msg.userId = encodeURIComponent(msg.payload)`.

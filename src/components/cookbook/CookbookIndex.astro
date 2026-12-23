@@ -1,0 +1,78 @@
+---
+/**
+ * The Cookbook's list of recipes, grouped as in src/data/cookbook.json (which
+ * also builds the Cookbook part of the docs sidebar). Titles come from the
+ * recipe pages.
+ *
+ * The heading ids match the anchors of the old cookbook.nodered.org home page
+ * (#messages, #http-endpoints, ...): its redirect pages pass the anchor on.
+ *
+ * The build fails if the data file lists a recipe that doesn't exist, or a
+ * recipe page isn't listed, so the two can't drift apart.
+ */
+import { getCollection } from 'astro:content';
+import data from '../../data/cookbook.json';
+
+const pages = await getCollection('docs', (entry) => entry.id.startsWith('cookbook/'));
+const byId = new Map(pages.map((entry) => [entry.id, entry]));
+
+// Pages that are part of the Cookbook but not recipes
+const notRecipes = new Set(['cookbook', 'cookbook/index', 'cookbook/contributing']);
+
+const listed = new Set<string>();
+for (const group of data.groups) {
+	for (const category of group.categories) {
+		for (const recipe of category.recipes) {
+			if (!byId.has(`cookbook/${recipe}`)) {
+				throw new Error(`src/data/cookbook.json lists "${recipe}", but there is no src/content/docs/cookbook/${recipe}.mdx`);
+			}
+			listed.add(`cookbook/${recipe}`);
+		}
+	}
+}
+const unlisted = pages.map((p) => p.id).filter((id) => !listed.has(id) && !notRecipes.has(id));
+if (unlisted.length) {
+	throw new Error(`Cookbook pages missing from src/data/cookbook.json: ${unlisted.join(', ')}`);
+}
+
+const anchor = (label: string) => label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+---
+
+{
+	data.groups.map((group) => (
+		<section class="nr-cookbook-group">
+			<h2 id={anchor(group.label)}>{group.label}</h2>
+			<div class="nr-cookbook-categories">
+				{group.categories.map((category) => (
+					<div class="nr-cookbook-category">
+						<h3 id={anchor(category.label)}>{category.label}</h3>
+						<ul>
+							{category.recipes.map((recipe) => (
+								<li>
+									<a href={`/cookbook/${recipe}`}>{byId.get(`cookbook/${recipe}`)!.data.title}</a>
+								</li>
+							))}
+						</ul>
+					</div>
+				))}
+			</div>
+		</section>
+	))
+}
+
+<style>
+	.nr-cookbook-categories {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+		gap: 0 2rem;
+	}
+	.nr-cookbook-category h3 {
+		margin-top: 1.25rem;
+	}
+	.nr-cookbook-category ul {
+		padding-inline-start: 1.1rem;
+	}
+	.nr-cookbook-category li + li {
+		margin-top: 0.25rem;
+	}
+</style>

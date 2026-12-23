@@ -1,0 +1,70 @@
+---
+title: "Limit the number of retries"
+description: "You want to retry a failed action a limited number of times, then give up and handle the failure."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './limit-retries.flow.json';
+
+## Problem
+
+You want to retry a failed action a limited number of times, then give up and
+handle the failure.
+
+## Solution
+
+Use a <code class="node">Catch</code> node to receive the error, a
+<code class="node">Change</code> node to count the attempts on the message, and a
+<code class="node">Switch</code> node to send the message back for another try
+while the count is under the limit, or to a separate failure path once it is reached.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+This extends [Automatically retry an action after an error](/cookbook/errors/retry-on-error),
+which retries forever.
+
+In the example, the <code class="node">Function</code> node named `Unreliable action`
+stands in for something that can fail, such as a request to a remote service. A
+message with a payload of `flaky` fails half of the time; a payload of `broken`
+always fails.
+
+The <code class="node">Catch</code> node is scoped to the
+<code class="node">Function</code> node and receives the failed message. The
+<code class="node">Change</code> node increments `msg.retries` with the JSONata
+expression:
+
+~~~
+$exists(retries) ? retries + 1 : 1
+~~~
+
+The <code class="node">Switch</code> node checks `msg.retries`. If it is less than
+or equal to 3, the message goes through a one second <code class="node">Delay</code>
+and back into the <code class="node">Function</code> node. Otherwise it goes to the
+`gave up` <code class="node">Debug</code> node. The `broken` message is tried four
+times in total (the first attempt and three retries) and arrives there with
+`msg.retries` set to `4`. The `flaky` message usually reaches the `success`
+<code class="node">Debug</code> node, either first time or after one or two retries.
+
+The counter is stored on the message, not in context, so each message has its own
+count. Several messages can be retrying at the same time without affecting each
+other, and every new message starts again from zero.
+
+A message that succeeds after a retry still carries `msg.retries` and the
+`msg.error` property added by the <code class="node">Catch</code> node. If those
+could confuse the rest of the flow, delete them with a
+<code class="node">Change</code> node on the success path.
+
+The runtime also has its own protection against error loops: if the same node
+reports an error for the same message ten times in a row, it logs a warning and
+stops passing the error to <code class="node">Catch</code> nodes. Do not rely on
+that as a retry limit; it is there to stop runaway flows.
+
+To wait longer between each attempt, set the delay with `msg.delay` and select the
+<code class="node">Delay</code> node's **Override delay with msg.delay** option.
+For example, setting `msg.delay` to `retries * 1000` in the
+<code class="node">Change</code> node gives a back-off of one second, then two,
+then three.

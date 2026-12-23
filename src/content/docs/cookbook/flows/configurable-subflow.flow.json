@@ -1,0 +1,209 @@
+[
+    {
+        "id": "900967fcf10540c6",
+        "type": "subflow",
+        "name": "High alert",
+        "info": "Passes on messages whose payload is above THRESHOLD, with msg.topic set to LABEL.",
+        "category": "",
+        "in": [
+            {
+                "x": 80,
+                "y": 80,
+                "wires": [
+                    {
+                        "id": "3a7c8a66ac56edfb"
+                    }
+                ]
+            }
+        ],
+        "out": [
+            {
+                "x": 600,
+                "y": 80,
+                "wires": [
+                    {
+                        "id": "3db1bb4bc0abc40a",
+                        "port": 0
+                    }
+                ]
+            }
+        ],
+        "env": [
+            {
+                "name": "THRESHOLD",
+                "type": "num",
+                "value": "50",
+                "ui": {
+                    "label": {
+                        "en-US": "Threshold"
+                    },
+                    "type": "input",
+                    "opts": {
+                        "types": [
+                            "num"
+                        ]
+                    }
+                }
+            },
+            {
+                "name": "LABEL",
+                "type": "str",
+                "value": "alert",
+                "ui": {
+                    "label": {
+                        "en-US": "Label"
+                    },
+                    "type": "input",
+                    "opts": {
+                        "types": [
+                            "str"
+                        ]
+                    }
+                }
+            }
+        ],
+        "meta": {},
+        "color": "#DDAA99"
+    },
+    {
+        "id": "3a7c8a66ac56edfb",
+        "type": "switch",
+        "z": "900967fcf10540c6",
+        "name": "above threshold?",
+        "property": "payload",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "gt",
+                "v": "THRESHOLD",
+                "vt": "env"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 260,
+        "y": 80,
+        "wires": [
+            [
+                "3db1bb4bc0abc40a"
+            ]
+        ]
+    },
+    {
+        "id": "3db1bb4bc0abc40a",
+        "type": "change",
+        "z": "900967fcf10540c6",
+        "name": "set topic",
+        "rules": [
+            {
+                "t": "set",
+                "p": "topic",
+                "pt": "msg",
+                "to": "${LABEL}",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 440,
+        "y": 80,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "4878a8de54336a40",
+        "type": "inject",
+        "z": "3b38dc97435c5c9c",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "45",
+        "payloadType": "num",
+        "x": 120,
+        "y": 110,
+        "wires": [
+            [
+                "b4730534f568a41c",
+                "22e023351d27c1af"
+            ]
+        ]
+    },
+    {
+        "id": "b4730534f568a41c",
+        "type": "subflow:900967fcf10540c6",
+        "z": "3b38dc97435c5c9c",
+        "name": "Temperature",
+        "env": [
+            {
+                "name": "THRESHOLD",
+                "value": "30",
+                "type": "num"
+            },
+            {
+                "name": "LABEL",
+                "value": "temperature high",
+                "type": "str"
+            }
+        ],
+        "x": 310,
+        "y": 80,
+        "wires": [
+            [
+                "30d16af21d9d94e5"
+            ]
+        ]
+    },
+    {
+        "id": "22e023351d27c1af",
+        "type": "subflow:900967fcf10540c6",
+        "z": "3b38dc97435c5c9c",
+        "name": "Humidity",
+        "env": [
+            {
+                "name": "THRESHOLD",
+                "value": "80",
+                "type": "num"
+            },
+            {
+                "name": "LABEL",
+                "value": "humidity high",
+                "type": "str"
+            }
+        ],
+        "x": 310,
+        "y": 140,
+        "wires": [
+            [
+                "30d16af21d9d94e5"
+            ]
+        ]
+    },
+    {
+        "id": "30d16af21d9d94e5",
+        "type": "debug",
+        "z": "3b38dc97435c5c9c",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "x": 500,
+        "y": 110,
+        "wires": []
+    }
+]

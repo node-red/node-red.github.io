@@ -1,0 +1,173 @@
+[
+    {
+        "id": "ecdaf5a2c04474b2",
+        "type": "inject",
+        "z": "236b2af6991d23eb",
+        "name": "Alice",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "Alice",
+        "payloadType": "str",
+        "x": 120,
+        "y": 80,
+        "wires": [
+            [
+                "7aa17d8265722381"
+            ]
+        ]
+    },
+    {
+        "id": "7aa17d8265722381",
+        "type": "link call",
+        "z": "236b2af6991d23eb",
+        "name": "",
+        "links": [
+            "7dd26fb53b837a75"
+        ],
+        "linkType": "static",
+        "timeout": "30",
+        "x": 310,
+        "y": 80,
+        "wires": [
+            [
+                "9bfc00c10e8d57d4"
+            ]
+        ]
+    },
+    {
+        "id": "9bfc00c10e8d57d4",
+        "type": "debug",
+        "z": "236b2af6991d23eb",
+        "name": "caller 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 490,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "4c81f9e536f135e2",
+        "type": "inject",
+        "z": "236b2af6991d23eb",
+        "name": "Bob",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "target",
+                "v": "greet",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "Bob",
+        "payloadType": "str",
+        "x": 120,
+        "y": 140,
+        "wires": [
+            [
+                "9722a8c51016697e"
+            ]
+        ]
+    },
+    {
+        "id": "9722a8c51016697e",
+        "type": "link call",
+        "z": "236b2af6991d23eb",
+        "name": "",
+        "links": [],
+        "linkType": "dynamic",
+        "timeout": "30",
+        "x": 310,
+        "y": 140,
+        "wires": [
+            [
+                "0ed60941911307d9"
+            ]
+        ]
+    },
+    {
+        "id": "0ed60941911307d9",
+        "type": "debug",
+        "z": "236b2af6991d23eb",
+        "name": "caller 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 490,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "7dd26fb53b837a75",
+        "type": "link in",
+        "z": "236b2af6991d23eb",
+        "name": "greet",
+        "links": [],
+        "x": 155,
+        "y": 200,
+        "wires": [
+            [
+                "709936c80fb517e4"
+            ]
+        ]
+    },
+    {
+        "id": "709936c80fb517e4",
+        "type": "change",
+        "z": "236b2af6991d23eb",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "\"Hello, \" & payload",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 320,
+        "y": 200,
+        "wires": [
+            [
+                "efc89ca47fd666ae"
+            ]
+        ]
+    },
+    {
+        "id": "efc89ca47fd666ae",
+        "type": "link out",
+        "z": "236b2af6991d23eb",
+        "name": "",
+        "mode": "return",
+        "links": [],
+        "x": 495,
+        "y": 200,
+        "wires": []
+    }
+]

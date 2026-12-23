@@ -1,0 +1,63 @@
+---
+title: "Check a value is within a range"
+description: "You want to check whether a value is between a lower and an upper limit, and handle values outside that range differently."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './check-value-in-range.flow.json';
+
+## Problem
+
+You want to check whether a value is between a lower and an upper limit, and
+handle values outside that range differently.
+
+## Solution
+
+Use the <code class="node">Switch</code> node with an `is between` rule, followed
+by an `otherwise` rule to catch everything else.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+The <code class="node">Switch</code> node in the example checks `msg.payload`
+against two rules:
+
+1. `is between` `10` and `20`
+2. `otherwise`
+
+Each rule has its own output. Messages that match the first rule go to the
+**in range** <code class="node">Debug</code> node, and all other messages go to
+the **out of range** <code class="node">Debug</code> node. Pressing the three
+<code class="node">Inject</code> nodes sends `5` and `25` to **out of range**,
+and `20` to **in range**.
+
+The `is between` rule includes both limits, so `10` and `20` are both in range.
+The limits can be given in either order: `between 20 and 10` matches the same
+values as `between 10 and 20`. If you need to exclude the limits, use a
+`JSONata exp` rule instead, such as `payload > 10 and payload < 20`. Unlike
+`is between`, that expression raises an error if `msg.payload` is a string, so
+only use it when the value is known to be a number.
+
+The limits default to the number type. That matters when the value being
+checked is a string, which is common for data from MQTT, serial ports or HTTP
+requests:
+
+- With number limits, a numeric string is compared as a number, so `"15"` is
+  in range.
+- If the limits are set to the string type and the value is also a string, the
+  comparison is done character by character, as it would be for sorting words.
+  `"100"` is then treated as being between `"10"` and `"20"`.
+- A string that is not a number, such as `"abc"`, never matches.
+
+Keep the limits as numbers, and if you need to be sure of the value's type,
+[convert it to a number](/cookbook/messages/convert-string-to-number) first.
+
+The limits can also come from another message property, from flow or global
+context, or from an environment variable, so the range can be changed without
+editing the node.
+
+For other ways to route on a value, see
+[Route a message based on one of its properties](/cookbook/routing/route-on-property).

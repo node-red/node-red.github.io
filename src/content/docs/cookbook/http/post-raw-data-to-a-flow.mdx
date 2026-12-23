@@ -1,0 +1,39 @@
+---
+title: "Post raw data to a flow"
+description: "You want to post raw text data in to a flow."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './post-raw-data-to-a-flow.flow.json';
+
+## Problem
+
+You want to post raw text data in to a flow.
+
+## Solution
+
+Use the <code class="node">HTTP In</code> node to listen for POST requests that
+have their `Content-Type` set to `text/plain` and access the posted data as `msg.payload`.
+
+### Example
+
+<FlowExample flow={flow} />
+
+~~~text frame="terminal"
+[~]$ curl -X POST -d 'Nick' -H "Content-type: text/plain" http://localhost:1880/hello-raw
+<html>
+    <head></head>
+    <body>
+        <h1>Hello Nick!</h1>
+    </body>
+</html>
+~~~
+
+## Discussion
+
+When the <code class="node">HTTP In</code> node receives a request with the `Content-Type`
+header set to `text/plain` it makes the body available as `msg.payload`:
+
+~~~javascript
+var name = msg.payload;
+~~~

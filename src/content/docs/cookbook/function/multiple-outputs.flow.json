@@ -1,0 +1,105 @@
+[
+    {
+        "id": "a2ebd648c19c3e0d",
+        "type": "inject",
+        "z": "e3b127ab3b66ee8c",
+        "name": "5",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "5",
+        "payloadType": "num",
+        "x": 120,
+        "y": 80,
+        "wires": [
+            [
+                "ad401579e13e4202"
+            ]
+        ]
+    },
+    {
+        "id": "2ddad56e860323bf",
+        "type": "inject",
+        "z": "e3b127ab3b66ee8c",
+        "name": "-3",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "-3",
+        "payloadType": "num",
+        "x": 120,
+        "y": 140,
+        "wires": [
+            [
+                "ad401579e13e4202"
+            ]
+        ]
+    },
+    {
+        "id": "ad401579e13e4202",
+        "type": "function",
+        "z": "e3b127ab3b66ee8c",
+        "name": "positive or negative",
+        "func": "if (msg.payload >= 0) {\n    return [msg, null];\n} else {\n    return [null, msg];\n}",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 300,
+        "y": 110,
+        "wires": [
+            [
+                "b4a2c9fbe431b480"
+            ],
+            [
+                "07040945be20426a"
+            ]
+        ]
+    },
+    {
+        "id": "b4a2c9fbe431b480",
+        "type": "debug",
+        "z": "e3b127ab3b66ee8c",
+        "name": "positive",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 490,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "07040945be20426a",
+        "type": "debug",
+        "z": "e3b127ab3b66ee8c",
+        "name": "negative",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 490,
+        "y": 140,
+        "wires": []
+    }
+]

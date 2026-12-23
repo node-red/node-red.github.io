@@ -1,0 +1,60 @@
+---
+title: "Convert to/from XML"
+description: "You want to convert a message property between an XML string and the JavaScript object it represents."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './convert-xml.flow.json';
+
+## Problem
+
+You want to convert a message property between an XML string and the JavaScript object
+it represents.
+
+## Solution
+
+The <code class="node">XML</code> node can be used to convert between the two
+formats.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+In the example, the first flow injects the XML:
+
+~~~xml
+<note priority="high">
+  <to>Nick</to>
+  <from>Dave</from>
+  <heading>Reminder</heading>
+  <body>Update the website</body>
+</note>
+~~~
+
+The <code class="node">XML</code> node then converts it to the equivalent JavaScript
+object:
+
+~~~json
+{
+    "note": {
+        "$": {
+            "priority":"high"
+        },
+        "to": ["Nick"],
+        "from": ["Dave"],
+        "heading": ["Reminder"],
+        "body": ["Update the website"]
+    }
+}
+~~~
+
+Note how the attributes of the `<note>` tag have been added under the `$` property
+of the `note` object.
+
+The second flow does the reverse, injecting that object and converting it to XML.
+
+When a particular XML output format is required, it can be easier to start by
+injecting that into the <code class="node">XML</code> node to see the necessary
+JavaScript object required to generate it when fed back the other way.

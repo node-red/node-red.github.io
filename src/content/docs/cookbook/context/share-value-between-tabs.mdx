@@ -1,0 +1,60 @@
+---
+title: "Share a value between tabs"
+description: "You want a value stored by a flow on one tab to be available to flows on other tabs."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './share-value-between-tabs.flow.json';
+
+## Problem
+
+You want a value stored by a flow on one tab to be available to flows on other
+tabs.
+
+## Solution
+
+Use a <code class="node">Change</code> node to store the value in global
+context, and a <code class="node">Change</code> node on the other tab to read it
+back from global context.
+
+### Example
+
+This example creates two tabs, **Sensors** and **Display**, when imported.
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+Flow context is separate for each tab: a value stored as `flow.temperature` on
+one tab cannot be seen by nodes on another tab, which each have their own
+`flow.temperature`. Global context is shared by every node in every tab.
+
+On the **Sensors** tab, the **Temperature 19.5** <code class="node">Inject</code>
+node sends a number to a <code class="node">Change</code> node that sets
+`global.temperature` to `msg.payload`.
+
+On the **Display** tab, the **Read** <code class="node">Inject</code> node
+triggers a <code class="node">Change</code> node that sets `msg.payload` to
+`global.temperature`, and the <code class="node">Debug</code> node shows `19.5`.
+If **Read** is pressed before the value has been stored, it shows `undefined`.
+Global values are not removed when the nodes or tab that set them are deleted;
+they stay until they are deleted or Node-RED restarts.
+
+Because every node can read and write global context, two unrelated flows that
+use the same name, for example `global.count` or `global.status`, will
+overwrite each other's values. Use descriptive names, or group related values
+into one object such as `global.livingRoom.temperature`. Where a value is only
+needed on one tab, prefer flow context.
+
+In a <code class="node">Function</code> node, use `global.get("temperature")`
+and `global.set("temperature", value)`. In a JSONata expression, use
+`$globalContext("temperature")`. The **Global** section of the
+**Context Data** sidebar shows the current values.
+
+Global context is held in memory by default and is lost when Node-RED restarts;
+see [Keep values across a restart](/cookbook/context/persist-context). For more about
+context scopes, see [Remember a value between messages](/cookbook/context/remember-value).
+
+To send messages from one tab to another, rather than share a stored value,
+use <code class="node">Link Out</code> and <code class="node">Link In</code> nodes;
+see [linking flows across tabs](/cookbook/flows/link-across-tabs).

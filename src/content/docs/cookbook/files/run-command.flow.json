@@ -1,0 +1,137 @@
+[
+    {
+        "id": "907bf2e569b53c3f",
+        "type": "inject",
+        "z": "79d310930dbbfca1",
+        "name": "/etc/hosts",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "/etc/hosts",
+        "payloadType": "str",
+        "x": 140,
+        "y": 80,
+        "wires": [
+            [
+                "f940650b2c663548"
+            ]
+        ]
+    },
+    {
+        "id": "d3367c7e56698a9f",
+        "type": "inject",
+        "z": "79d310930dbbfca1",
+        "name": "missing file",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "/no/such/file",
+        "payloadType": "str",
+        "x": 140,
+        "y": 140,
+        "wires": [
+            [
+                "f940650b2c663548"
+            ]
+        ]
+    },
+    {
+        "id": "f940650b2c663548",
+        "type": "exec",
+        "z": "79d310930dbbfca1",
+        "command": "ls -l",
+        "addpay": "payload",
+        "append": "",
+        "useSpawn": "false",
+        "timer": "",
+        "winHide": false,
+        "oldrc": false,
+        "name": "",
+        "x": 320,
+        "y": 110,
+        "wires": [
+            [
+                "3c3ee8bef1cfc542"
+            ],
+            [
+                "ca990bd49a2f88fe"
+            ],
+            [
+                "94cfe5c3c74b5ca5"
+            ]
+        ]
+    },
+    {
+        "id": "3c3ee8bef1cfc542",
+        "type": "debug",
+        "z": "79d310930dbbfca1",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 500,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "ca990bd49a2f88fe",
+        "type": "debug",
+        "z": "79d310930dbbfca1",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 500,
+        "y": 110,
+        "wires": []
+    },
+    {
+        "id": "94cfe5c3c74b5ca5",
+        "type": "debug",
+        "z": "79d310930dbbfca1",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 500,
+        "y": 160,
+        "wires": []
+    }
+]

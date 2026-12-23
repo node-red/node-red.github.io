@@ -1,0 +1,68 @@
+---
+title: "Ignore small changes in a reading"
+description: "You want to pass on a numeric reading only when it has changed by more than a set amount. For example, a temperature sensor reports every few seconds and you only care about changes of more than half a degree."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './ignore-small-changes.flow.json';
+
+## Problem
+
+You want to pass on a numeric reading only when it has changed by more than a
+set amount. For example, a temperature sensor reports every few seconds and you
+only care about changes of more than half a degree.
+
+## Solution
+
+Use the <code class="node">Filter</code> node in one of its deadband modes, such
+as **block unless value change is greater than**, with the size of change you
+care about.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+In the example, the <code class="node">Inject</code> node sends an array of
+readings, `[20, 20.2, 20.4, 20.6, 21.5, 21.6, 20.9]`, which the
+<code class="node">Split</code> node turns into a message for each reading.
+They are passed to two <code class="node">Filter</code> nodes, both set to
+**block unless value change is greater than** `0.5`. The only difference
+between them is what each new value is compared to.
+
+The **vs last output** node is set to **compared to last valid output value**.
+A value is passed on only if it differs by more than `0.5` from the last value
+the node passed on. It outputs `20`, `20.6`, `21.5` and `20.9`. The slow rise
+from `20` to `20.6` is reported once it has added up to more than `0.5`.
+
+The **vs last input** node is set to **compared to last input value**.
+Each value is compared to the one that arrived just before it, whether or not
+that one was passed on. It outputs `20`, `21.5` and `20.9`. The rise to `20.6`
+is never reported, because no single step in it was bigger than `0.5`. This
+setting only reacts to sudden jumps, and lets a reading drift slowly without
+being reported.
+
+For most sensor readings, **compared to last valid output value** is the one
+you want.
+
+The first value received is always passed on, as there is nothing to compare it
+to yet.
+
+The change can be given as a percentage instead, for example `5%`. The node then
+passes a value on only if it differs by more than 5% of the value it is being
+compared to. The **block unless value change is greater or equal to** mode
+also passes on a change that is exactly the given amount.
+
+The value must be a number, or a string that starts with one. Anything else is
+blocked and the node logs a warning. To check a property other than
+`msg.payload`, change the node's **Property** field.
+
+The node keeps a separate last value for each `msg.topic`, so one
+<code class="node">Filter</code> node can handle readings from several sensors
+as long as each has its own topic. Sending the node a message with `msg.reset`
+set clears the stored value for that message's topic, or all stored values if
+the message has no topic.
+
+To pass on any change at all, however small, see
+[Drop messages that have not changed value](/cookbook/routing/report-by-exception).

@@ -1,0 +1,70 @@
+---
+title: "Process messages in batches"
+description: "You want to group a stream of messages into batches of a fixed size, and handle each batch as a single message. For example, you want to write readings to a database ten at a time rather than one by one."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './process-in-batches.flow.json';
+
+## Problem
+
+You want to group a stream of messages into batches of a fixed size, and handle
+each batch as a single message. For example, you want to write readings to a
+database ten at a time rather than one by one.
+
+## Solution
+
+Use the <code class="node">Batch</code> node in **Group by number of messages**
+mode, followed by a <code class="node">Join</code> node in automatic mode to turn
+each batch into a single message containing an array.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+In the example, the **send 1 to 10** <code class="node">Function</code> node
+sends ten separate messages with payloads `1` to `10`. The
+<code class="node">Batch</code> node is set to a **Number of messages** of `4`.
+It holds on to messages until it has 4, then sends them on as a message
+sequence: it adds a `msg.parts` property to each one recording its position in
+the batch. The <code class="node">Join</code> node uses `msg.parts` to combine
+each sequence into an array. The <code class="node">Debug</code> node shows:
+
+~~~text
+[1,2,3,4]
+[5,6,7,8]
+~~~
+
+Messages `9` and `10` are not sent yet. The <code class="node">Batch</code> node
+keeps them until two more messages arrive to complete the batch. Press the
+<code class="node">Inject</code> node again and the next batch is
+`[9,10,1,2]`. If you need a part-filled batch to be sent after a while, use the
+time interval mode described below instead. Sending the node a message with
+`msg.reset` set throws away the messages it is holding.
+
+The **Overlap** option repeats the last messages of one batch at the start of
+the next. With an overlap of `1`, the example gives `[1,2,3,4]`, `[4,5,6,7]`
+and `[7,8,9,10]`. This is useful for calculations that look at a sliding window
+of recent values.
+
+The <code class="node">Batch</code> node has two other modes:
+
+- **Group by time interval** sends whatever messages have arrived in each
+  interval as a batch, however many there are. It can optionally send an empty
+  message when nothing has arrived, so that the flow still sees each interval.
+- **Concatenate sequences** combines existing message sequences, for example
+  from two <code class="node">Split</code> nodes, into one longer sequence. The
+  sequences are identified by their `msg.topic`, and the node is configured with
+  the order to put them in.
+
+If the messages being batched are already part of a sequence, such as the
+output of a <code class="node">Split</code> node, select
+**Allow msg.parts to also complete batch operation** to have the end of that
+sequence also end the current batch, so the last few messages are not left
+waiting.
+
+Instead of the <code class="node">Join</code> node, the batch can be handled one
+message at a time by any node that works with message sequences, such as
+[combining a sequence into a total](/cookbook/sequences/sum-a-sequence).

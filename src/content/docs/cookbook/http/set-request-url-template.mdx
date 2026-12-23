@@ -1,0 +1,40 @@
+---
+title: "Set the URL of a request using a template"
+description: "You want to dynamically set the URL of an HTTP request where only parts of the url change between requests."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './set-request-url-template.flow.json';
+
+## Problem
+
+You want to dynamically set the URL of an HTTP request where only parts of the url change between requests.
+
+## Solution
+
+Configure the <code class="node">HTTP Request</code> node to generate a URL dynamically using a [mustache](http://mustache.github.io/mustache.5.html) URL template.
+
+### Example
+
+<FlowExample flow={flow} />
+
+In this flow, the <code class="node">Inject</code> node sends an id for a post we would like to request from an API.  The <code class="node">Change</code> node changes this to `msg.post`.  The <code class="node">HTTP Request</code> node generates a URL by substituting `msg.post` of the URL property configured as shown:
+
+~~~text
+https://jsonplaceholder.typicode.com/posts/{{post}}
+~~~
+
+The JSON output from this API in the debug panel will look as follows:
+
+~~~text
+{
+  "userId": 1,
+  "id": 2,
+  "title": "qui est esse",
+  "body": "est rerum tempore vitae\nsequi sint nihil reprehenderit dolor beatae ea dolores neque\nfugiat blanditiis voluptate porro vel nihil molestiae ut reiciendis\nqui aperiam non debitis possimus qui neque nisi nulla"
+}
+~~~
+
+## Discussion
+
+By default, mustache will escape any HTML entities in the values it substitutes. To ensure HTML escaping is not used in your URL use `{{{triple}}}` braces.

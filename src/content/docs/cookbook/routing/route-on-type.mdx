@@ -1,0 +1,67 @@
+---
+title: "Route by data type, or handle missing values"
+description: "You want to route a message depending on whether a property is missing, or on the type of value it holds."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './route-on-type.flow.json';
+
+## Problem
+
+You want to route a message depending on whether a property is missing, or on
+the type of value it holds.
+
+## Solution
+
+Use the <code class="node">Switch</code> node with `is of type` and `is null`
+rules, and an `otherwise` rule to catch anything unexpected.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+In the example, the <code class="node">Switch</code> node checks
+`msg.payload.temperature` with three rules, and is set to stop after the first
+match:
+
+1. `is of type` `number`
+2. `is null`
+3. `otherwise`
+
+The **number** <code class="node">Inject</code> node sends
+`{"temperature":21.5}`, which goes to the first output. The **missing** node
+sends `{"humidity":40}`, which has no `temperature` property, so it goes to the
+second output. The **other** node sends `{"temperature":"n/a"}`, which is a
+string, so it goes to the third.
+
+The type and value rules each match a specific set of values:
+
+- `is null` matches a property that is `null` or that does not exist. Use it
+  to catch missing values. It also matches if `msg.payload` is not an object at
+  all, as there is then no `temperature` property to read.
+- `is not null` matches any value that exists and is not `null`, including
+  `0`, `false` and an empty string.
+- `is of type` `null` only matches `null`, and `is of type` `undefined` only
+  matches a missing property, if you need to tell the two apart.
+- `is of type` `number` does not match `NaN`, or a number held in a string
+  such as `"21.5"`.
+- `is of type` `string`, `boolean`, `array`, `buffer` and `object` match those
+  types. `object` does not match arrays, buffers or `null`.
+- `is of type` `JSON string` matches a string that holds valid JSON, such as
+  `'{"a":1}'`. It also matches numbers, booleans and `null`, so check for
+  those first.
+- `is empty` matches an empty string, array or buffer, or an object with no
+  properties. It does not match a missing property, `null` or a boolean, so
+  check for those separately with `is null`.
+- `is true` and `is false` only match the boolean values `true` and `false`,
+  not strings such as `"true"` or numbers such as `1`.
+
+As the node stops after the first match, put the most specific rules first.
+The `otherwise` rule then catches any message no earlier rule matched, which
+is a good place to log or report bad data rather than letting it pass through
+unnoticed.
+
+To route on the value itself rather than its type, see
+[Route a message based on one of its properties](/cookbook/routing/route-on-property).

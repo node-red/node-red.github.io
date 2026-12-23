@@ -1,0 +1,25 @@
+---
+title: "Receive a parsed JSON message"
+description: "You want to receive a parsed JSON message from an MQTT broker."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './receive-json.flow.json';
+
+## Problem
+
+You want to receive a parsed JSON message from an MQTT broker.
+
+## Solution
+
+Use the <code class="node">MQTT Input</code> node and a <code class="node">JSON node</code> to receive a parsed JSON message.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+The payload of an <code class="node">MQTT Input</code> node is a string unless it was detected as a binary buffer.  To parse the JSON string and convert it to a JavaScript Object, use the <code class="node">JSON</code> node.
+
+Newer versions of the MQTT node (Node-RED version 0.19+) now have a select option to choose the required output format so the JSON node may no longer be required.

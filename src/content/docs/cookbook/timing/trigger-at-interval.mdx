@@ -1,0 +1,29 @@
+---
+title: "Trigger a flow at regular intervals"
+description: "You want to trigger a flow at regular intervals. For example, to periodically call an api to retrieve its current state."
+---
+
+import FlowExample from '../../../../components/cookbook/FlowExample.astro';
+import flow from './trigger-at-interval.flow.json';
+
+## Problem
+
+You want to trigger a flow at regular intervals. For example, to periodically
+call an api to retrieve its current state.
+
+## Solution
+
+Use an <code class="node">Inject</code> node configured to repeat at the desired
+interval.
+
+To stop - you must re-configure the node and set Repeat to none. Click done to save the change and deploy.
+
+### Example
+
+<FlowExample flow={flow} />
+
+## Discussion
+
+The <code class="node">Inject</code> node can be configured to repeat at a fixed
+interval. If desired, it can also be constrained to do so between certain times on
+certain days.
