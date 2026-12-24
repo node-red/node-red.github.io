@@ -45,6 +45,7 @@ const usingNodeRed = {
 					page('Amazon Web Services', 'getting-started/aws'),
 					page('Microsoft Azure', 'getting-started/azure'),
 					page('IBM Cloud', 'getting-started/ibmcloud'),
+					page('Weeny Cloud', 'getting-started/weeny-cloud'),
 				],
 			},
 		]),

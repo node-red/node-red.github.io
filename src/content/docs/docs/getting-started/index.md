@@ -116,4 +116,14 @@ such as a Raspberry Pi or in the cloud and follow the guides below.
   </a>
 </div>
 
-
+<div class="post-preview">
+  <a href="/docs/getting-started/weeny-cloud">
+    <div class="post-header">
+      <img src="/images/platform-cloud.png" alt="">
+      <h2>Weeny Cloud</h2>
+    </div>
+    <div class="post-content">
+      Running Node-RED on a Weeny Cloud virtual machine
+    </div>
+  </a>
+</div>
